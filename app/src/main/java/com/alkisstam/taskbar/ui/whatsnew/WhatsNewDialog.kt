@@ -149,6 +149,15 @@ val whatsNewReleases = listOf(
             "Panels and the App Menu now fade and zoom in and out instead of sliding",
             "The music panel no longer fades out mid-screen when you open the App Menu"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.23",
+        versionCode = 78,
+        highlights = listOf(
+            "A full Material 3 look across every screen, panel, button and pop-up",
+            "Clipboard filters are now chips, and the pill tint Light/Dark choice is a segmented button",
+            "Calculator keys, play/pause and auto-brightness are now Material 3 buttons with press feedback"
+        )
     )
 )
 

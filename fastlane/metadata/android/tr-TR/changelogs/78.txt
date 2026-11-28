@@ -1,0 +1,3 @@
+Değişenler
+• Tüm ekranlar, paneller, düğmeler ve açılır pencereler artık Material 3 kullanıyor
+• Pano filtreleri artık çip, hesap makinesi, müzik ve parlaklık düğmeleri basınca tepki veriyor

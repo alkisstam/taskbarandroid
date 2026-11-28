@@ -1,0 +1,3 @@
+Alterado
+• Todas as telas, painéis, botões e pop-ups agora usam Material 3
+• Os filtros da área de transferência agora são chips, e os botões da calculadora, música e brilho respondem ao toque

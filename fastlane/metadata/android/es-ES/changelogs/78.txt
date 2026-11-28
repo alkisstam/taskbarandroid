@@ -1,0 +1,3 @@
+Cambios
+• Todas las pantallas, paneles, botones y ventanas emergentes usan ahora Material 3
+• Los filtros del portapapeles ahora son chips y los botones de calculadora, música y brillo responden al pulsarlos

@@ -1,0 +1,3 @@
+Diubah
+• Semua layar, panel, tombol, dan pop-up kini menggunakan Material 3
+• Filter papan klip kini berupa chip, dan tombol kalkulator, musik, serta kecerahan memberi respons saat ditekan

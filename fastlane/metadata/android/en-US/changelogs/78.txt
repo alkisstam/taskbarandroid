@@ -1,0 +1,3 @@
+Changed
+• Every screen, panel, button and pop-up now uses Material 3
+• Clipboard filters are now chips, and calculator, music and brightness buttons have press feedback

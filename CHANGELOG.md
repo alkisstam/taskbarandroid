@@ -4,6 +4,18 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.23] - 2026-11-28
+
+A full Material 3 look across the app.
+
+### Changed
+- **Material 3 everywhere** — every screen, panel, button, tab bar, chip and pop-up now uses Material 3 components, including the app's window theme and the "update downloaded" prompt.
+- **Clipboard filters** — the All, Text, Images, Files and Links filters are now Material 3 chips.
+- **Pill tint** — the Light/Dark choice is now a segmented button.
+- **Calculator, music and brightness controls** — the keys, play/pause button and auto-brightness toggle are now Material 3 buttons, with proper press feedback.
+
+---
+
 ## [1.5.22] - 2026-11-27
 
 Smoother panel animations.

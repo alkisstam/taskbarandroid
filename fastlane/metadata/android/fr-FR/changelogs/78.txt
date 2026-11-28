@@ -1,0 +1,3 @@
+Modifié
+• Tous les écrans, panneaux, boutons et fenêtres contextuelles utilisent désormais Material 3
+• Les filtres du presse-papiers sont des chips, et les boutons de la calculatrice, de la musique et de la luminosité réagissent au toucher

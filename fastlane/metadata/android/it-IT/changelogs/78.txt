@@ -1,0 +1,3 @@
+Modificato
+• Tutte le schermate, i pannelli, i pulsanti e i pop-up ora usano Material 3
+• I filtri degli appunti ora sono chip e i pulsanti di calcolatrice, musica e luminosità reagiscono alla pressione

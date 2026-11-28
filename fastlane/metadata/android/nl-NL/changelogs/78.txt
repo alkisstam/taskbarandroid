@@ -1,0 +1,3 @@
+Gewijzigd
+• Alle schermen, panelen, knoppen en pop-ups gebruiken nu Material 3
+• Klembordfilters zijn nu chips, en de knoppen van rekenmachine, muziek en helderheid reageren zichtbaar op tikken
