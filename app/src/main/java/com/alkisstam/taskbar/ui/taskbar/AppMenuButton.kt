@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -46,11 +48,10 @@ fun AppMenuButton(
         label = "menuButtonMorph"
     )
     val shape = MorphShape(morph, progress)
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
     Surface(
-        modifier = modifier
-            .size(size)
-            .clip(shape)
-            .clickable(onClick = onClick),
+        onClick = onClick,
+        modifier = modifier.size(size),
         color = if (menuOpen)
             MaterialTheme.colorScheme.primaryContainer
         else
@@ -68,5 +69,6 @@ fun AppMenuButton(
                     MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+    }
     }
 }

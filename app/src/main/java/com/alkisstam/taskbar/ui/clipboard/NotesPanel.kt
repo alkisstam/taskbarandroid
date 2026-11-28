@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -167,11 +168,7 @@ fun NotesPanel(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (selected) {
-                                        Surface(
-                                            modifier = Modifier.clickable(
-                                                indication = null,
-                                                interactionSource = remember { MutableInteractionSource() }
-                                            ) { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                        Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
                                             shape = RoundedCornerShape(28.dp),
                                             color = MaterialTheme.colorScheme.primaryContainer
                                         ) {
@@ -195,13 +192,7 @@ fun NotesPanel(
                                             }
                                         }
                                     } else {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(RoundedCornerShape(24.dp))
-                                                .clickable { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                            contentAlignment = Alignment.Center
-                                        ) {
+                                        IconButton(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }) {
                                             Icon(
                                                 tabIcons[index],
                                                 contentDescription = title,

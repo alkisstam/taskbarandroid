@@ -30,6 +30,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -148,22 +150,19 @@ fun ClipboardPanel(
                         ) {
                             ClipCategory.entries.forEach { category ->
                                 val selected = category == selectedCategory
-                                Surface(
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { selectedCategory = category },
+                                    label = { Text(category.displayLabel()) },
                                     shape = RoundedCornerShape(16.dp),
-                                    color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.glass(),
-                                    contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.clickable(
-                                        indication = null,
-                                        interactionSource = remember { MutableInteractionSource() }
-                                    ) { selectedCategory = category }
-                                ) {
-                                    Text(
-                                        category.displayLabel(),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                                    border = null,
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant.glass(),
+                                        labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
-                                }
+                                )
                             }
                         }
                     }
@@ -213,11 +212,7 @@ fun ClipboardPanel(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (selected) {
-                                        Surface(
-                                            modifier = Modifier.clickable(
-                                                indication = null,
-                                                interactionSource = remember { MutableInteractionSource() }
-                                            ) { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                        Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
                                             shape = RoundedCornerShape(28.dp),
                                             color = MaterialTheme.colorScheme.primaryContainer
                                         ) {
@@ -241,13 +236,7 @@ fun ClipboardPanel(
                                             }
                                         }
                                     } else {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(48.dp)
-                                                .clip(RoundedCornerShape(24.dp))
-                                                .clickable { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                            contentAlignment = Alignment.Center
-                                        ) {
+                                        IconButton(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }) {
                                             Icon(
                                                 tabIcons[index],
                                                 contentDescription = title,

@@ -27,6 +27,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -458,15 +462,16 @@ private fun CalcButton(
     height: Dp = LocalCalcKeyHeight.current,
     onClick: () -> Unit
 ) {
-    Box(
-        modifier = modifier
-            .height(height)
-            .clip(CircleShape)
-            .background(containerColor)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = label, style = style, color = contentColor)
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+        Button(
+            onClick = onClick,
+            modifier = modifier.height(height),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
+            contentPadding = PaddingValues(0.dp)
+        ) {
+            Text(text = label, style = style)
+        }
     }
 }
 
@@ -478,14 +483,15 @@ private fun CalcIconButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Box(
-        modifier = modifier
-            .height(LocalCalcKeyHeight.current)
-            .clip(CircleShape)
-            .background(containerColor)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(imageVector = icon, contentDescription = stringResource(R.string.calculator_backspace_description), tint = contentColor)
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+        Button(
+            onClick = onClick,
+            modifier = modifier.height(LocalCalcKeyHeight.current),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
+            contentPadding = PaddingValues(0.dp)
+        ) {
+            Icon(imageVector = icon, contentDescription = stringResource(R.string.calculator_backspace_description))
+        }
     }
 }

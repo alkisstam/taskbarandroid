@@ -47,6 +47,8 @@ import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothDisabled
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -225,11 +227,11 @@ private fun QuickControlTile(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(modifier = Modifier.size(tileSize)) {
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
             Surface(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(shape)
-                    .clickable(interactionSource = interactionSource, indication = LocalIndication.current, onClick = onClick),
+                onClick = onClick,
+                modifier = Modifier.fillMaxSize(),
+                interactionSource = interactionSource,
                 color = containerColor,
                 shape = shape
             ) {
@@ -241,6 +243,7 @@ private fun QuickControlTile(
                         tint = contentColor
                     )
                 }
+            }
             }
             if (badge != null && !showLabel) {
                 Surface(

@@ -98,6 +98,7 @@ dependencies {
     implementation(libs.shizuku.provider)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.appcompat)
+    implementation(libs.material.components)
     implementation(libs.app.update.ktx)
     implementation(libs.review.ktx)
     debugImplementation(libs.androidx.ui.tooling)

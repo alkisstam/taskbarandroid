@@ -17,6 +17,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -150,14 +153,13 @@ internal fun OverlayContent(
                 }
         ) {
             if (menuVisible) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clickable(
-                            indication = null,
-                            interactionSource = remember { MutableInteractionSource() }
-                        ) { appMenuViewModel.dismissMenu() }
-                )
+                CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                    Surface(
+                        onClick = { appMenuViewModel.dismissMenu() },
+                        modifier = Modifier.fillMaxSize(),
+                        color = Color.Transparent
+                    ) {}
+                }
             }
             AppMenuPanel(
                 viewModel = appMenuViewModel,
@@ -220,14 +222,13 @@ internal fun TaskbarContent(
             if (revealAnim.value > 0.001f) {
                 // A pinned dock's wrapper ignores outside taps, so the scrim closes the panel itself.
                 if (isDockExpanded) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clickable(
-                                indication = null,
-                                interactionSource = remember { MutableInteractionSource() }
-                            ) { taskbarViewModel.hideTaskbar() }
-                    )
+                    CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                        Surface(
+                            onClick = { taskbarViewModel.hideTaskbar() },
+                            modifier = Modifier.fillMaxSize(),
+                            color = Color.Transparent
+                        ) {}
+                    }
                 }
                 Box(
                     modifier = Modifier

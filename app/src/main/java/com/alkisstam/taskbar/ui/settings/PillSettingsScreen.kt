@@ -1153,9 +1153,14 @@ private fun SurfaceTintColorPicker(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            TintTab(stringResource(R.string.pill_tint_tab_light), selectedTab == 0) { selectedTab = 0 }
-            TintTab(stringResource(R.string.pill_tint_tab_dark), selectedTab == 1) { selectedTab = 1 }
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+            listOf(R.string.pill_tint_tab_light, R.string.pill_tint_tab_dark).forEachIndexed { index, labelRes ->
+                SegmentedButton(
+                    selected = selectedTab == index,
+                    onClick = { selectedTab = index },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = 2)
+                ) { Text(stringResource(labelRes)) }
+            }
         }
         Spacer(modifier = Modifier.height(4.dp))
         val cells: List<Pair<String, Long>?> = presets + null
@@ -1206,34 +1211,6 @@ private fun SurfaceTintColorPicker(
 }
 
 @Composable
-private fun TintTab(label: String, selected: Boolean, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.titleSmall,
-            color = if (selected) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(3.dp))
-        Box(
-            modifier = Modifier
-                .width(32.dp)
-                .height(2.dp)
-                .background(
-                    if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                    CircleShape
-                )
-        )
-    }
-}
-
-@Composable
 private fun RowScope.TintCell(
     label: String,
     swatchColor: Color,
@@ -1241,13 +1218,14 @@ private fun RowScope.TintCell(
     showPlus: Boolean = false,
     onClick: () -> Unit
 ) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.weight(1f),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant
+    ) {
     Column(
-        modifier = Modifier
-            .weight(1f)
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .clickable(onClick = onClick)
-            .padding(vertical = 12.dp, horizontal = 4.dp),
+        modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -1292,6 +1270,7 @@ private fun RowScope.TintCell(
             color = if (isSelected) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurfaceVariant
         )
+    }
     }
 }
 

@@ -24,6 +24,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.Lifecycle
@@ -71,6 +75,7 @@ class MainActivity : AppCompatActivity() {
     private var hasNotificationsPermission by mutableStateOf(false)
     private var hasNotificationListenerPermission by mutableStateOf(false)
     private var hasBatteryOptimizationExcluded by mutableStateOf(false)
+    private var showUpdatePrompt by mutableStateOf(false)
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -198,6 +203,21 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
+                if (showUpdatePrompt) {
+                    AlertDialog(
+                        onDismissRequest = { showUpdatePrompt = false },
+                        text = { Text(stringResource(R.string.update_downloaded_message)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                showUpdatePrompt = false
+                                appUpdateManager.completeUpdate()
+                            }) { Text(stringResource(R.string.update_downloaded_action)) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showUpdatePrompt = false }) { Text(stringResource(android.R.string.cancel)) }
+                        }
+                    )
+                }
               }
             }
         }
@@ -253,11 +273,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showUpdateDownloadedPrompt() {
         if (isFinishing || isDestroyed) return
-        androidx.appcompat.app.AlertDialog.Builder(this)
-            .setMessage(R.string.update_downloaded_message)
-            .setPositiveButton(R.string.update_downloaded_action) { _, _ -> appUpdateManager.completeUpdate() }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        showUpdatePrompt = true
     }
 
     private fun getNotificationPolicyAccess(): Boolean {

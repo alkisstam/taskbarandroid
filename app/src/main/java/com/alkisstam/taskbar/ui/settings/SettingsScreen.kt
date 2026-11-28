@@ -107,12 +107,16 @@ import androidx.compose.material3.IconButton
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.alkisstam.taskbar.R
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledTonalIconToggleButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
@@ -267,11 +271,7 @@ fun SettingsScreen(
                     tabs.forEachIndexed { index, title ->
                         val selected = pagerState.currentPage == index
                         if (selected) {
-                            androidx.compose.material3.Surface(
-                                modifier = Modifier.clickable(
-                                    indication = null,
-                                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
-                                ) { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                            androidx.compose.material3.Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
                                 shape = RoundedCornerShape(28.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
@@ -294,13 +294,7 @@ fun SettingsScreen(
                                 }
                             }
                         } else {
-                            Box(
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .clip(RoundedCornerShape(24.dp))
-                                    .clickable { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                contentAlignment = Alignment.Center
-                            ) {
+                            IconButton(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }) {
                                 Icon(
                                     imageVector = tabIcons[index],
                                     contentDescription = title,
@@ -625,53 +619,44 @@ private fun ContactCard() {
     val context = LocalContext.current
     SettingsCard(title = stringResource(R.string.settings_contact_feedback_card_title)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
+            Button(
+                onClick = {
+                    try {
+                        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:alkisstam@icloud.com"))
+                        context.startActivity(intent)
+                    } catch (e: Exception) {
+                        Toast.makeText(context, context.getString(R.string.settings_no_email_app_toast), Toast.LENGTH_SHORT).show()
+                    }
+                },
                 modifier = Modifier
                     .weight(1f)
-                    .clip(RoundedCornerShape(28.dp))
                     .background(
                         Brush.horizontalGradient(
                             listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary)
-                        )
-                    )
-                    .clickable {
-                        try {
-                            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:alkisstam@icloud.com"))
-                            context.startActivity(intent)
-                        } catch (e: Exception) {
-                            Toast.makeText(context, context.getString(R.string.settings_no_email_app_toast), Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                    .padding(vertical = 14.dp),
-                contentAlignment = Alignment.Center
+                        ),
+                        RoundedCornerShape(28.dp)
+                    ),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onPrimary),
+                contentPadding = PaddingValues(vertical = 14.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Filled.Email,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        stringResource(R.string.settings_contact_feedback_label),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onPrimary
-                    )
-                }
+                Icon(Icons.Filled.Email, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    stringResource(R.string.settings_contact_feedback_label),
+                    style = MaterialTheme.typography.bodyLarge
+                )
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF26A5E4))
-                    .clickable { openUrl(context, "https://t.me/floatingdock") },
-                contentAlignment = Alignment.Center
+            FilledIconButton(
+                onClick = { openUrl(context, "https://t.me/floatingdock") },
+                modifier = Modifier.size(56.dp),
+                shape = CircleShape,
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFF26A5E4), contentColor = Color.White)
             ) {
                 Icon(
                     painterResource(R.drawable.ic_telegram),
                     contentDescription = stringResource(R.string.settings_telegram_content_description),
-                    tint = Color.White,
                     modifier = Modifier.size(28.dp)
                 )
             }
@@ -1128,24 +1113,19 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                                     shape = iconShape,
                                     modifier = Modifier.size(48.dp)
                                 )
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .size(16.dp)
-                                        .background(
-                                            color = MaterialTheme.colorScheme.secondary,
-                                            shape = CircleShape
-                                        )
-                                        .clickable { viewModel.unhideApp(app.packageName) },
-                                    contentAlignment = Alignment.Center
-                                ) {
+                                CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
+                                    onClick = { viewModel.unhideApp(app.packageName) },
+                                    modifier = Modifier.align(Alignment.TopEnd).size(16.dp),
+                                    shape = CircleShape,
+                                    color = MaterialTheme.colorScheme.secondary
+                                ) { Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Filled.Close,
                                         contentDescription = stringResource(R.string.settings_unhide_content_description),
                                         tint = MaterialTheme.colorScheme.onSecondary,
                                         modifier = Modifier.size(10.dp)
                                     )
-                                }
+                                } } }
                             }
                             Text(
                                 text = app.label,
@@ -1219,18 +1199,14 @@ private fun AddAppTile(onClick: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center
+        FilledTonalIconButton(
+            onClick = onClick,
+            modifier = Modifier.size(48.dp),
+            shape = CircleShape
         ) {
             Icon(
                 imageVector = Icons.Filled.Add,
-                contentDescription = stringResource(R.string.settings_add_app_content_description),
-                tint = MaterialTheme.colorScheme.onSecondaryContainer
+                contentDescription = stringResource(R.string.settings_add_app_content_description)
             )
         }
         Text(
@@ -1401,18 +1377,14 @@ private fun AppGroupDialog(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.secondaryContainer)
-                            .clickable { showIcons = !showIcons },
-                        contentAlignment = Alignment.Center
+                    FilledTonalIconButton(
+                        onClick = { showIcons = !showIcons },
+                        modifier = Modifier.size(48.dp),
+                        shape = CircleShape
                     ) {
                         Icon(
                             imageVector = appGroupIcon(draft.iconKey),
-                            contentDescription = stringResource(R.string.app_group_choose_icon),
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer
+                            contentDescription = stringResource(R.string.app_group_choose_icon)
                         )
                     }
                     val focusManager = LocalFocusManager.current
@@ -1580,24 +1552,19 @@ private fun ReorderableAppRow(
                                     ) else Modifier
                                 )
                         )
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .size(16.dp)
-                                .background(
-                                    color = MaterialTheme.colorScheme.error,
-                                    shape = CircleShape
-                                )
-                                .clickable { onRemove(app.packageName) },
-                            contentAlignment = Alignment.Center
-                        ) {
+                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
+                            onClick = { onRemove(app.packageName) },
+                            modifier = Modifier.align(Alignment.TopEnd).size(16.dp),
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.error
+                        ) { Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Filled.Close,
                                 contentDescription = stringResource(R.string.settings_pinned_app_unpin_content_description),
                                 tint = MaterialTheme.colorScheme.onError,
                                 modifier = Modifier.size(10.dp)
                             )
-                        }
+                        } } }
                     }
                     Text(
                         text = app.label,
@@ -1689,18 +1656,13 @@ internal fun AllAppGridItem(
                 shape = iconShape,
                 modifier = Modifier.size(52.dp)
             )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .size(20.dp)
-                    .background(
-                        color = if (isPinned) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.surfaceVariant,
-                        shape = RoundedCornerShape(6.dp)
-                    )
-                    .clickable(onClick = onTogglePin),
-                contentAlignment = Alignment.Center
-            ) {
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
+                onClick = onTogglePin,
+                modifier = Modifier.align(Alignment.BottomEnd).size(20.dp),
+                shape = RoundedCornerShape(6.dp),
+                color = if (isPinned) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.surfaceVariant
+            ) { Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = if (isPinned) Icons.Filled.Check else Icons.Filled.Add,
                     contentDescription = if (isPinned) stringResource(R.string.settings_all_apps_unpin_content_description) else stringResource(R.string.settings_all_apps_pin_content_description),
@@ -1708,7 +1670,7 @@ internal fun AllAppGridItem(
                            else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp)
                 )
-            }
+            } } }
         }
         Text(
             text = app.label,
@@ -2145,24 +2107,28 @@ private fun ControlGridItem(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Box {
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .background(
-                        color = if (isEnabled) MaterialTheme.colorScheme.primaryContainer
-                                else MaterialTheme.colorScheme.surfaceVariant,
-                        shape = CircleShape
-                    )
-                    .clip(CircleShape)
-                    .then(if (isInteractive) Modifier.clickable(onClick = onToggle) else Modifier),
-                contentAlignment = Alignment.Center
+            val toggleColors = IconButtonDefaults.filledTonalIconToggleButtonColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            FilledTonalIconToggleButton(
+                checked = isEnabled,
+                onCheckedChange = { onToggle() },
+                enabled = isInteractive,
+                modifier = Modifier.size(52.dp),
+                shape = CircleShape,
+                // Non-interactive tiles are a read-only preview, not a disabled control.
+                colors = toggleColors.copy(
+                    disabledContainerColor = if (isEnabled) toggleColors.checkedContainerColor else toggleColors.containerColor,
+                    disabledContentColor = if (isEnabled) toggleColors.checkedContentColor else toggleColors.contentColor
+                )
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    modifier = Modifier.size(24.dp),
-                    tint = if (isEnabled) MaterialTheme.colorScheme.onPrimaryContainer
-                           else MaterialTheme.colorScheme.onSurfaceVariant
+                    modifier = Modifier.size(24.dp)
                 )
             }
             Box(

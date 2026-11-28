@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -117,18 +118,14 @@ fun MusicPanel(
                             modifier = Modifier.size(20.dp)
                         )
                     }
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(MaterialTheme.colorScheme.primary, CircleShape)
-                            .clip(CircleShape)
-                            .clickable(onClick = onPlayPause),
-                        contentAlignment = Alignment.Center
+                    FilledIconButton(
+                        onClick = onPlayPause,
+                        modifier = Modifier.size(40.dp),
+                        shape = CircleShape
                     ) {
                         Icon(
                             imageVector = if (mediaState.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                             contentDescription = if (mediaState.isPlaying) stringResource(R.string.music_panel_pause_description) else stringResource(R.string.music_panel_play_description),
-                            tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(22.dp)
                         )
                     }
