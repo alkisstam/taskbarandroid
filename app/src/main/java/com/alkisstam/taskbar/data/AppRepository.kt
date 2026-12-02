@@ -189,6 +189,27 @@ class AppRepository @Inject constructor(
         }
     }
 
+    // Notifications also come from packages with no launcher activity (Samsung capture,
+    // system UI), which the app list never loads an icon for.
+    fun packageIcon(packageName: String): Bitmap? {
+        iconCache[packageName]?.let { return it }
+        return try {
+            val pm = context.packageManager
+            val info = pm.getApplicationInfo(packageName, 0)
+            val drawable = (try {
+                if (info.icon != 0) pm.getResourcesForApplication(info).getDrawableForDensity(info.icon, DisplayMetrics.DENSITY_XHIGH, null) else null
+            } catch (e: Exception) {
+                null
+            } ?: info.loadIcon(pm)).mutate()
+            val bmp = drawable.toBitmap(ICON_SIZE_PX, ICON_SIZE_PX)
+            val result = if (bmp === (drawable as? BitmapDrawable)?.bitmap) bmp.copy(Bitmap.Config.ARGB_8888, false) else bmp
+            iconCache[packageName] = result
+            result
+        } catch (e: Throwable) {
+            null
+        }
+    }
+
     // Load the icon separately so a broken icon doesn't drop the whole app
     // from the list: MIUI's IconCustomizer inflates huge bitmaps and throws
     // OutOfMemoryError (an Error, hence Throwable) on some devices. Keep the

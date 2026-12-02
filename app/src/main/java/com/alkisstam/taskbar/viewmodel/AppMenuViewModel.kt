@@ -23,6 +23,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import android.graphics.Bitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -586,6 +587,9 @@ class AppMenuViewModel @Inject constructor(
         _menuVisible.value = false
         closeSearch()
     }
+
+    suspend fun packageIcon(packageName: String): Bitmap? =
+        kotlinx.coroutines.withContext(Dispatchers.IO) { appRepository.packageIcon(packageName) }
 
     fun launchApp(packageName: String) {
         appRepository.launchApp(packageName)

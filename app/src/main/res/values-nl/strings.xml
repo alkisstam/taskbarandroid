@@ -445,6 +445,11 @@
     <string name="notification_history_title">Meldingengeschiedenis</string>
     <string name="notification_history_clear_all">Alles wissen</string>
     <string name="notification_history_close">Sluiten</string>
+    <string name="notification_history_reply">Beantwoorden</string>
+    <string name="notification_history_reply_hint">Schrijf een antwoord</string>
+    <string name="notification_history_send">Verzenden</string>
+    <string name="notification_history_earlier_messages">Eerdere berichten (%d)</string>
+    <string name="notification_history_show_less">Minder weergeven</string>
     <string name="notification_history_empty_state">Nog geen meldingen</string>
     <string name="notification_history_group_count">%1$d meldingen</string>
     <string name="notification_history_collapse">Inklappen</string>

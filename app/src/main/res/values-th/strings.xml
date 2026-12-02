@@ -445,6 +445,11 @@
     <string name="notification_history_title">ประวัติการแจ้งเตือน</string>
     <string name="notification_history_clear_all">ล้างทั้งหมด</string>
     <string name="notification_history_close">ปิด</string>
+    <string name="notification_history_reply">ตอบกลับ</string>
+    <string name="notification_history_reply_hint">เขียนคำตอบ</string>
+    <string name="notification_history_send">ส่ง</string>
+    <string name="notification_history_earlier_messages">ข้อความก่อนหน้า (%d)</string>
+    <string name="notification_history_show_less">แสดงน้อยลง</string>
     <string name="notification_history_empty_state">ยังไม่มีการแจ้งเตือน</string>
     <string name="notification_history_group_count">%1$d การแจ้งเตือน</string>
     <string name="notification_history_collapse">ย่อ</string>

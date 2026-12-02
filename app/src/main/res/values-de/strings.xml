@@ -445,6 +445,11 @@
     <string name="notification_history_title">Benachrichtigungsverlauf</string>
     <string name="notification_history_clear_all">Alle löschen</string>
     <string name="notification_history_close">Schließen</string>
+    <string name="notification_history_reply">Antworten</string>
+    <string name="notification_history_reply_hint">Antwort schreiben</string>
+    <string name="notification_history_send">Senden</string>
+    <string name="notification_history_earlier_messages">Frühere Nachrichten (%d)</string>
+    <string name="notification_history_show_less">Weniger anzeigen</string>
     <string name="notification_history_empty_state">Noch keine Benachrichtigungen</string>
     <string name="notification_history_group_count">%1$d Benachrichtigungen</string>
     <string name="notification_history_collapse">Einklappen</string>

@@ -1,9 +1,16 @@
 package com.alkisstam.taskbar.data
 
+import android.app.ActivityOptions
 import android.app.Notification
+import android.app.PendingIntent
+import android.app.RemoteInput
 import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
 import android.service.notification.StatusBarNotification
 import android.util.Log
+import androidx.core.app.NotificationCompat
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
@@ -16,11 +23,15 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -36,7 +47,16 @@ data class NotificationEntry(
     val appLabel: String,
     val title: String,
     val text: String,
-    val timestamp: Long
+    val timestamp: Long,
+    val messages: List<NotificationMessage> = emptyList()
+)
+
+data class NotificationMessage(val sender: String, val text: String)
+
+data class LiveNotif(
+    val actions: List<Notification.Action> = emptyList(),
+    val reply: Notification.Action? = null,
+    val contentIntent: PendingIntent? = null
 )
 
 @Singleton
@@ -49,6 +69,7 @@ class NotificationHistoryRepository @Inject constructor(
         private val NOTIFICATIONS_KEY = stringPreferencesKey("notifications")
         private val CORRUPT_BACKUP_KEY = stringPreferencesKey("notifications_corrupt_backup")
         private const val MAX_NOTIFICATIONS = 100
+        private const val MAX_MESSAGES = 20
 
         internal fun isRecordingAllowed(quickControlsEnabled: Boolean, disabledIds: Set<String>): Boolean =
             quickControlsEnabled && "notif_history" !in disabledIds
@@ -56,6 +77,16 @@ class NotificationHistoryRepository @Inject constructor(
         // Some apps post an empty EXTRA_TEXT and put the content only in EXTRA_BIG_TEXT.
         internal fun notificationText(text: String?, bigText: String?): String =
             text?.takeIf { it.isNotBlank() } ?: bigText.orEmpty()
+
+        // The entry stays as history; only what acts on the live notification goes.
+        internal fun withoutActions(live: Map<String, LiveNotif>, key: String): Map<String, LiveNotif> =
+            live[key]?.let { live + (key to it.copy(actions = emptyList(), reply = null)) } ?: live
+
+        internal fun mergeActive(
+            live: Map<String, LiveNotif>,
+            storedIds: Set<String>,
+            active: Map<String, LiveNotif>
+        ): Map<String, LiveNotif> = live + active.filterKeys { it in storedIds }
 
         internal fun hasCorruptRecords(json: String): Boolean = try {
             JSONArray(json).length() != deserializeEntries(json).size
@@ -74,7 +105,13 @@ class NotificationHistoryRepository @Inject constructor(
                         appLabel = obj.getString("appLabel"),
                         title = obj.getString("title"),
                         text = obj.getString("text"),
-                        timestamp = obj.getLong("timestamp")
+                        timestamp = obj.getLong("timestamp"),
+                        messages = obj.optJSONArray("messages")?.let { m ->
+                            (0 until m.length()).map { j ->
+                                val msg = m.getJSONObject(j)
+                                NotificationMessage(msg.getString("sender"), msg.getString("text"))
+                            }
+                        }.orEmpty()
                     )
                 } catch (e: Exception) {
                     Log.w(TAG, "Skipping corrupt notification record at index $i", e)
@@ -89,12 +126,10 @@ class NotificationHistoryRepository @Inject constructor(
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val labelCache = mutableMapOf<String, String>()
-    // PendingIntents can't be serialized, so quick actions only exist for notifications
-    // captured during this process's lifetime.
-    private val actionsByKey = mutableMapOf<String, List<Notification.Action>>()
-
-    fun actionsFor(id: String): List<Notification.Action> =
-        synchronized(actionsByKey) { actionsByKey[id] ?: emptyList() }
+    // PendingIntents can't be serialized, so actions, reply and tap target only exist for
+    // notifications captured or still active during this process's lifetime.
+    private val _live = MutableStateFlow<Map<String, LiveNotif>>(emptyMap())
+    val live: StateFlow<Map<String, LiveNotif>> = _live.asStateFlow()
 
     private val safeData: Flow<Preferences> = context.notificationHistoryDataStore.data.catch { e ->
         if (e is IOException) emit(emptyPreferences()) else throw e
@@ -134,9 +169,8 @@ class NotificationHistoryRepository @Inject constructor(
         ).stripImageSpanChar()
         if (title.isBlank() && text.isBlank()) return
 
-        val actions = notification.actions
-            ?.filter { it.actionIntent != null && it.remoteInputs.isNullOrEmpty() && !it.title.isNullOrBlank() }
-            .orEmpty()
+        val liveNotif = liveOf(notification)
+        val messages = messagesOf(notification)
         scope.launch {
             if (!recordingAllowed.first()) return@launch
             // resolveAppLabel does a binder IPC to the package manager; record() runs on
@@ -147,7 +181,8 @@ class NotificationHistoryRepository @Inject constructor(
                 appLabel = resolveAppLabel(sbn.packageName),
                 title = title,
                 text = text,
-                timestamp = sbn.postTime
+                timestamp = sbn.postTime,
+                messages = messages
             )
             try {
                 context.notificationHistoryDataStore.edit { prefs ->
@@ -155,15 +190,78 @@ class NotificationHistoryRepository @Inject constructor(
                     val current = prefs[NOTIFICATIONS_KEY]?.let { deserializeEntries(it) } ?: emptyList()
                     val updated = (listOf(entry) + current.filter { it.id != entry.id }).take(MAX_NOTIFICATIONS)
                     prefs[NOTIFICATIONS_KEY] = serializeEntries(updated)
-                    synchronized(actionsByKey) {
-                        if (actions.isEmpty()) actionsByKey.remove(entry.id) else actionsByKey[entry.id] = actions
-                        actionsByKey.keys.retainAll(updated.map { it.id }.toSet())
-                    }
+                    val ids = updated.map { it.id }.toSet()
+                    _live.update { (it + (entry.id to liveNotif)).filterKeys { k -> k in ids } }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to record notification", e)
             }
         }
+    }
+
+    fun clearActions(key: String) {
+        _live.update { withoutActions(it, key) }
+    }
+
+    fun rehydrate(active: Array<StatusBarNotification>) {
+        val byKey = active.mapNotNull { sbn -> sbn.notification?.let { sbn.key to liveOf(it) } }.toMap()
+        scope.launch {
+            val ids = notifications.first().map { it.id }.toSet()
+            _live.update { mergeActive(it, ids, byKey) }
+        }
+    }
+
+    fun sendReply(id: String, text: String): Boolean {
+        val reply = _live.value[id]?.reply ?: return false
+        val inputs = reply.remoteInputs ?: return false
+        val intent = Intent().addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+        val results = Bundle().apply { inputs.forEach { putCharSequence(it.resultKey, text) } }
+        RemoteInput.addResultsToIntent(inputs, intent, results)
+        return try {
+            reply.actionIntent.send(context, 0, intent)
+            true
+        } catch (e: PendingIntent.CanceledException) {
+            false
+        }
+    }
+
+    fun open(id: String): Boolean {
+        val intent = _live.value[id]?.contentIntent ?: return false
+        // Started from a service, so opt in to the overlay's background-start privilege.
+        val options = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            @Suppress("DEPRECATION")
+            ActivityOptions.makeBasic()
+                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+                .toBundle()
+        } else null
+        return try {
+            intent.send(context, 0, null, null, null, null, options)
+            true
+        } catch (e: PendingIntent.CanceledException) {
+            false
+        }
+    }
+
+    // Messaging apps re-post the same key with the whole recent conversation, so the
+    // latest post already carries the history.
+    private fun messagesOf(notification: Notification): List<NotificationMessage> = try {
+        val style = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
+        style?.messages.orEmpty().mapNotNull { m ->
+            val text = m.text?.toString()?.stripImageSpanChar().orEmpty()
+            if (text.isBlank()) null
+            else NotificationMessage((m.person?.name ?: style?.user?.name)?.toString().orEmpty(), text)
+        }.takeLast(MAX_MESSAGES)
+    } catch (e: Exception) {
+        emptyList()
+    }
+
+    private fun liveOf(notification: Notification): LiveNotif {
+        val actions = notification.actions.orEmpty().filter { it.actionIntent != null && !it.title.isNullOrBlank() }
+        return LiveNotif(
+            actions = actions.filter { it.remoteInputs.isNullOrEmpty() },
+            reply = actions.firstOrNull { a -> a.remoteInputs?.any { it.allowFreeFormInput } == true },
+            contentIntent = notification.contentIntent
+        )
     }
 
     suspend fun remove(id: String) {
@@ -172,7 +270,7 @@ class NotificationHistoryRepository @Inject constructor(
             val current = prefs[NOTIFICATIONS_KEY]?.let { deserializeEntries(it) } ?: emptyList()
             prefs[NOTIFICATIONS_KEY] = serializeEntries(current.filter { it.id != id })
         }
-        synchronized(actionsByKey) { actionsByKey.remove(id) }
+        _live.update { it - id }
     }
 
     suspend fun clearAll() {
@@ -180,7 +278,7 @@ class NotificationHistoryRepository @Inject constructor(
             prefs[NOTIFICATIONS_KEY] = serializeEntries(emptyList())
             prefs.remove(CORRUPT_BACKUP_KEY)
         }
-        synchronized(actionsByKey) { actionsByKey.clear() }
+        _live.value = emptyMap()
     }
 
     // The next write would drop records that failed to parse; keep the first unreadable
@@ -214,6 +312,9 @@ class NotificationHistoryRepository @Inject constructor(
                 put("title", item.title)
                 put("text", item.text)
                 put("timestamp", item.timestamp)
+                if (item.messages.isNotEmpty()) put("messages", JSONArray().apply {
+                    item.messages.forEach { m -> put(JSONObject().put("sender", m.sender).put("text", m.text)) }
+                })
             })
         }
         return arr.toString()

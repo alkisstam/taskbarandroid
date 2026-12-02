@@ -445,6 +445,11 @@
     <string name="notification_history_title">Historique des notifications</string>
     <string name="notification_history_clear_all">Tout effacer</string>
     <string name="notification_history_close">Fermer</string>
+    <string name="notification_history_reply">Répondre</string>
+    <string name="notification_history_reply_hint">Écrire une réponse</string>
+    <string name="notification_history_send">Envoyer</string>
+    <string name="notification_history_earlier_messages">Messages précédents (%d)</string>
+    <string name="notification_history_show_less">Afficher moins</string>
     <string name="notification_history_empty_state">Aucune notification pour l\'instant</string>
     <string name="notification_history_group_count">%1$d notifications</string>
     <string name="notification_history_collapse">Réduire</string>

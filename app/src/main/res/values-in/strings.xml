@@ -445,6 +445,11 @@
     <string name="notification_history_title">Riwayat Notifikasi</string>
     <string name="notification_history_clear_all">Hapus semua</string>
     <string name="notification_history_close">Tutup</string>
+    <string name="notification_history_reply">Balas</string>
+    <string name="notification_history_reply_hint">Tulis balasan</string>
+    <string name="notification_history_send">Kirim</string>
+    <string name="notification_history_earlier_messages">Pesan sebelumnya (%d)</string>
+    <string name="notification_history_show_less">Tampilkan lebih sedikit</string>
     <string name="notification_history_empty_state">Belum ada notifikasi</string>
     <string name="notification_history_group_count">%1$d notifikasi</string>
     <string name="notification_history_collapse">Ciutkan</string>

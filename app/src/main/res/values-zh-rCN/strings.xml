@@ -445,6 +445,11 @@
     <string name="notification_history_title">通知历史</string>
     <string name="notification_history_clear_all">清除全部</string>
     <string name="notification_history_close">关闭</string>
+    <string name="notification_history_reply">回复</string>
+    <string name="notification_history_reply_hint">输入回复</string>
+    <string name="notification_history_send">发送</string>
+    <string name="notification_history_earlier_messages">更早的消息 (%d)</string>
+    <string name="notification_history_show_less">收起</string>
     <string name="notification_history_empty_state">暂无通知</string>
     <string name="notification_history_group_count">%1$d 条通知</string>
     <string name="notification_history_collapse">收起</string>

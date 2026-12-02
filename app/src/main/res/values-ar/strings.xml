@@ -445,6 +445,11 @@
     <string name="notification_history_title">سجل الإشعارات</string>
     <string name="notification_history_clear_all">مسح الكل</string>
     <string name="notification_history_close">إغلاق</string>
+    <string name="notification_history_reply">رد</string>
+    <string name="notification_history_reply_hint">اكتب ردًا</string>
+    <string name="notification_history_send">إرسال</string>
+    <string name="notification_history_earlier_messages">الرسائل السابقة (%d)</string>
+    <string name="notification_history_show_less">عرض أقل</string>
     <string name="notification_history_empty_state">لا توجد إشعارات بعد</string>
     <string name="notification_history_group_count">%1$d إشعارات</string>
     <string name="notification_history_collapse">طي</string>

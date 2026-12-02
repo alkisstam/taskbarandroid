@@ -23,6 +23,16 @@ class MediaListenerService : NotificationListenerService() {
         mediaRepository.onListenerConnected(
             ComponentName(this, MediaListenerService::class.java)
         )
+        try {
+            notificationHistoryRepository.rehydrate(activeNotifications ?: emptyArray())
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to read active notifications", e)
+        }
+    }
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) {
+        super.onNotificationRemoved(sbn)
+        sbn?.let { notificationHistoryRepository.clearActions(it.key) }
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {

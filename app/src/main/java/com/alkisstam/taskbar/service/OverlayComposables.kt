@@ -53,6 +53,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -601,6 +602,12 @@ internal fun NotificationHistoryPanelContent(
     val allApps by appMenuViewModel.allApps.collectAsState()
 
     val appsByPackage = remember(allApps) { allApps.associateBy { it.packageName } }
+    val notifications by notificationHistoryViewModel.notifications.collectAsState()
+    val fallbackIcons by produceState(emptyMap<String, android.graphics.Bitmap?>(), notifications, appsByPackage) {
+        value = notifications.map { it.packageName }.distinct()
+            .filter { it !in appsByPackage }
+            .associateWith { appMenuViewModel.packageIcon(it) }
+    }
 
     val expandedRows = if (isDockExpanded) 1 else 0
     val dockBottomPadding = dockAwarePanelBottomPadding(taskbarViewModel, isTaskbarVisible, taskbarSettings.dockHeightDp, expandedRows, taskbarSettings.dockPadding.bottomGapDp)
@@ -608,10 +615,10 @@ internal fun NotificationHistoryPanelContent(
     TaskBarTheme(themeMode = themeMode) {
         NotificationHistoryPanel(
             viewModel = notificationHistoryViewModel,
-            iconForPackage = { pkg -> appsByPackage[pkg]?.icon },
+            iconForPackage = { pkg -> appsByPackage[pkg]?.icon ?: fallbackIcons[pkg] },
             onDismiss = appMenuViewModel::dismissNotificationPanel,
-            onOpenApp = { pkg ->
-                appMenuViewModel.launchApp(pkg)
+            onOpen = { entry ->
+                if (!notificationHistoryViewModel.open(entry.id)) appMenuViewModel.launchApp(entry.packageName)
                 appMenuViewModel.dismissNotificationPanel()
                 taskbarViewModel.hideTaskbar()
             },
