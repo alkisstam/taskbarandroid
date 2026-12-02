@@ -1,0 +1,6 @@
+Novedades
+• Barra flotante de apps para filtrar el historial de notificaciones por app
+• Responde a mensajes y ve la conversación reciente en el panel
+Correcciones
+• Tocar una notificación abre su contenido, no la pantalla de inicio de la app
+• Las notificaciones usadas o borradas ya no conservan sus botones de acción

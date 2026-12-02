@@ -1,0 +1,6 @@
+Nouveautés
+• Pilule flottante d'applis pour filtrer l'historique des notifications par appli
+• Répondez aux messages et voyez la conversation récente dans le panneau
+Corrigé
+• Toucher une notification ouvre son contenu, et non l'accueil de l'appli
+• Les notifications utilisées ou effacées ne gardent plus leurs boutons d'action

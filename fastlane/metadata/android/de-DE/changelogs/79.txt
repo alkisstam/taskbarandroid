@@ -1,0 +1,6 @@
+Neu
+• Schwebende App-Leiste zum Filtern des Benachrichtigungsverlaufs nach App
+• Auf Nachrichten antworten und den letzten Verlauf direkt im Panel sehen
+Behoben
+• Ein Tipp auf eine Benachrichtigung öffnet deren Inhalt statt der App-Startseite
+• Benutzte oder entfernte Benachrichtigungen behalten ihre Aktionsschaltflächen nicht mehr

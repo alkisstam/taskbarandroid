@@ -1,0 +1,6 @@
+Added
+• Floating app pill to filter Notification History by app
+• Reply to messages and see the recent conversation in the panel
+Fixed
+• Tapping a notification opens what it is about, not the app home screen
+• Used or cleared notifications no longer keep their action buttons

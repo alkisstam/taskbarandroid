@@ -4,6 +4,23 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.24] - 2026-12-02
+
+A smarter notification history panel.
+
+### Added
+- **App filter pill** — a floating pill at the top of Notification History shows every app with notifications; tap an icon to see only that app, tap again to see all. It hides as you scroll down and comes back when you scroll up.
+- **Reply from the panel** — messaging notifications get a Reply button that opens a text field, so you can answer without leaving what you're doing.
+- **Conversation history** — messaging notifications show the recent conversation, with earlier messages one tap away.
+
+### Fixed
+- **Opening notifications** — tapping a notification now opens what it's about (for example, that exact email) instead of the app's home screen.
+- **Stale actions** — buttons like "Mark as read" or "Done" disappear once used, or once the notification is cleared, instead of staying forever.
+- **Actions after restart** — notifications still in the shade keep their buttons and tap target after the app restarts.
+- **Missing icons** — system notifications (such as screenshots) now show their app icon.
+
+---
+
 ## [1.5.23] - 2026-11-28
 
 A full Material 3 look across the app.

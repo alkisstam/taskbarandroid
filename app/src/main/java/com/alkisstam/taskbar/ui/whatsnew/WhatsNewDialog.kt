@@ -158,6 +158,15 @@ val whatsNewReleases = listOf(
             "Clipboard filters are now chips, and the pill tint Light/Dark choice is a segmented button",
             "Calculator keys, play/pause and auto-brightness are now Material 3 buttons with press feedback"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.24",
+        versionCode = 79,
+        highlights = listOf(
+            "Filter Notification History by app with the new floating app pill",
+            "Reply to messages and see the recent conversation right in the panel",
+            "Tapping a notification opens what it's about, and used actions no longer linger"
+        )
     )
 )
 

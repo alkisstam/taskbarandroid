@@ -34,8 +34,8 @@ android {
         applicationId = "com.alkisstam.taskbar"
         minSdk = 26
         targetSdk = 37
-        versionCode = 78
-        versionName = "1.5.23"
+        versionCode = 79
+        versionName = "1.5.24"
         ndk {
             debugSymbolLevel = "FULL"
         }

@@ -1,0 +1,6 @@
+Novità
+• Pillola mobile delle app per filtrare la cronologia notifiche per app
+• Rispondi ai messaggi e vedi la conversazione recente nel pannello
+Corretto
+• Toccare una notifica apre il suo contenuto, non la schermata iniziale dell'app
+• Le notifiche usate o cancellate non mantengono più i pulsanti di azione

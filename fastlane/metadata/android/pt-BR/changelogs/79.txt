@@ -1,0 +1,6 @@
+Novidades
+• Pílula flutuante de apps para filtrar o histórico de notificações por app
+• Responda mensagens e veja a conversa recente no painel
+Corrigido
+• Tocar em uma notificação abre o conteúdo dela, não a tela inicial do app
+• Notificações usadas ou apagadas não mantêm mais os botões de ação

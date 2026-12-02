@@ -1,0 +1,6 @@
+Baru
+• Pil aplikasi mengambang untuk memfilter riwayat notifikasi per aplikasi
+• Balas pesan dan lihat percakapan terbaru langsung di panel
+Diperbaiki
+• Mengetuk notifikasi membuka isinya, bukan layar utama aplikasi
+• Notifikasi yang sudah dipakai atau dihapus tidak lagi menyimpan tombol aksinya

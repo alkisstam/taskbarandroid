@@ -1,0 +1,6 @@
+Yenilikler
+• Bildirim geçmişini uygulamaya göre filtreleyen yüzen uygulama hapı
+• Mesajlara yanıt verin ve son konuşmayı panelde görün
+Düzeltilenler
+• Bir bildirime dokunmak uygulamanın ana ekranını değil, içeriğini açar
+• Kullanılan veya temizlenen bildirimler artık işlem düğmelerini tutmuyor

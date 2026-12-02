@@ -1,0 +1,6 @@
+Nieuw
+• Zwevende app-pil om de meldingsgeschiedenis per app te filteren
+• Beantwoord berichten en zie het recente gesprek in het paneel
+Opgelost
+• Op een melding tikken opent de inhoud ervan, niet het startscherm van de app
+• Gebruikte of gewiste meldingen houden hun actieknoppen niet meer
