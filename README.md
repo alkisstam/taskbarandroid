@@ -2,7 +2,7 @@
 
 A system-overlay dock for Android that renders above all other apps — including the system navigation bar when the Accessibility Service is enabled.
 
-**Current version:** 1.5.24 (versionCode 79) — see [CHANGELOG.md](CHANGELOG.md)
+**Current version:** 1.5.25 (versionCode 80) — see [CHANGELOG.md](CHANGELOG.md)
 
 ## Features
 

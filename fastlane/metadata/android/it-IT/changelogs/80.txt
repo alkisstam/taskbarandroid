@@ -1,0 +1,7 @@
+Corretto
+• Le impostazioni mantengono dialoghi e testo quando ruoti, pieghi o ridimensioni
+• I pannelli aperti mantengono ciò che hai scritto quando pieghi o apri il dispositivo
+• La pillola resta sullo schermo dopo la rotazione o la piegatura
+• Piegando verso la schermata di blocco ora dock e pannelli vengono nascosti
+• Le impostazioni si adattano a finestre strette in schermo diviso e pop-up
+• Rotellina e passaggio del mouse funzionano sul dock fissato

@@ -1,0 +1,7 @@
+Behoben
+• Einstellungen behalten offene Dialoge und Eingaben beim Drehen, Falten oder Ändern der Größe
+• Offene Panels behalten Eingaben beim Auf- und Zuklappen
+• Die Leiste bleibt nach Drehen oder Falten sichtbar
+• Beim Zuklappen auf den Sperrbildschirm werden Dock und Panels ausgeblendet
+• Einstellungen passen in schmale Splitscreen- und Pop-up-Fenster
+• Mausrad und Hover funktionieren im angehefteten Dock

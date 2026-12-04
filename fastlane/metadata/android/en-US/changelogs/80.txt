@@ -1,0 +1,7 @@
+Fixed
+• Settings keep open dialogs and typed text when you rotate, fold or resize
+• Open panels keep what you typed when you fold or unfold
+• The pill stays on screen after rotating or folding
+• Folding to the lock screen now hides the dock and panels
+• Settings fit narrow split-screen and pop-up windows
+• Mouse wheel and hover work on a pinned dock

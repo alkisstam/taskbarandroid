@@ -1,0 +1,7 @@
+Corrigé
+• Les paramètres gardent dialogues et saisie après rotation, pliage ou redimensionnement
+• Les panneaux ouverts gardent votre saisie au pliage et au dépliage
+• La pastille reste à l'écran après une rotation ou un pliage
+• Plier vers l'écran de verrouillage masque désormais le dock et les panneaux
+• Les paramètres s'adaptent aux fenêtres étroites en écran partagé et pop-up
+• La molette et le survol de la souris fonctionnent sur le dock épinglé
