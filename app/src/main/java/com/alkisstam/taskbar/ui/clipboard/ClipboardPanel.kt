@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -105,7 +106,7 @@ fun ClipboardPanel(
     val tabIcons = listOf(Icons.Default.ContentPaste, Icons.Default.Star)
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val coroutineScope = rememberCoroutineScope()
-    var selectedCategory by remember { mutableStateOf(ClipCategory.ALL) }
+    var selectedCategory by rememberSaveable { mutableStateOf(ClipCategory.ALL) }
 
     val panelShape = RoundedCornerShape(24.dp)
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
@@ -263,7 +264,7 @@ private fun ClipListTab(
     showShareHint: Boolean,
     onDismissShareHint: () -> Unit
 ) {
-    var editingClip by remember { mutableStateOf<ClipItem?>(null) }
+    var editingClip by rememberSaveable { mutableStateOf<ClipItem?>(null) }
 
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -396,7 +397,7 @@ private fun FavoritesTab(items: List<ClipItem>, viewModel: ClipboardViewModel, o
         }
         return
     }
-    var editingClip by remember { mutableStateOf<ClipItem?>(null) }
+    var editingClip by rememberSaveable { mutableStateOf<ClipItem?>(null) }
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

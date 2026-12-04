@@ -62,6 +62,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -446,7 +447,7 @@ private fun NotificationEntryContent(
     canReply: Boolean = false,
     onReply: (String) -> Boolean = { false }
 ) {
-    var replying by remember(entry.id) { mutableStateOf(false) }
+    var replying by rememberSaveable(entry.id) { mutableStateOf(false) }
     Row(
         modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -551,7 +552,7 @@ private fun formatTimestamp(timestamp: Long): String {
 
 @Composable
 private fun ReplyField(onSend: (String) -> Boolean) {
-    var text by remember { mutableStateOf("") }
+    var text by rememberSaveable { mutableStateOf("") }
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
     // Focusing before first layout crashes in ContentInViewNode (zero viewport)

@@ -27,6 +27,9 @@ import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.core.content.ContextCompat
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -181,47 +184,49 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         }
     }
 
+    private fun hideForLockscreen() {
+        FirebaseCrashlytics.getInstance().log("screen off")
+        overlayHiddenForLockscreen = true
+        handler.removeCallbacks(keyguardPollRunnable)
+        handler.removeCallbacks(fullscreenPoll)
+        if (this@OverlayService::appMenuViewModel.isInitialized) appMenuViewModel.deactivateCaffeine()
+        val disablePill = this@OverlayService::taskbarViewModel.isInitialized &&
+                taskbarViewModel.disableOnLockscreen.value
+        handler.post {
+            // Left open, a full-screen panel keeps its blur window frosting the
+            // lock screen and AOD. Their compositions stay alive, so drafts survive.
+            if (this@OverlayService::appMenuViewModel.isInitialized) {
+                appMenuViewModel.dismissClipboardPanel()
+                appMenuViewModel.dismissNotesPanel()
+                appMenuViewModel.dismissQuickSettingsPanel()
+                appMenuViewModel.dismissNotificationPanel()
+            }
+            updateClipboardBlur()
+            overlayView?.visibility = View.GONE
+            taskbarView?.visibility = View.GONE
+            pillView?.visibility = View.GONE
+            pillView2?.visibility = View.GONE
+            searchView?.visibility = View.GONE
+            musicPanelView?.visibility = View.GONE
+            volumeScrimView?.visibility = View.GONE
+            volumePanelView?.visibility = View.GONE
+            brightnessPanelView?.visibility = View.GONE
+            clipboardPanelView?.visibility = View.GONE
+            notesPanelView?.visibility = View.GONE
+            quickSettingsPanelView?.visibility = View.GONE
+            calculatorPanelView?.visibility = View.GONE
+            notificationPanelView?.visibility = View.GONE
+            if (disablePill && !pillDisabledForLockscreen) {
+                pillDisabledForLockscreen = true
+                updatePillLayoutForConfig()
+            }
+        }
+    }
+
     private val lockscreenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                Intent.ACTION_SCREEN_OFF -> {
-                    FirebaseCrashlytics.getInstance().log("screen off")
-                    overlayHiddenForLockscreen = true
-                    handler.removeCallbacks(keyguardPollRunnable)
-                    handler.removeCallbacks(fullscreenPoll)
-                    if (this@OverlayService::appMenuViewModel.isInitialized) appMenuViewModel.deactivateCaffeine()
-                    val disablePill = this@OverlayService::taskbarViewModel.isInitialized &&
-                            taskbarViewModel.disableOnLockscreen.value
-                    handler.post {
-                        // Left open, a full-screen panel keeps its blur window frosting the
-                        // lock screen and AOD. Their compositions stay alive, so drafts survive.
-                        if (this@OverlayService::appMenuViewModel.isInitialized) {
-                            appMenuViewModel.dismissClipboardPanel()
-                            appMenuViewModel.dismissNotesPanel()
-                            appMenuViewModel.dismissQuickSettingsPanel()
-                            appMenuViewModel.dismissNotificationPanel()
-                        }
-                        updateClipboardBlur()
-                        overlayView?.visibility = View.GONE
-                        taskbarView?.visibility = View.GONE
-                        pillView?.visibility = View.GONE
-                        pillView2?.visibility = View.GONE
-                        searchView?.visibility = View.GONE
-                        musicPanelView?.visibility = View.GONE
-                        volumeScrimView?.visibility = View.GONE
-                        volumePanelView?.visibility = View.GONE
-                        brightnessPanelView?.visibility = View.GONE
-                        clipboardPanelView?.visibility = View.GONE
-                        notesPanelView?.visibility = View.GONE
-                        quickSettingsPanelView?.visibility = View.GONE
-                        calculatorPanelView?.visibility = View.GONE
-                        notificationPanelView?.visibility = View.GONE
-                        if (disablePill && !pillDisabledForLockscreen) {
-                            pillDisabledForLockscreen = true
-                            updatePillLayoutForConfig()
-                        }
-                    }
-                }
+                Intent.ACTION_SCREEN_OFF -> hideForLockscreen()
                 Intent.ACTION_SCREEN_ON -> {
                     val locked = keyguardManager.isKeyguardLocked
                     FirebaseCrashlytics.getInstance().log("screen on keyguardLocked=$locked pillDisabledLock=$pillDisabledForLockscreen")
@@ -359,6 +364,12 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         displayManager.getDisplay(Display.DEFAULT_DISPLAY)?.mode?.let { it.physicalWidth to it.physicalHeight }
 
     private val foldRefreshRunnable = Runnable {
+        // Folding to the keyguard ("Swipe up to continue") sends no SCREEN_OFF/ON; re-adding the
+        // views here would put open panels on top of the lock screen. Stay detached until unlock.
+        if (!overlayHiddenForLockscreen && keyguardManager.isKeyguardLocked) {
+            hideForLockscreen()
+            handler.postDelayed(keyguardPollRunnable, 500)
+        }
         if (overlayHiddenForLockscreen) pendingFoldRefresh = true else refreshAllViews()
     }
 
@@ -723,13 +734,13 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         latestDockWindowState?.let { applyDockWindowState(it) }
     }
 
-    private fun forwardTouchToDock(from: View, ev: MotionEvent): Boolean {
+    private fun forwardTouchToDock(from: View, ev: MotionEvent, generic: Boolean = false): Boolean {
         val host = taskbarView ?: return false
         val hostOrigin = IntArray(2).also { host.getLocationOnScreen(it) }
         val ownOrigin = IntArray(2).also { from.getLocationOnScreen(it) }
         val forwarded = MotionEvent.obtain(ev)
         forwarded.offsetLocation((ownOrigin[0] - hostOrigin[0]).toFloat(), (ownOrigin[1] - hostOrigin[1]).toFloat())
-        host.dispatchTouchEvent(forwarded)
+        if (generic) host.dispatchGenericMotionEvent(forwarded) else host.dispatchTouchEvent(forwarded)
         forwarded.recycle()
         return true
     }
@@ -740,6 +751,10 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 trackDockTouch(ev)
                 return forwardTouchToDock(this, ev)
             }
+
+            // Mouse hover and scroll-wheel events arrive here, not in dispatchTouchEvent.
+            override fun dispatchGenericMotionEvent(ev: MotionEvent): Boolean =
+                forwardTouchToDock(this, ev, generic = true)
         }
         return try {
             windowManager.addView(proxy, dockTouchProxyLayoutParams(null))
@@ -1285,7 +1300,9 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 setContent {
                     val hapticEnabled by taskbarViewModel.hapticFeedbackEnabled.collectAsState()
                     CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled) {
-                        SearchOverlayContent(appMenuViewModel = appMenuViewModel, taskbarViewModel = taskbarViewModel, onHideTaskbar = taskbarViewModel::hideTaskbar)
+                        RetainedState("search") {
+                            SearchOverlayContent(appMenuViewModel = appMenuViewModel, taskbarViewModel = taskbarViewModel, onHideTaskbar = taskbarViewModel::hideTaskbar)
+                        }
                     }
                 }
             }
@@ -1474,10 +1491,12 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 setViewTreeViewModelStoreOwner(this@OverlayService)
                 setViewTreeSavedStateRegistryOwner(this@OverlayService)
                 setContent {
-                    CalculatorPanelContent(
-                        taskbarViewModel = taskbarViewModel,
-                        appMenuViewModel = appMenuViewModel
-                    )
+                    RetainedState("calculator") {
+                        CalculatorPanelContent(
+                            taskbarViewModel = taskbarViewModel,
+                            appMenuViewModel = appMenuViewModel
+                        )
+                    }
                 }
             }
             val visible = appMenuViewModel.calculatorPanelVisible.value
@@ -1650,7 +1669,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 setViewTreeSavedStateRegistryOwner(this@OverlayService)
                 setContent {
                     val hapticEnabled by taskbarViewModel.hapticFeedbackEnabled.collectAsState()
-                    CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled) { content() }
+                    CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled) { RetainedState(name, content) }
                 }
             }
             val wrapper = object : FrameLayout(this) {
@@ -1710,7 +1729,20 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
 
     // region Remove / refresh views
 
+    // Fold/unfold re-adds every overlay window (see displayListener), so panel rememberSaveable
+    // state is kept here in memory. shortcut: lost if the process dies, fine for transient drafts.
+    private val panelRegistries = mutableMapOf<String, SaveableStateRegistry>()
+    private val panelSavedState = mutableMapOf<String, Map<String, List<Any?>>>()
+
+    @Composable
+    private fun RetainedState(key: String, content: @Composable () -> Unit) {
+        val registry = remember { SaveableStateRegistry(panelSavedState.remove(key)) { true }.also { panelRegistries[key] = it } }
+        CompositionLocalProvider(LocalSaveableStateRegistry provides registry, content = content)
+    }
+
     private fun removeOverlayView() {
+        panelRegistries.forEach { (key, registry) -> panelSavedState[key] = registry.performSave() }
+        panelRegistries.clear()
         overlayView?.let { removeViewFromAnyWM(it) }; overlayView = null
         taskbarView?.let { removeViewFromAnyWM(it) }; taskbarView = null
         dockTouchProxy?.let { removeViewFromAnyWM(it) }; dockTouchProxy = null

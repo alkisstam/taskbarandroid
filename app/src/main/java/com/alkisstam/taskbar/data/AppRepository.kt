@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.util.DisplayMetrics
 import android.util.Log
 import androidx.core.graphics.drawable.toBitmap
+import com.alkisstam.taskbar.service.screenBoundsPx
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -309,11 +310,11 @@ class AppRepository @Inject constructor(
             Settings.Global.getInt(context.contentResolver, "enable_freeform_support", 0) == 1
 
     private fun floatingBounds(): Rect {
-        val dm = context.resources.displayMetrics
-        val w = dm.widthPixels * 7 / 10
-        val h = dm.heightPixels * 6 / 10
-        val left = (dm.widthPixels - w) / 2
-        val top = (dm.heightPixels - h) / 2
+        val screen = context.screenBoundsPx()
+        val w = screen.width() * 7 / 10
+        val h = screen.height() * 6 / 10
+        val left = (screen.width() - w) / 2
+        val top = (screen.height() - h) / 2
         return Rect(left, top, left + w, top + h)
     }
 

@@ -228,12 +228,16 @@ class NotificationHistoryRepository @Inject constructor(
     fun open(id: String): Boolean {
         val intent = _live.value[id]?.contentIntent ?: return false
         // Started from a service, so opt in to the overlay's background-start privilege.
-        val options = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            @Suppress("DEPRECATION")
-            ActivityOptions.makeBasic()
+        // The tap comes from a visible overlay window, so ALLOW_IF_VISIBLE is enough on 36+.
+        val options = when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
+                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
+                .toBundle()
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> @Suppress("DEPRECATION") ActivityOptions.makeBasic()
                 .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
                 .toBundle()
-        } else null
+            else -> null
+        }
         return try {
             intent.send(context, 0, null, null, null, null, options)
             true

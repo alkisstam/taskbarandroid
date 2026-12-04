@@ -5,10 +5,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -53,6 +60,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -98,6 +106,7 @@ fun OnboardingScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         ) {
             HorizontalPager(
                 state = pagerState,
@@ -189,18 +198,30 @@ private fun PageDots(currentPage: Int, totalPages: Int) {
     }
 }
 
+// Short landscape windows (folded outer screen, phone landscape) can't fit these pages, so they
+// scroll; heightIn keeps them centred when they do fit.
+@Composable
+private fun CenteredPage(content: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            content = content
+        )
+    }
+}
+
 @Composable
 private fun LanguageSelectionPage(
     selectedLanguageTag: String,
     onLanguageSelected: (String) -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    CenteredPage {
         Icon(
             Icons.Filled.Language,
             contentDescription = null,
@@ -276,13 +297,7 @@ private fun AppsPickerPage(viewModel: TaskbarViewModel) {
 
 @Composable
 private fun WelcomePage() {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    CenteredPage {
         PhoneWithDockGraphic()
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -306,7 +321,7 @@ private fun HandlePositionPage(
     selectedPosition: PillEdgePosition,
     onPositionSelected: (PillEdgePosition) -> Unit
 ) {
-    var showBottomPositionDialog by remember { mutableStateOf(false) }
+    var showBottomPositionDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showBottomPositionDialog) {
         AlertDialog(
@@ -340,13 +355,7 @@ private fun HandlePositionPage(
         )
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    CenteredPage {
         Text(
             text = stringResource(R.string.onboarding_handle_position_title),
             style = MaterialTheme.typography.headlineMedium,
@@ -482,13 +491,7 @@ private fun RequiredPermissionPage(
     hasOverlayPermission: Boolean,
     onRequestOverlayPermission: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+    CenteredPage {
         ThreePillPositionsGraphic()
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -604,8 +607,8 @@ private fun OptionalPermissionsPage(
     onRequestNotificationListenerPermission: () -> Unit,
     onRequestBatteryOptimizationExclusion: () -> Unit
 ) {
-    var showAccessibilityDialog by remember { mutableStateOf(false) }
-    var showBatteryDialog by remember { mutableStateOf(false) }
+    var showAccessibilityDialog by rememberSaveable { mutableStateOf(false) }
+    var showBatteryDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showAccessibilityDialog) {
         AlertDialog(
