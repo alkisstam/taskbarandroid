@@ -167,6 +167,15 @@ val whatsNewReleases = listOf(
             "Reply to messages and see the recent conversation right in the panel",
             "Tapping a notification opens what it's about, and used actions no longer linger"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.25",
+        versionCode = 80,
+        highlights = listOf(
+            "Settings and open panels keep what you typed when you rotate, fold or resize",
+            "The pill stays on screen, and folding to the lock screen hides the dock",
+            "Settings fit narrow split-screen windows, and a mouse works on a pinned dock"
+        )
     )
 )
 

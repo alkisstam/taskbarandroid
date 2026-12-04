@@ -1,0 +1,7 @@
+Correcciones
+• Los ajustes conservan los diálogos abiertos y el texto escrito al girar, plegar o cambiar el tamaño
+• Los paneles abiertos conservan lo que has escrito al plegar o desplegar
+• La píldora sigue en pantalla tras girar o plegar
+• Al plegar hacia la pantalla de bloqueo ahora se ocultan el dock y los paneles
+• Los ajustes se adaptan a ventanas estrechas de pantalla dividida y emergentes
+• La rueda y el puntero del ratón funcionan en el dock fijado

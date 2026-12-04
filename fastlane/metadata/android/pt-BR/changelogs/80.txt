@@ -1,0 +1,7 @@
+Corrigido
+• As configurações mantêm diálogos abertos e o texto digitado ao girar, dobrar ou redimensionar
+• Painéis abertos mantêm o que você digitou ao dobrar ou desdobrar
+• A pílula continua na tela depois de girar ou dobrar
+• Dobrar para a tela de bloqueio agora oculta o dock e os painéis
+• As configurações cabem em janelas estreitas de tela dividida e pop-up
+• Roda e passar o mouse funcionam no dock fixado

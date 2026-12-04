@@ -1,0 +1,7 @@
+Düzeltilenler
+• Ayarlar, döndürme, katlama veya yeniden boyutlandırmada açık iletişim kutularını ve yazılan metni korur
+• Açık paneller katlayıp açtığınızda yazdıklarınızı korur
+• Hap, döndürme veya katlamadan sonra ekranda kalır
+• Kilit ekranına katlamak artık dock'u ve panelleri gizler
+• Ayarlar dar bölünmüş ekran ve açılır pencerelere sığar
+• Sabitlenmiş dock'ta fare tekerleği ve üzerine gelme çalışır

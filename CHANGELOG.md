@@ -4,6 +4,25 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.25] - 2026-12-04
+
+Better on foldables, in landscape and in split-screen.
+
+### Fixed
+- **Settings keep their state** — open dialogs, typed text and expanded sections survive rotating, folding and resizing.
+- **Setup in landscape** — onboarding pages scroll instead of cutting off their buttons.
+- **Cutouts and nav bar** — Settings and setup stay clear of the camera cutout and navigation bar in landscape.
+- **Narrow windows** — in split-screen or a pop-up window all four Settings tabs stay reachable, and the pill size sliders use the full screen, not the window.
+- **Panels on foldables** — calculator, notes, clipboard edits and notification replies keep what you typed when you fold or unfold.
+- **Pill position** — the pill stays on screen after rotating or folding, even with a large offset set on the bigger screen.
+- **Lock screen on fold** — folding to the lock screen now hides the dock and open panels until you unlock.
+- **Mouse on a pinned dock** — the scroll wheel and hover now work.
+
+### Changed
+- **Android 17** — opening a notification from history uses the newer background-launch opt-in.
+
+---
+
 ## [1.5.24] - 2026-12-02
 
 A smarter notification history panel.

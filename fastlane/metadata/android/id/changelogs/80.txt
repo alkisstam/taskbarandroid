@@ -1,0 +1,7 @@
+Diperbaiki
+• Pengaturan mempertahankan dialog yang terbuka dan teks yang diketik saat diputar, dilipat, atau diubah ukurannya
+• Panel yang terbuka mempertahankan ketikan Anda saat dilipat atau dibuka
+• Pil tetap di layar setelah diputar atau dilipat
+• Melipat ke layar kunci kini menyembunyikan dock dan panel
+• Pengaturan pas di jendela layar terpisah dan pop-up yang sempit
+• Roda dan hover mouse berfungsi di dock yang disematkan

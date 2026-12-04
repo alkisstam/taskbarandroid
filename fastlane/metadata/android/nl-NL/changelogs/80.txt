@@ -1,0 +1,7 @@
+Opgelost
+• Instellingen houden open dialoogvensters en getypte tekst vast bij draaien, vouwen of formaatwijziging
+• Open panelen houden je invoer vast bij vouwen of openvouwen
+• De pil blijft op het scherm na draaien of vouwen
+• Dichtvouwen naar het vergrendelscherm verbergt nu het dock en de panelen
+• Instellingen passen in smalle gesplitste schermen en pop-upvensters
+• Muiswiel en hover werken op een vastgezet dock
