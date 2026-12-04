@@ -43,6 +43,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -220,8 +221,8 @@ private fun NotesTab(
     onEdit: (NoteItem) -> Unit,
     onOpenExternal: () -> Unit
 ) {
-    var composerVisible by remember { mutableStateOf(false) }
-    var editingNote by remember { mutableStateOf<NoteItem?>(null) }
+    var composerVisible by rememberSaveable { mutableStateOf(false) }
+    var editingNote by rememberSaveable { mutableStateOf<NoteItem?>(null) }
     val context = LocalContext.current
     val density = LocalDensity.current
     // Distance from this tab's bottom edge to the window (screen) bottom — tab bar, panel
@@ -347,8 +348,8 @@ private fun ToDoTab(
     onDelete: (String) -> Unit,
     onEdit: (TodoItem) -> Unit
 ) {
-    var composerVisible by remember { mutableStateOf(false) }
-    var editingTodo by remember { mutableStateOf<TodoItem?>(null) }
+    var composerVisible by rememberSaveable { mutableStateOf(false) }
+    var editingTodo by rememberSaveable { mutableStateOf<TodoItem?>(null) }
     val density = LocalDensity.current
     var bottomGapPx by remember { mutableIntStateOf(0) }
     val imeBottomPx = WindowInsets.ime.getBottom(density)

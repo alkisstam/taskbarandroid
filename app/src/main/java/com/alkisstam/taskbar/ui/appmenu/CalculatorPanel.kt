@@ -246,7 +246,7 @@ fun CalculatorPanel(
     dockWidthFraction: Float = 0.98f,
     modifier: Modifier = Modifier
 ) {
-    var state by remember { mutableStateOf(CalculatorState()) }
+    var state by rememberSaveable { mutableStateOf(CalculatorState()) }
     var sciExpanded by rememberSaveable { mutableStateOf(false) }
     val errorText = stringResource(R.string.calculator_error)
     val clearLabel = stringResource(R.string.calculator_clear_label)

@@ -295,7 +295,7 @@ internal fun TriggerPillContent(taskbarViewModel: TaskbarViewModel, appMenuViewM
             },
             onHoldDrag = { upwardPx ->
                 if (holdBase >= 0) {
-                    val span = context.resources.displayMetrics.heightPixels * 0.6f
+                    val span = context.screenBoundsPx().height() * 0.6f
                     val min = if (pillSettings.holdDragAction == PillHoldDragAction.BRIGHTNESS) 1 else 0
                     val target = (holdBase + upwardPx / span * holdMax).roundToInt().coerceIn(min, holdMax)
                     if (target != holdLast) {

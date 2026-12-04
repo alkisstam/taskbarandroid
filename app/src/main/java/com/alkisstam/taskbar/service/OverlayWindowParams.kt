@@ -15,6 +15,11 @@ internal fun overlayWindowType() =
     else
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
 
+// displayMetrics can describe the inactive display on foldables (Android 17); window metrics track the current one.
+internal fun Context.screenBoundsPx(): Rect =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) getSystemService(WindowManager::class.java).currentWindowMetrics.bounds
+    else resources.displayMetrics.let { Rect(0, 0, it.widthPixels, it.heightPixels) }
+
 private fun Context.applyBlurBehind(params: WindowManager.LayoutParams, blur: Boolean, radiusDp: Float) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
     if (blur && radiusDp > 0f && getSystemService(WindowManager::class.java)?.isCrossWindowBlurEnabled == true) {
@@ -51,15 +56,21 @@ internal fun Context.pillLayoutParams(
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
             (if (!touchable) WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE else 0)
     val density = resources.displayMetrics.density
+    // Sizes and the bottom offset are stored in dp; a value set on a bigger screen (unfolded,
+    // portrait) must not push the pill off a smaller one (folded, landscape).
+    val screen = screenBoundsPx()
+    val screenWidthPx = screen.width()
+    val screenHeightPx = screen.height()
     val triggerPx = (settings.triggerAreaDp * density).toInt()
     val sideStripPx = triggerPx
-    val bottomStripPx = maxOf(triggerPx, (settings.heightDp * density).toInt())
+    val bottomStripPx = maxOf(triggerPx, (settings.heightDp * density).toInt()).coerceAtMost(screenHeightPx)
     val side = if (settings.edgePosition == PillEdgePosition.BOTH) {
         if (isRight) PillEdgePosition.RIGHT else PillEdgePosition.LEFT
     } else settings.edgePosition
     val wholeEdge = settings.triggerOnWholeEdge
-    val sideLengthPx = if (wholeEdge) WindowManager.LayoutParams.MATCH_PARENT else (settings.heightDp * density).toInt()
-    val bottomLengthPx = (settings.widthDp * density).toInt()
+    val sidePillPx = (settings.heightDp * density).toInt().coerceAtMost(screenHeightPx)
+    val sideLengthPx = if (wholeEdge) WindowManager.LayoutParams.MATCH_PARENT else sidePillPx
+    val bottomLengthPx = (settings.widthDp * density).toInt().coerceAtMost(screenWidthPx)
     return WindowManager.LayoutParams(
         if (side == PillEdgePosition.BOTTOM) bottomLengthPx else sideStripPx,
         if (side == PillEdgePosition.BOTTOM) bottomStripPx else sideLengthPx,
@@ -71,35 +82,24 @@ internal fun Context.pillLayoutParams(
             PillEdgePosition.LEFT -> {
                 gravity = Gravity.START or Gravity.TOP
                 x = 0
-                y = if (wholeEdge) 0 else sidePositionOffsetPx(settings, density)
+                y = if (wholeEdge) 0 else sideOffsetPx(settings.sidePositionPct, screenHeightPx, sidePillPx)
             }
             PillEdgePosition.RIGHT -> {
                 gravity = Gravity.END or Gravity.TOP
                 x = 0
-                y = if (wholeEdge) 0 else sidePositionOffsetPx(settings, density)
+                y = if (wholeEdge) 0 else sideOffsetPx(settings.sidePositionPct, screenHeightPx, sidePillPx)
             }
             else -> {
                 gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-                x = bottomPositionOffsetPx(settings, density)
-                y = (settings.positionYDp * density).toInt()
+                x = ((settings.positionXPct - 50f) / 100f * (screenWidthPx - bottomLengthPx).coerceAtLeast(0)).toInt()
+                y = (settings.positionYDp * density).toInt().coerceIn(0, (screenHeightPx - bottomStripPx).coerceAtLeast(0))
             }
         }
     }
 }
 
-private fun Context.sidePositionOffsetPx(settings: PillSettings, density: Float): Int {
-    val screenHeightPx = resources.displayMetrics.heightPixels
-    val pillHeightPx = (settings.heightDp * density).toInt()
-    val availableH = (screenHeightPx - pillHeightPx).coerceAtLeast(0)
-    return (settings.sidePositionPct / 100f * availableH).toInt()
-}
-
-private fun Context.bottomPositionOffsetPx(settings: PillSettings, density: Float): Int {
-    val screenWidthPx = resources.displayMetrics.widthPixels
-    val pillWidthPx = (settings.widthDp * density).toInt()
-    val availableW = (screenWidthPx - pillWidthPx).coerceAtLeast(0)
-    return ((settings.positionXPct - 50f) / 100f * availableW).toInt()
-}
+private fun sideOffsetPx(positionPct: Float, screenHeightPx: Int, pillHeightPx: Int): Int =
+    (positionPct / 100f * (screenHeightPx - pillHeightPx).coerceAtLeast(0)).toInt()
 
 internal fun Context.searchLayoutParams(focusable: Boolean = false, blurBehind: Boolean = false, blurRadiusDp: Float = 0f): WindowManager.LayoutParams {
     val flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or

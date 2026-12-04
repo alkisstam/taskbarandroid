@@ -16,6 +16,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -133,6 +137,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.border
 import androidx.compose.ui.Alignment
@@ -142,6 +148,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
@@ -207,6 +214,8 @@ fun SettingsScreen(
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { focusManager.clearFocus() }
     val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val navBottomPadding = 88.dp + navBarPadding
+    // Narrow split-screen / freeform windows (down to ~220dp) can't fit the labelled tab bar.
+    val compact = LocalConfiguration.current.screenWidthDp < COMPACT_WIDTH_DP
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -224,6 +233,8 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                // Side nav bar (3-button landscape) and side cutouts; top/bottom are handled below.
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         ) {
             HorizontalPager(
                 state = pagerState,
@@ -258,19 +269,25 @@ fun SettingsScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 16.dp, start = 16.dp, end = 16.dp),
+                    .padding(bottom = 16.dp, start = if (compact) 8.dp else 16.dp, end = if (compact) 8.dp else 16.dp),
                 shape = RoundedCornerShape(40.dp),
                 tonalElevation = 6.dp,
                 shadowElevation = 16.dp
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = if (compact) 4.dp else 8.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(if (compact) 0.dp else 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     tabs.forEachIndexed { index, title ->
                         val selected = pagerState.currentPage == index
-                        if (selected) {
+                        if (selected && compact) {
+                            FilledTonalIconButton(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }) {
+                                Icon(imageVector = tabIcons[index], contentDescription = title, modifier = Modifier.size(22.dp))
+                            }
+                        } else if (selected) {
                             androidx.compose.material3.Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
                                 shape = RoundedCornerShape(28.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer
@@ -333,8 +350,8 @@ private fun GeneralTab(
     val a11yNoticeHidden by viewModel.a11yNoticeHidden.collectAsState()
     val a11yNoticeDismissed by viewModel.a11yNoticeDismissed.collectAsState()
     val context = LocalContext.current
-    var batteryUsageExpanded by remember { mutableStateOf(false) }
-    var permissionsExpanded by remember { mutableStateOf(false) }
+    var batteryUsageExpanded by rememberSaveable { mutableStateOf(false) }
+    var permissionsExpanded by rememberSaveable { mutableStateOf(false) }
 
     val backupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         uri?.let { viewModel.exportBackup(it) }
@@ -370,12 +387,10 @@ private fun GeneralTab(
                     Text(stringResource(R.string.settings_grant_permission_button))
                 }
             } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                // Stack the button under the text in narrow windows so the status isn't squeezed.
+                val compact = LocalConfiguration.current.screenWidthDp < COMPACT_WIDTH_DP
+                val statusText: @Composable () -> Unit = {
+                    Column {
                         Text(
                             text = if (overlayEnabled) stringResource(R.string.settings_overlay_status_running) else stringResource(R.string.settings_overlay_status_stopped),
                             style = MaterialTheme.typography.bodyLarge
@@ -386,6 +401,8 @@ private fun GeneralTab(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+                val toggleButton: @Composable () -> Unit = {
                     if (overlayEnabled) {
                         OutlinedButton(
                             onClick = viewModel::stopOverlay,
@@ -403,6 +420,20 @@ private fun GeneralTab(
                             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                             Text(stringResource(R.string.settings_start_button))
                         }
+                    }
+                }
+                if (compact) {
+                    statusText()
+                    Spacer(modifier = Modifier.height(8.dp))
+                    toggleButton()
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(modifier = Modifier.weight(1f)) { statusText() }
+                        toggleButton()
                     }
                 }
                 if (!hasAccessibilityPermission && !a11yNoticeHidden && !a11yNoticeDismissed) {
@@ -574,7 +605,7 @@ private fun GeneralTab(
             }
         }
 
-        var showResetDialog by remember { mutableStateOf(false) }
+        var showResetDialog by rememberSaveable { mutableStateOf(false) }
         SettingsCard(title = stringResource(R.string.settings_reset_card_title)) {
             OutlinedButton(
                 onClick = { showResetDialog = true },
@@ -678,7 +709,7 @@ private fun AboutCard() {
     val versionName = remember {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
     }
-    var showAboutWhatsNew by remember { mutableStateOf(false) }
+    var showAboutWhatsNew by rememberSaveable { mutableStateOf(false) }
     val openLink = { url: String -> openUrl(context, url) }
     SettingsCard(title = stringResource(R.string.settings_about_card_title)) {
         Text(
@@ -1016,9 +1047,12 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
     val appGridColumns by viewModel.appGridColumns.collectAsState()
     val appGridIconSize by viewModel.appGridIconSize.collectAsState()
     val showRecentAppsRow by viewModel.showRecentAppsRow.collectAsState()
-    var showHideAppPicker by remember { mutableStateOf(false) }
-    var editingGroup by remember { mutableStateOf<AppGroup?>(null) }
+    var showHideAppPicker by rememberSaveable { mutableStateOf(false) }
+    var editingGroupId by rememberSaveable { mutableStateOf<String?>(null) }
     val defaultGroupName = stringResource(R.string.app_group_default_name, appGroups.size + 1)
+    val editingGroup = editingGroupId?.let { id ->
+        appGroups.firstOrNull { it.first.id == id }?.first ?: AppGroup(id, defaultGroupName, "folder", emptyList())
+    }
 
     editingGroup?.let { group ->
         AppGroupDialog(
@@ -1028,13 +1062,13 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
             iconShape = iconShape,
             onSave = {
                 viewModel.saveAppGroup(it)
-                editingGroup = null
+                editingGroupId = null
             },
             onDelete = {
                 viewModel.deleteAppGroup(group.id)
-                editingGroup = null
+                editingGroupId = null
             },
-            onDismiss = { editingGroup = null }
+            onDismiss = { editingGroupId = null }
         )
     }
 
@@ -1075,14 +1109,14 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                 apps = apps,
                 settings = taskbarSettings,
                 iconShape = iconShape,
-                onClick = { editingGroup = group }
+                onClick = { editingGroupId = group.id }
             )
         }
         if (appGroups.size < MAX_APP_GROUPS) {
             item(key = "add_panel") {
                 OutlinedButton(
                     onClick = {
-                        editingGroup = AppGroup(java.util.UUID.randomUUID().toString(), defaultGroupName, "folder", emptyList())
+                        editingGroupId = java.util.UUID.randomUUID().toString()
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -1229,7 +1263,7 @@ internal fun PinnedAppsReorderCard(
 ) {
     val allApps by viewModel.allApps.collectAsState()
     val pinnedPackages = remember(pinnedApps) { pinnedApps.map { it.packageName }.toSet() }
-    var showPicker by remember { mutableStateOf(false) }
+    var showPicker by rememberSaveable { mutableStateOf(false) }
     val onToggle: (String) -> Unit = { pkg ->
         if (pkg in pinnedPackages) viewModel.unpinApp(pkg) else viewModel.pinApp(pkg)
     }
@@ -1335,6 +1369,13 @@ private fun AppGroupPreview(
     }
 }
 
+private const val COMPACT_WIDTH_DP = 360
+
+private val AppGroupSaver = listSaver<AppGroup, Any>(
+    save = { listOf(it.id, it.name, it.iconKey, ArrayList(it.packages), it.enabled) },
+    restore = { AppGroup(it[0] as String, it[1] as String, it[2] as String, (it[3] as List<*>).map { p -> p as String }, it[4] as Boolean) }
+)
+
 @Composable
 private fun AppGroupDialog(
     initial: AppGroup,
@@ -1347,9 +1388,9 @@ private fun AppGroupDialog(
 ) {
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     if (!lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) return
-    var draft by remember(initial.id) { mutableStateOf(initial) }
-    var showPicker by remember { mutableStateOf(false) }
-    var showIcons by remember { mutableStateOf(false) }
+    var draft by rememberSaveable(initial.id, stateSaver = AppGroupSaver) { mutableStateOf(initial) }
+    var showPicker by rememberSaveable { mutableStateOf(false) }
+    var showIcons by rememberSaveable { mutableStateOf(false) }
     val appsByPackage = remember(allApps) { allApps.associateBy { it.packageName } }
     val draftApps = remember(draft.packages, appsByPackage) { draft.packages.mapNotNull { appsByPackage[it] } }
 
@@ -1713,7 +1754,7 @@ private fun AppPickerGrid(
     showSearch: Boolean,
     onToggle: (String) -> Unit
 ) {
-    var query by remember { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     val filtered = remember(apps, query) {
         if (query.isBlank()) apps
         else apps.filter { it.label.contains(query, ignoreCase = true) }

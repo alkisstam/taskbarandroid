@@ -2,6 +2,8 @@
 
 package com.alkisstam.taskbar.ui.settings
 
+import android.os.Build
+import android.view.WindowManager
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.foundation.layout.PaddingValues
@@ -113,6 +115,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -163,10 +166,10 @@ fun PillSettingsScreen(
     modifier: Modifier = Modifier,
     bottomPadding: Dp = 0.dp
 ) {
-    var pillExpanded by remember { mutableStateOf(false) }
-    var dockExpanded by remember { mutableStateOf(false) }
-    var themeExpanded by remember { mutableStateOf(false) }
-    var extrasExpanded by remember { mutableStateOf(false) }
+    var pillExpanded by rememberSaveable { mutableStateOf(false) }
+    var dockExpanded by rememberSaveable { mutableStateOf(false) }
+    var themeExpanded by rememberSaveable { mutableStateOf(false) }
+    var extrasExpanded by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -353,8 +356,15 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
 private fun PillSectionContent(viewModel: TaskbarViewModel) {
     val pillSettings by viewModel.pillSettings.collectAsState()
     val configuration = LocalConfiguration.current
-    val widthMax = configuration.screenWidthDp.toFloat()
-    val heightMax = (configuration.screenHeightDp / 2).toFloat()
+    val context = LocalContext.current
+    // The pill spans the whole display, not this window (which may be split-screen or freeform).
+    val (widthMax, heightMax) = remember(configuration) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = context.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+            val density = context.resources.displayMetrics.density
+            bounds.width() / density to bounds.height() / density / 2
+        } else configuration.screenWidthDp.toFloat() to configuration.screenHeightDp / 2f
+    }
     // Android honours at most 200dp of back-gesture exclusion per edge.
     val pillHeightMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) heightMax else minOf(heightMax, 200f)
 
@@ -996,8 +1006,8 @@ fun SettingsSlider(
     onValueChange: (Float) -> Unit
 ) {
     var localValue by remember(value) { mutableFloatStateOf(value) }
-    var isEditing by remember { mutableStateOf(false) }
-    var editText by remember { mutableStateOf("") }
+    var isEditing by rememberSaveable { mutableStateOf(false) }
+    var editText by rememberSaveable { mutableStateOf("") }
     var hasFocus by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
     val haptic = LocalHapticFeedback.current
@@ -1127,13 +1137,13 @@ private fun SurfaceTintColorPicker(
     themeMode: ThemeMode,
     onColorSelected: (Long) -> Unit
 ) {
-    var showCustomPicker by remember { mutableStateOf(false) }
+    var showCustomPicker by rememberSaveable { mutableStateOf(false) }
     val darkTheme = when (themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
-    var selectedTab by remember {
+    var selectedTab by rememberSaveable {
         mutableIntStateOf(
             if (currentColor != 0L && DARK_TINT_PRESETS.any { it.second == currentColor }) 1
             else if (currentColor == 0L && darkTheme) 1
@@ -1414,7 +1424,7 @@ private fun CustomColorPicker(
 ) {
     var base by remember { mutableStateOf(Color(initialColor)) }
     // 0 = lightest tint of base, 0.5 = base itself, 1 = black.
-    var shade by remember { mutableFloatStateOf(0.5f) }
+    var shade by rememberSaveable { mutableFloatStateOf(0.5f) }
     val picked = shadeOf(base, shade)
     val density = LocalDensity.current
 
