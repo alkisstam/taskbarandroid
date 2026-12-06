@@ -2,6 +2,7 @@ package com.alkisstam.taskbar.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -30,7 +31,11 @@ import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "taskbar_prefs")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "taskbar_prefs",
+    // Without this an unreadable file makes every later write throw, crashing the app on each save.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
@@ -184,6 +189,12 @@ class PreferencesRepository @Inject constructor(
     }
 
     private val repositoryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private fun <T> pref(key: Preferences.Key<T>, default: T): Flow<T> = safeData.map { it[key] ?: default }
+
+    private suspend fun <T> set(key: Preferences.Key<T>, value: T) {
+        context.dataStore.edit { it[key] = value }
+    }
 
     companion object {
         private val PINNED_APPS_KEY = stringPreferencesKey("pinned_apps")
@@ -469,23 +480,12 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val overlayEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[OVERLAY_ENABLED_KEY] ?: false
-    }
+    val overlayEnabled: Flow<Boolean> = pref(OVERLAY_ENABLED_KEY, false)
 
-    val iconPackPackage: Flow<String> = safeData.map { prefs ->
-        prefs[ICON_PACK_KEY] ?: ""
-    }
+    val iconPackPackage: Flow<String> = pref(ICON_PACK_KEY, "")
+    suspend fun setIconPackPackage(packageName: String) = set(ICON_PACK_KEY, packageName)
 
-    suspend fun setIconPackPackage(packageName: String) {
-        context.dataStore.edit { prefs ->
-            prefs[ICON_PACK_KEY] = packageName
-        }
-    }
-
-    val appLanguageTag: Flow<String> = safeData.map { prefs ->
-        prefs[APP_LANGUAGE_TAG_KEY] ?: ""
-    }
+    val appLanguageTag: Flow<String> = pref(APP_LANGUAGE_TAG_KEY, "")
 
     private fun applyLocale(tag: String) {
         val locales = if (tag.isEmpty()) LocaleListCompat.getEmptyLocaleList()
@@ -512,11 +512,7 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    suspend fun setOverlayEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[OVERLAY_ENABLED_KEY] = enabled
-        }
-    }
+    suspend fun setOverlayEnabled(enabled: Boolean) = set(OVERLAY_ENABLED_KEY, enabled)
 
     suspend fun pinApp(packageName: String) {
         context.dataStore.edit { prefs ->
@@ -610,19 +606,10 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val autoHideInFullscreen: Flow<Boolean> = safeData.map { prefs ->
-        prefs[AUTO_HIDE_FULLSCREEN_KEY] ?: false
-    }
+    val autoHideInFullscreen: Flow<Boolean> = pref(AUTO_HIDE_FULLSCREEN_KEY, false)
+    suspend fun setAutoHideInFullscreen(enabled: Boolean) = set(AUTO_HIDE_FULLSCREEN_KEY, enabled)
 
-    suspend fun setAutoHideInFullscreen(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[AUTO_HIDE_FULLSCREEN_KEY] = enabled
-        }
-    }
-
-    val a11yNoticeHidden: Flow<Boolean> = safeData.map { prefs ->
-        prefs[A11Y_NOTICE_HIDDEN_KEY] ?: false
-    }
+    val a11yNoticeHidden: Flow<Boolean> = pref(A11Y_NOTICE_HIDDEN_KEY, false)
 
     suspend fun setA11yNoticeHidden() {
         context.dataStore.edit { prefs ->
@@ -630,29 +617,13 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val autoHideInLandscape: Flow<Boolean> = safeData.map { prefs ->
-        prefs[AUTO_HIDE_LANDSCAPE_KEY] ?: false
-    }
+    val autoHideInLandscape: Flow<Boolean> = pref(AUTO_HIDE_LANDSCAPE_KEY, false)
+    suspend fun setAutoHideInLandscape(enabled: Boolean) = set(AUTO_HIDE_LANDSCAPE_KEY, enabled)
 
-    suspend fun setAutoHideInLandscape(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[AUTO_HIDE_LANDSCAPE_KEY] = enabled
-        }
-    }
+    val dockPinned: Flow<Boolean> = pref(DOCK_PINNED_KEY, false)
+    suspend fun setDockPinned(enabled: Boolean) = set(DOCK_PINNED_KEY, enabled)
 
-    val dockPinned: Flow<Boolean> = safeData.map { prefs ->
-        prefs[DOCK_PINNED_KEY] ?: false
-    }
-
-    suspend fun setDockPinned(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[DOCK_PINNED_KEY] = enabled
-        }
-    }
-
-    val pinDockControlEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[PIN_DOCK_CONTROL_ENABLED_KEY] ?: true
-    }
+    val pinDockControlEnabled: Flow<Boolean> = pref(PIN_DOCK_CONTROL_ENABLED_KEY, true)
 
     suspend fun setPinDockControlEnabled(enabled: Boolean) {
         context.dataStore.edit { prefs ->
@@ -662,65 +633,23 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val disableOnLockscreen: Flow<Boolean> = safeData.map { prefs ->
-        prefs[DISABLE_ON_LOCKSCREEN_KEY] ?: false
-    }
+    val disableOnLockscreen: Flow<Boolean> = pref(DISABLE_ON_LOCKSCREEN_KEY, false)
+    suspend fun setDisableOnLockscreen(enabled: Boolean) = set(DISABLE_ON_LOCKSCREEN_KEY, enabled)
 
-    suspend fun setDisableOnLockscreen(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[DISABLE_ON_LOCKSCREEN_KEY] = enabled
-        }
-    }
+    val hapticFeedbackEnabled: Flow<Boolean> = pref(HAPTIC_FEEDBACK_KEY, false)
+    suspend fun setHapticFeedbackEnabled(enabled: Boolean) = set(HAPTIC_FEEDBACK_KEY, enabled)
 
-    val hapticFeedbackEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[HAPTIC_FEEDBACK_KEY] ?: false
-    }
+    val floatingWindowsEnabled: Flow<Boolean> = pref(FLOATING_WINDOWS_KEY, false)
+    suspend fun setFloatingWindowsEnabled(enabled: Boolean) = set(FLOATING_WINDOWS_KEY, enabled)
 
-    suspend fun setHapticFeedbackEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[HAPTIC_FEEDBACK_KEY] = enabled
-        }
-    }
+    val floatingWindowsOnTap: Flow<Boolean> = pref(FLOATING_ON_TAP_KEY, false)
+    suspend fun setFloatingWindowsOnTap(enabled: Boolean) = set(FLOATING_ON_TAP_KEY, enabled)
 
-    val floatingWindowsEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[FLOATING_WINDOWS_KEY] ?: false
-    }
+    val quickControlsEnabled: Flow<Boolean> = pref(QUICK_CONTROLS_ENABLED_KEY, true)
+    suspend fun setQuickControlsEnabled(enabled: Boolean) = set(QUICK_CONTROLS_ENABLED_KEY, enabled)
 
-    suspend fun setFloatingWindowsEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[FLOATING_WINDOWS_KEY] = enabled
-        }
-    }
-
-    val floatingWindowsOnTap: Flow<Boolean> = safeData.map { prefs ->
-        prefs[FLOATING_ON_TAP_KEY] ?: false
-    }
-
-    suspend fun setFloatingWindowsOnTap(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[FLOATING_ON_TAP_KEY] = enabled
-        }
-    }
-
-    val quickControlsEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[QUICK_CONTROLS_ENABLED_KEY] ?: true
-    }
-
-    suspend fun setQuickControlsEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[QUICK_CONTROLS_ENABLED_KEY] = enabled
-        }
-    }
-
-    val quickSettingsPanelEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[QUICK_SETTINGS_PANEL_ENABLED_KEY] ?: true
-    }
-
-    suspend fun setQuickSettingsPanelEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[QUICK_SETTINGS_PANEL_ENABLED_KEY] = enabled
-        }
-    }
+    val quickSettingsPanelEnabled: Flow<Boolean> = pref(QUICK_SETTINGS_PANEL_ENABLED_KEY, true)
+    suspend fun setQuickSettingsPanelEnabled(enabled: Boolean) = set(QUICK_SETTINGS_PANEL_ENABLED_KEY, enabled)
 
     val surfaceTintColor: Flow<Long> = safeData.map { prefs ->
         prefs[SURFACE_TINT_COLOR_KEY]?.toLongOrNull() ?: 0L
@@ -788,15 +717,8 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val taskbarVisible: Flow<Boolean> = safeData.map { prefs ->
-        prefs[TASKBAR_VISIBLE_KEY] ?: true
-    }
-
-    suspend fun setTaskbarVisible(visible: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[TASKBAR_VISIBLE_KEY] = visible
-        }
-    }
+    val taskbarVisible: Flow<Boolean> = pref(TASKBAR_VISIBLE_KEY, true)
+    suspend fun setTaskbarVisible(visible: Boolean) = set(TASKBAR_VISIBLE_KEY, visible)
 
     val controlsOrder: Flow<List<String>> = safeData.map { prefs ->
         val saved = prefs[CONTROLS_ORDER_KEY]
@@ -834,9 +756,7 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val onboardingComplete: Flow<Boolean> = safeData.map { prefs ->
-        prefs[ONBOARDING_COMPLETE_KEY] ?: false
-    }
+    val onboardingComplete: Flow<Boolean> = pref(ONBOARDING_COMPLETE_KEY, false)
 
     suspend fun setOnboardingComplete() {
         context.dataStore.edit { prefs ->
@@ -844,15 +764,8 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val lastSeenVersionCode: Flow<Int> = safeData.map { prefs ->
-        prefs[LAST_SEEN_VERSION_CODE_KEY] ?: 0
-    }
-
-    suspend fun setLastSeenVersionCode(code: Int) {
-        context.dataStore.edit { prefs ->
-            prefs[LAST_SEEN_VERSION_CODE_KEY] = code
-        }
-    }
+    val lastSeenVersionCode: Flow<Int> = pref(LAST_SEEN_VERSION_CODE_KEY, 0)
+    suspend fun setLastSeenVersionCode(code: Int) = set(LAST_SEEN_VERSION_CODE_KEY, code)
 
     suspend fun registerAppOpenAndShouldPromptReview(): Boolean {
         var shouldPrompt = false
@@ -867,95 +780,41 @@ class PreferencesRepository @Inject constructor(
         return shouldPrompt
     }
 
-    val musicPanelEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[MUSIC_PANEL_ENABLED_KEY] ?: false
-    }
+    val musicPanelEnabled: Flow<Boolean> = pref(MUSIC_PANEL_ENABLED_KEY, false)
+    suspend fun setMusicPanelEnabled(enabled: Boolean) = set(MUSIC_PANEL_ENABLED_KEY, enabled)
 
-    suspend fun setMusicPanelEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[MUSIC_PANEL_ENABLED_KEY] = enabled
-        }
-    }
+    val alwaysShowMusicPanel: Flow<Boolean> = pref(ALWAYS_SHOW_MUSIC_PANEL_KEY, false)
+    suspend fun setAlwaysShowMusicPanel(enabled: Boolean) = set(ALWAYS_SHOW_MUSIC_PANEL_KEY, enabled)
 
-    val alwaysShowMusicPanel: Flow<Boolean> = safeData.map { prefs ->
-        prefs[ALWAYS_SHOW_MUSIC_PANEL_KEY] ?: false
-    }
+    val iconsPillAutoHide: Flow<Boolean> = pref(PILL_AUTO_HIDE_KEY, false)
+    suspend fun setIconsPillAutoHide(enabled: Boolean) = set(PILL_AUTO_HIDE_KEY, enabled)
 
-    suspend fun setAlwaysShowMusicPanel(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[ALWAYS_SHOW_MUSIC_PANEL_KEY] = enabled
-        }
-    }
+    val iconsPillCentered: Flow<Boolean> = pref(PILL_CENTERED_KEY, false)
+    suspend fun setIconsPillCentered(enabled: Boolean) = set(PILL_CENTERED_KEY, enabled)
 
-    val iconsPillAutoHide: Flow<Boolean> = safeData.map { prefs ->
-        prefs[PILL_AUTO_HIDE_KEY] ?: false
-    }
+    val musicPanelOpen: Flow<Boolean> = pref(MUSIC_PANEL_OPEN_KEY, false)
+    suspend fun setMusicPanelOpen(value: Boolean) = set(MUSIC_PANEL_OPEN_KEY, value)
 
-    suspend fun setIconsPillAutoHide(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[PILL_AUTO_HIDE_KEY] = enabled
-        }
-    }
+    val fuzzySearchEnabled: Flow<Boolean> = pref(FUZZY_SEARCH_ENABLED_KEY, false)
+    suspend fun setFuzzySearchEnabled(enabled: Boolean) = set(FUZZY_SEARCH_ENABLED_KEY, enabled)
 
-    val iconsPillCentered: Flow<Boolean> = safeData.map { prefs ->
-        prefs[PILL_CENTERED_KEY] ?: false
-    }
+    val showRecentApps: Flow<Boolean> = pref(SHOW_RECENT_APPS_KEY, false)
+    suspend fun setShowRecentApps(enabled: Boolean) = set(SHOW_RECENT_APPS_KEY, enabled)
 
-    suspend fun setIconsPillCentered(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[PILL_CENTERED_KEY] = enabled
-        }
-    }
-
-    val musicPanelOpen: Flow<Boolean> = safeData.map { prefs ->
-        prefs[MUSIC_PANEL_OPEN_KEY] ?: false
-    }
-
-    suspend fun setMusicPanelOpen(value: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[MUSIC_PANEL_OPEN_KEY] = value
-        }
-    }
-
-    val fuzzySearchEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[FUZZY_SEARCH_ENABLED_KEY] ?: false
-    }
-
-    suspend fun setFuzzySearchEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[FUZZY_SEARCH_ENABLED_KEY] = enabled
-        }
-    }
-
-    val showRecentApps: Flow<Boolean> = safeData.map { prefs ->
-        prefs[SHOW_RECENT_APPS_KEY] ?: false
-    }
-
-    suspend fun setShowRecentApps(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[SHOW_RECENT_APPS_KEY] = enabled
-        }
-    }
-
-    val showRecentAppsRow: Flow<Boolean> = safeData.map { prefs ->
-        prefs[SHOW_RECENT_APPS_ROW_KEY] ?: false
-    }
-
-    suspend fun setShowRecentAppsRow(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[SHOW_RECENT_APPS_ROW_KEY] = enabled
-        }
-    }
+    val showRecentAppsRow: Flow<Boolean> = pref(SHOW_RECENT_APPS_ROW_KEY, false)
+    suspend fun setShowRecentAppsRow(enabled: Boolean) = set(SHOW_RECENT_APPS_ROW_KEY, enabled)
 
     val recentOpenedApps: Flow<List<String>> = safeData.map { prefs ->
         prefs[RECENT_OPENED_APPS_KEY]?.let { deserializeStringList(it) } ?: emptyList()
     }
 
-    suspend fun addRecentOpenedApp(packageName: String) {
+    // One write per launch: each edit rewrites the whole prefs file and re-runs every collector.
+    suspend fun recordLaunch(packageName: String) {
         context.dataStore.edit { prefs ->
-            val current = prefs[RECENT_OPENED_APPS_KEY]?.let { deserializeStringList(it) } ?: emptyList()
-            val updated = (listOf(packageName) + current.filterNot { it == packageName }).take(5)
-            prefs[RECENT_OPENED_APPS_KEY] = serializeStringList(updated)
+            val recent = prefs[RECENT_OPENED_APPS_KEY]?.let { deserializeStringList(it) } ?: emptyList()
+            prefs[RECENT_OPENED_APPS_KEY] = serializeStringList((listOf(packageName) + recent.filterNot { it == packageName }).take(5))
+            val counts = prefs[APP_LAUNCH_COUNTS_KEY]?.let { deserializeLaunchCounts(it) } ?: emptyMap()
+            prefs[APP_LAUNCH_COUNTS_KEY] = serializeLaunchCounts(counts + (packageName to ((counts[packageName] ?: 0) + 1)))
         }
     }
 
@@ -972,14 +831,6 @@ class PreferencesRepository @Inject constructor(
     val appLaunchCounts: Flow<Map<String, Int>> = safeData.map { prefs ->
         prefs[APP_LAUNCH_COUNTS_KEY]?.let { deserializeLaunchCounts(it) } ?: emptyMap()
     }.flowOn(Dispatchers.Default)
-
-    suspend fun incrementLaunchCount(packageName: String) {
-        context.dataStore.edit { prefs ->
-            val current = prefs[APP_LAUNCH_COUNTS_KEY]?.let { deserializeLaunchCounts(it) } ?: emptyMap()
-            val updated = current + (packageName to ((current[packageName] ?: 0) + 1))
-            prefs[APP_LAUNCH_COUNTS_KEY] = serializeLaunchCounts(updated)
-        }
-    }
 
     // Package -> Rect.flattenToString() of the app's last floating window. Device-specific, so not backed up.
     val floatingWindowBounds: Flow<Map<String, String>> = safeData.map { prefs ->
@@ -1013,96 +864,36 @@ class PreferencesRepository @Inject constructor(
         }
     }
 
-    val panelOutlineEnabled: Flow<Boolean> = safeData.map { prefs ->
-        prefs[PANEL_OUTLINE_KEY] ?: false
-    }
+    val panelOutlineEnabled: Flow<Boolean> = pref(PANEL_OUTLINE_KEY, false)
+    suspend fun setPanelOutlineEnabled(enabled: Boolean) = set(PANEL_OUTLINE_KEY, enabled)
 
-    suspend fun setPanelOutlineEnabled(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[PANEL_OUTLINE_KEY] = enabled
-        }
-    }
+    val translucentMode: Flow<Boolean> = pref(TRANSLUCENT_MODE_KEY, false)
+    suspend fun setTranslucentMode(enabled: Boolean) = set(TRANSLUCENT_MODE_KEY, enabled)
 
-    val translucentMode: Flow<Boolean> = safeData.map { prefs ->
-        prefs[TRANSLUCENT_MODE_KEY] ?: false
-    }
+    val translucentAlpha: Flow<Float> = pref(TRANSLUCENT_ALPHA_KEY, 0.90f)
+    suspend fun setTranslucentAlpha(value: Float) = set(TRANSLUCENT_ALPHA_KEY, value)
 
-    suspend fun setTranslucentMode(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[TRANSLUCENT_MODE_KEY] = enabled
-        }
-    }
+    val grainAlpha: Flow<Float> = pref(GRAIN_ALPHA_KEY, 0.02f)
+    suspend fun setGrainAlpha(value: Float) = set(GRAIN_ALPHA_KEY, value)
 
-    val translucentAlpha: Flow<Float> = safeData.map { prefs ->
-        prefs[TRANSLUCENT_ALPHA_KEY] ?: 0.90f
-    }
+    val blurRadiusDp: Flow<Float> = pref(BLUR_RADIUS_KEY, 24f)
+    suspend fun setBlurRadiusDp(value: Float) = set(BLUR_RADIUS_KEY, value)
 
-    suspend fun setTranslucentAlpha(value: Float) {
-        context.dataStore.edit { prefs ->
-            prefs[TRANSLUCENT_ALPHA_KEY] = value
-        }
-    }
+    val blurTint: Flow<Boolean> = pref(BLUR_TINT_KEY, false)
+    suspend fun setBlurTint(enabled: Boolean) = set(BLUR_TINT_KEY, enabled)
 
-    val grainAlpha: Flow<Float> = safeData.map { prefs ->
-        prefs[GRAIN_ALPHA_KEY] ?: 0.02f
-    }
-
-    suspend fun setGrainAlpha(value: Float) {
-        context.dataStore.edit { prefs ->
-            prefs[GRAIN_ALPHA_KEY] = value
-        }
-    }
-
-    val blurRadiusDp: Flow<Float> = safeData.map { prefs ->
-        prefs[BLUR_RADIUS_KEY] ?: 24f
-    }
-
-    suspend fun setBlurRadiusDp(value: Float) {
-        context.dataStore.edit { prefs ->
-            prefs[BLUR_RADIUS_KEY] = value
-        }
-    }
-
-    val blurTint: Flow<Boolean> = safeData.map { prefs ->
-        prefs[BLUR_TINT_KEY] ?: false
-    }
-
-    suspend fun setBlurTint(enabled: Boolean) {
-        context.dataStore.edit { prefs ->
-            prefs[BLUR_TINT_KEY] = enabled
-        }
-    }
-
-    val blurTintAlpha: Flow<Float> = safeData.map { prefs ->
-        prefs[BLUR_TINT_ALPHA_KEY] ?: 0.80f
-    }
-
-    suspend fun setBlurTintAlpha(value: Float) {
-        context.dataStore.edit { prefs ->
-            prefs[BLUR_TINT_ALPHA_KEY] = value
-        }
-    }
+    val blurTintAlpha: Flow<Float> = pref(BLUR_TINT_ALPHA_KEY, 0.80f)
+    suspend fun setBlurTintAlpha(value: Float) = set(BLUR_TINT_ALPHA_KEY, value)
 
     val appGridColumns: Flow<Int> = safeData.map { prefs ->
         // Clamped to the slider range: restore accepts any number, and GridCells.Fixed(0) throws.
         prefs[APP_GRID_COLUMNS_KEY]?.coerceIn(3, 6) ?: 4
     }
 
-    suspend fun setAppGridColumns(value: Int) {
-        context.dataStore.edit { prefs ->
-            prefs[APP_GRID_COLUMNS_KEY] = value
-        }
-    }
+    suspend fun setAppGridColumns(value: Int) = set(APP_GRID_COLUMNS_KEY, value)
 
-    val appGridIconSize: Flow<Float> = safeData.map { prefs ->
-        prefs[APP_GRID_ICON_SIZE_KEY] ?: 48f
-    }
-
-    suspend fun setAppGridIconSize(value: Float) {
-        context.dataStore.edit { prefs ->
-            prefs[APP_GRID_ICON_SIZE_KEY] = value
-        }
-    }
+    val appGridIconSize: Flow<Float> = pref(APP_GRID_ICON_SIZE_KEY, 48f)
+    suspend fun setAppGridIconSize(value: Float) = set(APP_GRID_ICON_SIZE_KEY, value)
 
     suspend fun exportToJson(): String = exportPrefs(safeData.first()).toString()
 

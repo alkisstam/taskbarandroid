@@ -3,6 +3,7 @@ package com.alkisstam.taskbar.data
 import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -23,7 +24,11 @@ import java.io.InputStream
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.clipboardDataStore: DataStore<Preferences> by preferencesDataStore(name = "clipboard_prefs")
+private val Context.clipboardDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "clipboard_prefs",
+    // Without this an unreadable file makes every later write throw, crashing the app on each save.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 enum class ClipType { TEXT, IMAGE, PDF, URL, TEXT_FILE, DOCUMENT }
 

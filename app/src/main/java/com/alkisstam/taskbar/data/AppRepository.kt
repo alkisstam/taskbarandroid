@@ -398,14 +398,20 @@ class AppRepository @Inject constructor(
     }
 
     private fun findFreeformTask(packageName: String): Pair<Int, Rect>? {
-        val taskLine = Regex("""taskId=(\d+): ${Regex.escape(packageName)}/\S* bounds=\[(-?\d+),(-?\d+)]\[(-?\d+),(-?\d+)].*visible=true""")
-        for (block in shell("am", "stack", "list").second.split(Regex("(?=RootTask id=)"))) {
-            if (!block.contains("mWindowingMode=freeform")) continue
-            val m = taskLine.find(block) ?: continue
-            val (id, l, t, r, b) = m.destructured
-            return id.toInt() to Rect(l.toInt(), t.toInt(), r.toInt(), b.toInt())
-        }
-        return null
+        val (id, l, t, r, b) = parseFreeformTask(shell("am", "stack", "list").second, packageName) ?: return null
+        return id to Rect(l, t, r, b)
     }
 
+    companion object {
+        // [taskId, left, top, right, bottom] of the package's visible freeform task in `am stack list` output.
+        internal fun parseFreeformTask(output: String, packageName: String): List<Int>? {
+            val taskLine = Regex("""taskId=(\d+): ${Regex.escape(packageName)}/\S* bounds=\[(-?\d+),(-?\d+)]\[(-?\d+),(-?\d+)].*visible=true""")
+            for (block in output.split(Regex("(?=RootTask id=)"))) {
+                if (!block.contains("mWindowingMode=freeform")) continue
+                val m = taskLine.find(block) ?: continue
+                return m.groupValues.drop(1).map { it.toInt() }
+            }
+            return null
+        }
+    }
 }

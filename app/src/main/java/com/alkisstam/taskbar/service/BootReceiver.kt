@@ -20,7 +20,8 @@ class BootReceiver : BroadcastReceiver() {
     lateinit var prefsRepository: PreferencesRepository
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        // An app update kills the process and Android does not restart its services.
+        if (intent.action != Intent.ACTION_BOOT_COMPLETED && intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
 
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
@@ -31,7 +32,7 @@ class BootReceiver : BroadcastReceiver() {
                     context.startForegroundService(serviceIntent)
                 }
             } catch (e: Exception) {
-                Log.w("BootReceiver", "Failed to start overlay service on boot", e)
+                Log.w("BootReceiver", "Failed to start overlay service on ${intent.action}", e)
             } finally {
                 pendingResult.finish()
             }

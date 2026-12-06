@@ -503,21 +503,6 @@ class TaskbarViewModel @Inject constructor(
         return flat.split(':').any { ComponentName.unflattenFromString(it.trim()) == componentName }
     }
 
-    fun launchApp(packageName: String) {
-        appRepository.launchApp(packageName)
-    }
-
-    fun launchAppTap(packageName: String) {
-        if (floatingWindowsEnabled.value && floatingWindowsOnTap.value) appRepository.launchAppFloating(packageName)
-        else appRepository.launchApp(packageName)
-    }
-
-    // With floating windows off, the alternate gesture is a normal launch, like a tap.
-    fun launchAppAlternate(packageName: String) {
-        if (!floatingWindowsEnabled.value || floatingWindowsOnTap.value) appRepository.launchApp(packageName)
-        else appRepository.launchAppFloating(packageName)
-    }
-
     fun pinApp(packageName: String) {
         viewModelScope.launch {
             prefsRepository.pinApp(packageName)

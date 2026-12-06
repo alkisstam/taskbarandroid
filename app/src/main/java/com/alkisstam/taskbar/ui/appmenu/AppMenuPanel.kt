@@ -81,7 +81,7 @@ fun AppMenuPanel(
     val taskbarSettings by taskbarViewModel.taskbarSettings.collectAsState()
     val showRecentAppsRow by viewModel.showRecentAppsRow.collectAsState()
     val recentApps by viewModel.recentApps.collectAsState()
-    val appSortOrder by viewModel.appSortOrder.collectAsState()
+    val appSortOrder by taskbarViewModel.appSortOrder.collectAsState()
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
     val panelShape = RoundedCornerShape(32.dp)
@@ -155,9 +155,9 @@ fun AppMenuPanel(
                     onLaunchApp = { pkg -> viewModel.launchAppTap(pkg); onHideTaskbar() },
                     altLaunchLabel = altLaunchLabel,
                     onAltLaunchApp = { pkg -> viewModel.launchAppAlternate(pkg); onHideTaskbar() },
-                    onPinApp = viewModel::pinApp,
-                    onUnpinApp = viewModel::unpinApp,
-                    onHideApp = viewModel::hideApp,
+                    onPinApp = taskbarViewModel::pinApp,
+                    onUnpinApp = taskbarViewModel::unpinApp,
+                    onHideApp = taskbarViewModel::hideApp,
                     columns = appGridColumns,
                     iconShape = taskbarSettings.iconShape,
                     iconSize = appGridIconSize.dp,
@@ -207,7 +207,7 @@ fun AppMenuPanel(
                         Box(contentAlignment = Alignment.Center) {
                             AppSortMenuButton(
                                 currentOrder = appSortOrder,
-                                onSelect = viewModel::setAppSortOrder
+                                onSelect = taskbarViewModel::setAppSortOrder
                             )
                         }
                     }
