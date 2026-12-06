@@ -239,23 +239,35 @@ class NotificationHistoryRepository @Inject constructor(
 
     fun open(id: String): Boolean {
         val intent = _live.value[id]?.contentIntent ?: return false
-        // Started from a service, so opt in to the overlay's background-start privilege.
-        // The tap comes from a visible overlay window, so ALLOW_IF_VISIBLE is enough on 36+.
-        val options = when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
-                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
-                .toBundle()
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> @Suppress("DEPRECATION") ActivityOptions.makeBasic()
-                .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
-                .toBundle()
-            else -> null
-        }
         return try {
-            intent.send(context, 0, null, null, null, null, options)
+            intent.send(context, 0, null, null, null, null, backgroundStartOptions())
             true
         } catch (e: PendingIntent.CanceledException) {
             false
         }
+    }
+
+    fun sendAction(id: String, action: Notification.Action) {
+        try {
+            action.actionIntent?.send(context, 0, null, null, null, null, backgroundStartOptions())
+        } catch (e: PendingIntent.CanceledException) {
+            // App cancelled the intent since the notification was captured; nothing to do.
+        }
+        // Apps that keep the notification after e.g. "Mark as read" never re-post it, so the
+        // buttons would otherwise linger.
+        clearActions(id)
+    }
+
+    // Started from a service, so opt in to the overlay's background-start privilege.
+    // The tap comes from a visible overlay window, so ALLOW_IF_VISIBLE is enough on 36+.
+    private fun backgroundStartOptions(): Bundle? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE)
+            .toBundle()
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> @Suppress("DEPRECATION") ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+            .toBundle()
+        else -> null
     }
 
     // Messaging apps re-post the same key with the whole recent conversation, so the

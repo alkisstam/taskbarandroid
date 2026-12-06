@@ -480,7 +480,7 @@ private fun TodoListItem(
     if (isEditing) {
         NoteComposer(
             initialText = todo.content,
-            placeholder = "Add a to-do…",
+            placeholder = stringResource(R.string.notes_panel_todo_placeholder),
             onSave = onSaveEdit,
             onCancel = onCancelEdit
         )

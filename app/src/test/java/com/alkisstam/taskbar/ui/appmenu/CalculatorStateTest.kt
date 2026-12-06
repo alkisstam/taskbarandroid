@@ -119,4 +119,12 @@ class CalculatorStateTest {
         assertEquals("-2", negative.operator('+').digit("1").equals("Error").expression)
         assertEquals("-11", negative.operator('-').digit("8").equals("Error").expression)
     }
+
+    @Test
+    fun `invalid function result shows Error, not a stale total`() {
+        val s = CalculatorState().digit("5").operator('+').digit("0").unary(errorText) { kotlin.math.ln(it) }
+        assertEquals("Error", s.expression)
+        assertEquals("Error", s.equals(errorText).expression)
+        assertEquals("3", s.digit("3").expression)
+    }
 }

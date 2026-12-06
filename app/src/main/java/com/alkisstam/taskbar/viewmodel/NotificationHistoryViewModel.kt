@@ -1,7 +1,6 @@
 package com.alkisstam.taskbar.viewmodel
 
 import android.app.Notification
-import android.app.PendingIntent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alkisstam.taskbar.data.LiveNotif
@@ -25,16 +24,7 @@ class NotificationHistoryViewModel(
 
     val selectedPackage = MutableStateFlow<String?>(null)
 
-    fun sendAction(id: String, action: Notification.Action) {
-        try {
-            action.actionIntent?.send()
-        } catch (e: PendingIntent.CanceledException) {
-            // App cancelled the intent since the notification was captured; nothing to do.
-        }
-        // Apps that keep the notification after e.g. "Mark as read" never re-post it, so the
-        // buttons would otherwise linger.
-        repository.clearActions(id)
-    }
+    fun sendAction(id: String, action: Notification.Action) = repository.sendAction(id, action)
 
     fun sendReply(id: String, text: String): Boolean = repository.sendReply(id, text)
 

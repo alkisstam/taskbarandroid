@@ -166,6 +166,7 @@ internal data class CalculatorState(
         val op = tokens.getOrNull(opIdx)?.firstOrNull()
         val prefix = if (opIdx > 0) evaluate(tokens.subList(0, opIdx)) else 0.0
         val result = if (op == '+' || op == '-') prefix * (lastNum / 100.0) else lastNum / 100.0
+        if (!result.isFinite()) return copy(expression = errorText, justEvaluated = true)
         tokens[lastIdx] = formatResult(result, errorText)
         return copy(expression = tokens.joinToString(""), justEvaluated = false)
     }
@@ -179,7 +180,7 @@ internal data class CalculatorState(
 
     fun equals(errorText: String): CalculatorState {
         val safe = completeTokens(tokens())
-        if (safe.isEmpty()) return this
+        if (safe.isEmpty() || isError) return this
         return copy(expression = formatResult(evaluate(safe), errorText), justEvaluated = true)
     }
 
@@ -188,7 +189,9 @@ internal data class CalculatorState(
         if (tokens.isEmpty()) return this
         val lastIdx = tokens.size - 1
         val lastNum = tokens[lastIdx].toDoubleOrNull() ?: return this
-        tokens[lastIdx] = formatResult(fn(lastNum), errorText)
+        val result = fn(lastNum)
+        if (!result.isFinite()) return copy(expression = errorText, justEvaluated = true)
+        tokens[lastIdx] = formatResult(result, errorText)
         return copy(expression = tokens.joinToString(""), justEvaluated = false)
     }
 
