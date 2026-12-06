@@ -90,6 +90,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.R
+import com.alkisstam.taskbar.ui.clipboard.formatTimestamp
 import com.alkisstam.taskbar.data.IconShape
 import com.alkisstam.taskbar.data.LiveNotif
 import com.alkisstam.taskbar.data.NotificationEntry
@@ -533,20 +534,6 @@ private fun NotificationEntryContent(
                 ReplyField(onSend = { text -> onReply(text).also { if (it) replying = false } })
             }
         }
-    }
-}
-
-@Composable
-private fun formatTimestamp(timestamp: Long): String {
-    val diff = System.currentTimeMillis() - timestamp
-    val minutes = diff / 60_000
-    val hours = diff / 3_600_000
-    val days = diff / 86_400_000
-    return when {
-        minutes < 1 -> stringResource(R.string.notification_history_time_just_now)
-        minutes < 60 -> stringResource(R.string.notification_history_time_minutes_ago, minutes)
-        hours < 24 -> stringResource(R.string.notification_history_time_hours_ago, hours)
-        else -> stringResource(R.string.notification_history_time_days_ago, days)
     }
 }
 

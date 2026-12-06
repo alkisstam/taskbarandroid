@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d notifications</string>
     <string name="notification_history_collapse">Réduire</string>
     <string name="notification_history_expand">Développer</string>
-    <string name="notification_history_time_just_now">à l\'instant</string>
-    <string name="notification_history_time_minutes_ago">il y a %1$d min</string>
-    <string name="notification_history_time_hours_ago">il y a %1$d h</string>
-    <string name="notification_history_time_days_ago">il y a %1$d j</string>
     <string name="whats_new_dialog_title">Nouveautés</string>
     <string name="whats_new_dialog_title_single">Nouveautés de %1$s</string>
     <string name="whats_new_dialog_dismiss">Compris</string>

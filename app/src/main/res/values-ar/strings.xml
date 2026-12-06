@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d إشعارات</string>
     <string name="notification_history_collapse">طي</string>
     <string name="notification_history_expand">توسيع</string>
-    <string name="notification_history_time_just_now">الآن</string>
-    <string name="notification_history_time_minutes_ago">قبل %1$d دقيقة</string>
-    <string name="notification_history_time_hours_ago">قبل %1$d ساعة</string>
-    <string name="notification_history_time_days_ago">قبل %1$d يوم</string>
     <string name="whats_new_dialog_title">ما الجديد</string>
     <string name="whats_new_dialog_title_single">ما الجديد في %1$s</string>
     <string name="whats_new_dialog_dismiss">فهمت</string>

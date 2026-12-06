@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d bildirim</string>
     <string name="notification_history_collapse">Daralt</string>
     <string name="notification_history_expand">Genişlet</string>
-    <string name="notification_history_time_just_now">az önce</string>
-    <string name="notification_history_time_minutes_ago">%1$d dk önce</string>
-    <string name="notification_history_time_hours_ago">%1$d sa önce</string>
-    <string name="notification_history_time_days_ago">%1$d g önce</string>
     <string name="whats_new_dialog_title">Yenilikler</string>
     <string name="whats_new_dialog_title_single">%1$s Sürümündeki Yenilikler</string>
     <string name="whats_new_dialog_dismiss">Anladım</string>

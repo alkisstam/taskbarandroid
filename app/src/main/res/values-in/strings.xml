@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d notifikasi</string>
     <string name="notification_history_collapse">Ciutkan</string>
     <string name="notification_history_expand">Perluas</string>
-    <string name="notification_history_time_just_now">baru saja</string>
-    <string name="notification_history_time_minutes_ago">%1$d mnt lalu</string>
-    <string name="notification_history_time_hours_ago">%1$d jam lalu</string>
-    <string name="notification_history_time_days_ago">%1$d hr lalu</string>
     <string name="whats_new_dialog_title">Yang Baru</string>
     <string name="whats_new_dialog_title_single">Yang Baru di %1$s</string>
     <string name="whats_new_dialog_dismiss">Mengerti</string>

@@ -101,16 +101,22 @@ private fun evaluate(tokens: List<String>): Double {
         nums.add(tokens[idx + 1].toDoubleOrNull() ?: 0.0)
         idx += 2
     }
-    for (level in listOf("^", "×÷")) {
-        var i = 0
-        while (i < ops.size) {
-            if (ops[i] in level) {
-                nums[i] = compute(nums[i], ops[i], nums[i + 1])
-                nums.removeAt(i + 1)
-                ops.removeAt(i)
-            } else {
-                i++
-            }
+    // Powers group right to left: 2^3^2 = 2^9.
+    for (i in ops.indices.reversed()) {
+        if (ops[i] == '^') {
+            nums[i] = compute(nums[i], '^', nums[i + 1])
+            nums.removeAt(i + 1)
+            ops.removeAt(i)
+        }
+    }
+    var i = 0
+    while (i < ops.size) {
+        if (ops[i] in "×÷") {
+            nums[i] = compute(nums[i], ops[i], nums[i + 1])
+            nums.removeAt(i + 1)
+            ops.removeAt(i)
+        } else {
+            i++
         }
     }
     var total = nums[0]
@@ -231,6 +237,8 @@ private fun formatResult(value: Double, errorText: String): String {
     if (value == value.toLong().toDouble() && abs(value) < 1e15) {
         return value.toLong().toString()
     }
+    // Ten fixed decimals would round these to 0. Plain digits, since an exponent's '-' reads as an operator.
+    if (abs(value) < 1e-10) return java.math.BigDecimal(value).round(java.math.MathContext(10)).stripTrailingZeros().toPlainString()
     return String.format(java.util.Locale.US, "%.10f", value).trimEnd('0').trimEnd('.')
 }
 
