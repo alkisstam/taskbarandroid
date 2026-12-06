@@ -1,0 +1,6 @@
+Düzeltilenler
+• Dock, uygulama güncellemesinden sonra kendiliğinden yeniden başlar
+• Bir uygulamayı açan bildirim düğmeleri artık çalışıyor
+• Dock’tan açılan uygulamalar son ve en çok kullanılanlara sayılır
+• Hesap makinesi yanlış sonuç yerine Hata gösterir, üsleri ve çok küçük sayıları doğru hesaplar
+• Bir veri dosyası bozuksa artık her kayıtta çökme yok

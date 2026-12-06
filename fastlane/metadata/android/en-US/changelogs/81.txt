@@ -1,0 +1,6 @@
+Fixed
+• The dock starts again on its own after an app update
+• Notification buttons that open an app now work
+• Apps opened from the dock count toward recent and most-used apps
+• Calculator shows Error instead of a wrong result and handles powers and tiny numbers correctly
+• No more crash on every save if a data file is damaged

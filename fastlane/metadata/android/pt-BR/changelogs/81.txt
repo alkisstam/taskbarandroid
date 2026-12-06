@@ -1,0 +1,6 @@
+Corrigido
+• O dock volta a iniciar sozinho após atualizar o app
+• Botões de notificação que abrem um app agora funcionam
+• Apps abertos pelo dock contam como recentes e mais usados
+• A calculadora mostra Erro em vez de um resultado errado e calcula potências e números muito pequenos corretamente
+• O app não trava mais a cada salvamento se um arquivo de dados estiver danificado

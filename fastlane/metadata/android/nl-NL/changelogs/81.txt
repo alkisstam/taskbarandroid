@@ -1,0 +1,6 @@
+Opgelost
+• Het dock start na een app-update vanzelf weer
+• Meldingsknoppen die een app openen werken nu
+• Apps die je via het dock opent tellen mee bij recent en meest gebruikt
+• De rekenmachine toont Fout in plaats van een verkeerde uitkomst en rekent machten en heel kleine getallen goed
+• Geen crash meer bij elke opslag als een gegevensbestand beschadigd is

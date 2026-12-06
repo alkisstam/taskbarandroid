@@ -4,6 +4,21 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.26] - 2026-12-06
+
+Reliability fixes for the dock, notifications and calculator.
+
+### Fixed
+- **Dock after updates** — the dock starts again on its own after the app updates, even without the accessibility service.
+- **Damaged data** — if the settings, clipboard or notification history file is damaged, it is reset instead of crashing the app on every save.
+- **Dock launches count** — apps opened from the dock or an app group now show up in recent apps and the most-used sort.
+- **Notification buttons** — action buttons that open an app now work on Android 14 and later.
+- **Notification history** — an older copy of a notification arriving late no longer replaces the newer one.
+- **Calculator** — an invalid function result shows Error instead of a wrong number, powers group right to left (2^3^2 = 512), and very small results show their digits instead of 0.
+- **To-do hint** — the empty to-do placeholder is now translated.
+
+---
+
 ## [1.5.25] - 2026-12-04
 
 Better on foldables, in landscape and in split-screen.

@@ -1,0 +1,6 @@
+Behoben
+• Das Dock startet nach einem App-Update von selbst wieder
+• Benachrichtigungs-Buttons, die eine App öffnen, funktionieren jetzt
+• Aus dem Dock geöffnete Apps zählen zu zuletzt und meist genutzten Apps
+• Der Rechner zeigt Fehler statt eines falschen Ergebnisses und rechnet Potenzen und sehr kleine Zahlen richtig
+• Kein Absturz mehr bei jedem Speichern, wenn eine Datendatei beschädigt ist

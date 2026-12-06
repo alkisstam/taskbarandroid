@@ -176,6 +176,15 @@ val whatsNewReleases = listOf(
             "The pill stays on screen, and folding to the lock screen hides the dock",
             "Settings fit narrow split-screen windows, and a mouse works on a pinned dock"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.26",
+        versionCode = 81,
+        highlights = listOf(
+            "The dock starts again on its own after an update",
+            "Notification buttons that open an app now work",
+            "Calculator fixes, and apps opened from the dock count as recent"
+        )
     )
 )
 

@@ -1,0 +1,6 @@
+Corretto
+• Il dock si riavvia da solo dopo un aggiornamento dell'app
+• I pulsanti delle notifiche che aprono un'app ora funzionano
+• Le app aperte dal dock contano tra le recenti e le più usate
+• La calcolatrice mostra Errore invece di un risultato sbagliato e gestisce bene potenze e numeri molto piccoli
+• Nessun arresto a ogni salvataggio se un file di dati è danneggiato

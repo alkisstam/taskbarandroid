@@ -1,0 +1,6 @@
+Corrigé
+• Le dock redémarre tout seul après une mise à jour de l'app
+• Les boutons de notification qui ouvrent une app fonctionnent désormais
+• Les apps ouvertes depuis le dock comptent dans les récentes et les plus utilisées
+• La calculatrice affiche Erreur au lieu d'un mauvais résultat et gère bien les puissances et les très petits nombres
+• Plus de plantage à chaque enregistrement si un fichier de données est endommagé

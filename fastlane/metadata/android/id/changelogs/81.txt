@@ -1,0 +1,6 @@
+Diperbaiki
+• Dock kembali berjalan sendiri setelah aplikasi diperbarui
+• Tombol notifikasi yang membuka aplikasi kini berfungsi
+• Aplikasi yang dibuka dari dock dihitung sebagai terbaru dan paling sering dipakai
+• Kalkulator menampilkan Error alih-alih hasil yang salah, serta menghitung pangkat dan angka sangat kecil dengan benar
+• Tidak lagi crash setiap kali menyimpan jika file data rusak
