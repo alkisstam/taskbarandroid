@@ -426,8 +426,7 @@ class AppMenuViewModelTest {
         advanceUntilIdle()
         verify { appRepo.launchApp("com.a") }
         verify(exactly = 0) { appRepo.launchAppFloating(any()) }
-        coVerify { prefsRepo.incrementLaunchCount("com.a") }
-        coVerify { prefsRepo.addRecentOpenedApp("com.a") }
+        coVerify(exactly = 1) { prefsRepo.recordLaunch("com.a") }
     }
 
     // region Caffeine

@@ -603,10 +603,7 @@ class AppMenuViewModel(
     }
 
     private fun recordLaunchAndClose(packageName: String) {
-        viewModelScope.launch {
-            prefsRepository.addRecentOpenedApp(packageName)
-            prefsRepository.incrementLaunchCount(packageName)
-        }
+        viewModelScope.launch { prefsRepository.recordLaunch(packageName) }
         _menuVisible.value = false
         closeSearch()
     }
