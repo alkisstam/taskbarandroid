@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d सूचनाएं</string>
     <string name="notification_history_collapse">संक्षिप्त करें</string>
     <string name="notification_history_expand">विस्तृत करें</string>
-    <string name="notification_history_time_just_now">अभी अभी</string>
-    <string name="notification_history_time_minutes_ago">%1$d मिनट पहले</string>
-    <string name="notification_history_time_hours_ago">%1$d घंटे पहले</string>
-    <string name="notification_history_time_days_ago">%1$d दिन पहले</string>
     <string name="whats_new_dialog_title">नया क्या है</string>
     <string name="whats_new_dialog_title_single">%1$s में नया क्या है</string>
     <string name="whats_new_dialog_dismiss">समझ गया</string>

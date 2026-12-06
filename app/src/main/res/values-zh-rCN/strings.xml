@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d 条通知</string>
     <string name="notification_history_collapse">收起</string>
     <string name="notification_history_expand">展开</string>
-    <string name="notification_history_time_just_now">刚刚</string>
-    <string name="notification_history_time_minutes_ago">%1$d 分钟前</string>
-    <string name="notification_history_time_hours_ago">%1$d 小时前</string>
-    <string name="notification_history_time_days_ago">%1$d 天前</string>
     <string name="whats_new_dialog_title">更新内容</string>
     <string name="whats_new_dialog_title_single">%1$s 更新内容</string>
     <string name="whats_new_dialog_dismiss">知道了</string>

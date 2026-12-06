@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d Benachrichtigungen</string>
     <string name="notification_history_collapse">Einklappen</string>
     <string name="notification_history_expand">Ausklappen</string>
-    <string name="notification_history_time_just_now">gerade eben</string>
-    <string name="notification_history_time_minutes_ago">vor %1$d Min.</string>
-    <string name="notification_history_time_hours_ago">vor %1$d Std.</string>
-    <string name="notification_history_time_days_ago">vor %1$d T.</string>
     <string name="whats_new_dialog_title">Was ist neu</string>
     <string name="whats_new_dialog_title_single">Was ist neu in %1$s</string>
     <string name="whats_new_dialog_dismiss">Verstanden</string>

@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d уведомлений</string>
     <string name="notification_history_collapse">Свернуть</string>
     <string name="notification_history_expand">Развернуть</string>
-    <string name="notification_history_time_just_now">только что</string>
-    <string name="notification_history_time_minutes_ago">%1$d мин назад</string>
-    <string name="notification_history_time_hours_ago">%1$d ч назад</string>
-    <string name="notification_history_time_days_ago">%1$d дн назад</string>
     <string name="whats_new_dialog_title">Что нового</string>
     <string name="whats_new_dialog_title_single">Что нового в %1$s</string>
     <string name="whats_new_dialog_dismiss">Понятно</string>

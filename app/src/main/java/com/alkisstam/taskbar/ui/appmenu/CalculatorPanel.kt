@@ -101,16 +101,22 @@ private fun evaluate(tokens: List<String>): Double {
         nums.add(tokens[idx + 1].toDoubleOrNull() ?: 0.0)
         idx += 2
     }
-    for (level in listOf("^", "×÷")) {
-        var i = 0
-        while (i < ops.size) {
-            if (ops[i] in level) {
-                nums[i] = compute(nums[i], ops[i], nums[i + 1])
-                nums.removeAt(i + 1)
-                ops.removeAt(i)
-            } else {
-                i++
-            }
+    // Powers group right to left: 2^3^2 = 2^9.
+    for (i in ops.indices.reversed()) {
+        if (ops[i] == '^') {
+            nums[i] = compute(nums[i], '^', nums[i + 1])
+            nums.removeAt(i + 1)
+            ops.removeAt(i)
+        }
+    }
+    var i = 0
+    while (i < ops.size) {
+        if (ops[i] in "×÷") {
+            nums[i] = compute(nums[i], ops[i], nums[i + 1])
+            nums.removeAt(i + 1)
+            ops.removeAt(i)
+        } else {
+            i++
         }
     }
     var total = nums[0]
@@ -166,6 +172,7 @@ internal data class CalculatorState(
         val op = tokens.getOrNull(opIdx)?.firstOrNull()
         val prefix = if (opIdx > 0) evaluate(tokens.subList(0, opIdx)) else 0.0
         val result = if (op == '+' || op == '-') prefix * (lastNum / 100.0) else lastNum / 100.0
+        if (!result.isFinite()) return copy(expression = errorText, justEvaluated = true)
         tokens[lastIdx] = formatResult(result, errorText)
         return copy(expression = tokens.joinToString(""), justEvaluated = false)
     }
@@ -179,7 +186,7 @@ internal data class CalculatorState(
 
     fun equals(errorText: String): CalculatorState {
         val safe = completeTokens(tokens())
-        if (safe.isEmpty()) return this
+        if (safe.isEmpty() || isError) return this
         return copy(expression = formatResult(evaluate(safe), errorText), justEvaluated = true)
     }
 
@@ -188,7 +195,9 @@ internal data class CalculatorState(
         if (tokens.isEmpty()) return this
         val lastIdx = tokens.size - 1
         val lastNum = tokens[lastIdx].toDoubleOrNull() ?: return this
-        tokens[lastIdx] = formatResult(fn(lastNum), errorText)
+        val result = fn(lastNum)
+        if (!result.isFinite()) return copy(expression = errorText, justEvaluated = true)
+        tokens[lastIdx] = formatResult(result, errorText)
         return copy(expression = tokens.joinToString(""), justEvaluated = false)
     }
 
@@ -228,6 +237,8 @@ private fun formatResult(value: Double, errorText: String): String {
     if (value == value.toLong().toDouble() && abs(value) < 1e15) {
         return value.toLong().toString()
     }
+    // Ten fixed decimals would round these to 0. Plain digits, since an exponent's '-' reads as an operator.
+    if (abs(value) < 1e-10) return java.math.BigDecimal(value).round(java.math.MathContext(10)).stripTrailingZeros().toPlainString()
     return String.format(java.util.Locale.US, "%.10f", value).trimEnd('0').trimEnd('.')
 }
 

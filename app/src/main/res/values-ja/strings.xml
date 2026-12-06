@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d件の通知</string>
     <string name="notification_history_collapse">折りたたむ</string>
     <string name="notification_history_expand">展開する</string>
-    <string name="notification_history_time_just_now">たった今</string>
-    <string name="notification_history_time_minutes_ago">%1$d分前</string>
-    <string name="notification_history_time_hours_ago">%1$d時間前</string>
-    <string name="notification_history_time_days_ago">%1$d日前</string>
     <string name="whats_new_dialog_title">更新情報</string>
     <string name="whats_new_dialog_title_single">%1$sの更新情報</string>
     <string name="whats_new_dialog_dismiss">OK</string>

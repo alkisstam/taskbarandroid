@@ -297,27 +297,7 @@ private fun ClipListTab(
             }
         } else {
             items(items, key = { it.id }) { item ->
-                if (item.id == editingClip?.id) {
-                    NoteComposer(
-                        initialText = item.content,
-                        onSave = { text ->
-                            viewModel.updateClip(item.copy(content = text))
-                            editingClip = null
-                        },
-                        onCancel = { editingClip = null }
-                    )
-                } else {
-                    ClipItemCard(
-                        item = item,
-                        onToggleFavorite = { viewModel.toggleFavorite(item) },
-                        onTogglePin = { viewModel.togglePin(item) },
-                        onDelete = { viewModel.removeClip(item.id) },
-                        onOpenExternal = onOpenExternal,
-                        onEdit = if (item.type == ClipType.TEXT || item.type == ClipType.URL) {
-                            { editingClip = item }
-                        } else null
-                    )
-                }
+                EditableClip(item, item.id == editingClip?.id, viewModel, onOpenExternal) { editingClip = it }
             }
         }
     }
@@ -404,27 +384,38 @@ private fun FavoritesTab(items: List<ClipItem>, viewModel: ClipboardViewModel, o
         modifier = Modifier.fillMaxSize()
     ) {
         items(items, key = { it.id }) { item ->
-            if (item.id == editingClip?.id) {
-                NoteComposer(
-                    initialText = item.content,
-                    onSave = { text ->
-                        viewModel.updateClip(item.copy(content = text))
-                        editingClip = null
-                    },
-                    onCancel = { editingClip = null }
-                )
-            } else {
-                ClipItemCard(
-                    item = item,
-                    onToggleFavorite = { viewModel.toggleFavorite(item) },
-                    onTogglePin = { viewModel.togglePin(item) },
-                    onDelete = { viewModel.removeClip(item.id) },
-                    onOpenExternal = onOpenExternal,
-                    onEdit = if (item.type == ClipType.TEXT || item.type == ClipType.URL) {
-                        { editingClip = item }
-                    } else null
-                )
-            }
+            EditableClip(item, item.id == editingClip?.id, viewModel, onOpenExternal) { editingClip = it }
         }
+    }
+}
+
+@Composable
+private fun EditableClip(
+    item: ClipItem,
+    isEditing: Boolean,
+    viewModel: ClipboardViewModel,
+    onOpenExternal: () -> Unit,
+    onEditingChange: (ClipItem?) -> Unit
+) {
+    if (isEditing) {
+        NoteComposer(
+            initialText = item.content,
+            onSave = { text ->
+                viewModel.updateClip(item.copy(content = text))
+                onEditingChange(null)
+            },
+            onCancel = { onEditingChange(null) }
+        )
+    } else {
+        ClipItemCard(
+            item = item,
+            onToggleFavorite = { viewModel.toggleFavorite(item) },
+            onTogglePin = { viewModel.togglePin(item) },
+            onDelete = { viewModel.removeClip(item.id) },
+            onOpenExternal = onOpenExternal,
+            onEdit = if (item.type == ClipType.TEXT || item.type == ClipType.URL) {
+                { onEditingChange(item) }
+            } else null
+        )
     }
 }

@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d התראות</string>
     <string name="notification_history_collapse">כיווץ</string>
     <string name="notification_history_expand">הרחבה</string>
-    <string name="notification_history_time_just_now">הרגע</string>
-    <string name="notification_history_time_minutes_ago">לפני %1$d דקות</string>
-    <string name="notification_history_time_hours_ago">לפני %1$d שעות</string>
-    <string name="notification_history_time_days_ago">לפני %1$d ימים</string>
     <string name="whats_new_dialog_title">מה חדש</string>
     <string name="whats_new_dialog_title_single">מה חדש ב-%1$s</string>
     <string name="whats_new_dialog_dismiss">הבנתי</string>

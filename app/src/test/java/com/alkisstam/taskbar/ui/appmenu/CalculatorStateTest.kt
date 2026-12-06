@@ -119,4 +119,26 @@ class CalculatorStateTest {
         assertEquals("-2", negative.operator('+').digit("1").equals("Error").expression)
         assertEquals("-11", negative.operator('-').digit("8").equals("Error").expression)
     }
+
+    @Test
+    fun `invalid function result shows Error, not a stale total`() {
+        val s = CalculatorState().digit("5").operator('+').digit("0").unary(errorText) { kotlin.math.ln(it) }
+        assertEquals("Error", s.expression)
+        assertEquals("Error", s.equals(errorText).expression)
+        assertEquals("3", s.digit("3").expression)
+    }
+
+    @Test
+    fun `power groups right to left`() {
+        val s = CalculatorState().digit("2").operator('^').digit("3").operator('^').digit("2").equals(errorText)
+        assertEquals("512", s.expression)
+    }
+
+    @Test
+    fun `tiny results keep their digits instead of showing zero`() {
+        val tiny = CalculatorState().digit("1").operator('÷').digits("1", "0").operator('^').digits("1", "1").equals(errorText)
+        assertEquals("0.00000000001", tiny.expression)
+        val negative = CalculatorState().digit("0").operator('-').digit("1").operator('÷').digits("1", "0").operator('^').digits("1", "1").equals(errorText)
+        assertEquals("-0.00000000001", negative.expression)
+    }
 }

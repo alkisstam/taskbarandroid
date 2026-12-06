@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d meldingen</string>
     <string name="notification_history_collapse">Inklappen</string>
     <string name="notification_history_expand">Uitklappen</string>
-    <string name="notification_history_time_just_now">zojuist</string>
-    <string name="notification_history_time_minutes_ago">%1$d min geleden</string>
-    <string name="notification_history_time_hours_ago">%1$d u geleden</string>
-    <string name="notification_history_time_days_ago">%1$d d geleden</string>
     <string name="whats_new_dialog_title">Wat is er nieuw</string>
     <string name="whats_new_dialog_title_single">Wat is er nieuw in %1$s</string>
     <string name="whats_new_dialog_dismiss">Begrepen</string>

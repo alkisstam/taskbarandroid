@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d การแจ้งเตือน</string>
     <string name="notification_history_collapse">ย่อ</string>
     <string name="notification_history_expand">ขยาย</string>
-    <string name="notification_history_time_just_now">เมื่อสักครู่</string>
-    <string name="notification_history_time_minutes_ago">%1$d นาทีที่แล้ว</string>
-    <string name="notification_history_time_hours_ago">%1$d ชั่วโมงที่แล้ว</string>
-    <string name="notification_history_time_days_ago">%1$d วันที่แล้ว</string>
     <string name="whats_new_dialog_title">มีอะไรใหม่</string>
     <string name="whats_new_dialog_title_single">มีอะไรใหม่ใน %1$s</string>
     <string name="whats_new_dialog_dismiss">เข้าใจแล้ว</string>

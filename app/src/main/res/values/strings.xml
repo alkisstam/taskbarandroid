@@ -454,10 +454,6 @@
     <string name="notification_history_group_count">%1$d notifications</string>
     <string name="notification_history_collapse">Collapse</string>
     <string name="notification_history_expand">Expand</string>
-    <string name="notification_history_time_just_now">just now</string>
-    <string name="notification_history_time_minutes_ago">%1$d min ago</string>
-    <string name="notification_history_time_hours_ago">%1$d hr ago</string>
-    <string name="notification_history_time_days_ago">%1$d d ago</string>
     <string name="whats_new_dialog_title">What\'s New</string>
     <string name="whats_new_dialog_title_single">What\'s New in %1$s</string>
     <string name="whats_new_dialog_dismiss">Got it</string>
