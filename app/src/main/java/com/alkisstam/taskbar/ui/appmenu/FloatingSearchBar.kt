@@ -50,11 +50,13 @@ import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.AppMenuViewModel
+import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FloatingSearchBar(
     viewModel: AppMenuViewModel,
+    taskbarViewModel: TaskbarViewModel,
     onHideTaskbar: () -> Unit = {},
     translucentMode: Boolean = false,
     translucentAlpha: Float = 0.80f,
@@ -183,9 +185,9 @@ fun FloatingSearchBar(
                                     onAltLaunch = { viewModel.launchAppAlternate(app.packageName); onHideTaskbar() },
                                     onPin = {
                                         if (pinnedPackages.contains(app.packageName))
-                                            viewModel.unpinApp(app.packageName)
+                                            taskbarViewModel.unpinApp(app.packageName)
                                         else
-                                            viewModel.pinApp(app.packageName)
+                                            taskbarViewModel.pinApp(app.packageName)
                                     }
                                 )
                             }
@@ -218,9 +220,9 @@ fun FloatingSearchBar(
                                     onAltLaunch = { viewModel.launchAppAlternate(app.packageName); onHideTaskbar() },
                                     onPin = {
                                         if (pinnedPackages.contains(app.packageName))
-                                            viewModel.unpinApp(app.packageName)
+                                            taskbarViewModel.unpinApp(app.packageName)
                                         else
-                                            viewModel.pinApp(app.packageName)
+                                            taskbarViewModel.pinApp(app.packageName)
                                     }
                                 )
                             }

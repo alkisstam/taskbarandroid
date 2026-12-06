@@ -19,8 +19,6 @@ import com.alkisstam.taskbar.data.MediaState
 import com.alkisstam.taskbar.data.PreferencesRepository
 import com.alkisstam.taskbar.data.QuickControlsChangeListener
 import com.alkisstam.taskbar.data.QuickControlsRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import android.graphics.Bitmap
@@ -38,7 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import javax.inject.Inject
 
 data class QuickControlItemData(
     val id: String,
@@ -103,9 +100,9 @@ private fun fuzzyScore(label: String, query: String): Int? {
     return if (qi == q.length) score else null
 }
 
-@HiltViewModel
-class AppMenuViewModel @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+// Built by OverlayViewModelFactory inside the overlay service, not by Hilt.
+class AppMenuViewModel(
+    private val context: Context,
     private val appRepository: AppRepository,
     private val prefsRepository: PreferencesRepository,
     private val quickControls: QuickControlsRepository,
@@ -113,7 +110,7 @@ class AppMenuViewModel @Inject constructor(
     private val defaultDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) : ViewModel() {
 
-    val appSortOrder: StateFlow<AppSortOrder> = prefsRepository.appSortOrder
+    private val appSortOrder: StateFlow<AppSortOrder> = prefsRepository.appSortOrder
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppSortOrder.NAME)
 
     val appLaunchCounts: StateFlow<Map<String, Int>> = prefsRepository.appLaunchCounts
@@ -124,10 +121,6 @@ class AppMenuViewModel @Inject constructor(
 
     val floatingWindowsOnTap: StateFlow<Boolean> = prefsRepository.floatingWindowsOnTap
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    fun setAppSortOrder(order: AppSortOrder) {
-        viewModelScope.launch { prefsRepository.setAppSortOrder(order) }
-    }
 
     val allApps: StateFlow<List<AppInfo>> = combine(
         appRepository.apps, appSortOrder, appLaunchCounts
@@ -616,22 +609,6 @@ class AppMenuViewModel @Inject constructor(
         }
         _menuVisible.value = false
         closeSearch()
-    }
-
-    fun pinApp(packageName: String) {
-        viewModelScope.launch { prefsRepository.pinApp(packageName) }
-    }
-
-    fun unpinApp(packageName: String) {
-        viewModelScope.launch { prefsRepository.unpinApp(packageName) }
-    }
-
-    fun hideApp(packageName: String) {
-        viewModelScope.launch { prefsRepository.hideApp(packageName) }
-    }
-
-    fun unhideApp(packageName: String) {
-        viewModelScope.launch { prefsRepository.unhideApp(packageName) }
     }
 
     fun refreshQuickControls() {

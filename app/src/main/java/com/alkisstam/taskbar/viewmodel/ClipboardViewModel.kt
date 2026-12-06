@@ -6,17 +6,15 @@ import com.alkisstam.taskbar.data.ClipItem
 import com.alkisstam.taskbar.data.ClipboardRepository
 import com.alkisstam.taskbar.data.NoteItem
 import com.alkisstam.taskbar.data.TodoItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.UUID
-import javax.inject.Inject
 
-@HiltViewModel
-class ClipboardViewModel @Inject constructor(
+// Built by OverlayViewModelFactory inside the overlay service, not by Hilt.
+class ClipboardViewModel(
     private val clipboardRepository: ClipboardRepository
 ) : ViewModel() {
 

@@ -7,16 +7,14 @@ import androidx.lifecycle.viewModelScope
 import com.alkisstam.taskbar.data.LiveNotif
 import com.alkisstam.taskbar.data.NotificationEntry
 import com.alkisstam.taskbar.data.NotificationHistoryRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class NotificationHistoryViewModel @Inject constructor(
+// Built by OverlayViewModelFactory inside the overlay service, not by Hilt.
+class NotificationHistoryViewModel(
     private val repository: NotificationHistoryRepository
 ) : ViewModel() {
 

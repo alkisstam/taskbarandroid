@@ -393,6 +393,7 @@ internal fun SearchOverlayContent(
     TaskBarTheme(themeMode = themeMode) {
         FloatingSearchBar(
             viewModel = appMenuViewModel,
+            taskbarViewModel = taskbarViewModel,
             onHideTaskbar = onHideTaskbar,
             translucentMode = translucentMode,
             translucentAlpha = translucentAlpha,
