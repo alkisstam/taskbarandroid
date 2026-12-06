@@ -16,6 +16,7 @@ Reliability fixes for the dock, notifications and calculator.
 - **Notification history** — an older copy of a notification arriving late no longer replaces the newer one.
 - **Calculator** — an invalid function result shows Error instead of a wrong number, powers group right to left (2^3^2 = 512), and very small results show their digits instead of 0.
 - **To-do hint** — the empty to-do placeholder is now translated.
+- **Back swipe** — cancelling a back swipe while a dialog or screen is closing no longer crashes the app.
 
 ---
 

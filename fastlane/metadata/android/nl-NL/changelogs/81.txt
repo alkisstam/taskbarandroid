@@ -4,3 +4,4 @@ Opgelost
 • Apps die je via het dock opent tellen mee bij recent en meest gebruikt
 • De rekenmachine toont Fout in plaats van een verkeerde uitkomst en rekent machten en heel kleine getallen goed
 • Geen crash meer bij elke opslag als een gegevensbestand beschadigd is
+• Geen crash meer als een terug-gebaar wordt geannuleerd

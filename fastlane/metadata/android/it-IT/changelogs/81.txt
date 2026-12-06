@@ -4,3 +4,4 @@ Corretto
 • Le app aperte dal dock contano tra le recenti e le più usate
 • La calcolatrice mostra Errore invece di un risultato sbagliato e gestisce bene potenze e numeri molto piccoli
 • Nessun arresto a ogni salvataggio se un file di dati è danneggiato
+• Nessun arresto anomalo quando si annulla il gesto Indietro

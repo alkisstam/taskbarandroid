@@ -4,3 +4,4 @@ Correcciones
 • Las apps abiertas desde el dock cuentan como recientes y más usadas
 • La calculadora muestra Error en vez de un resultado incorrecto y calcula bien potencias y números muy pequeños
 • Ya no se cierra al guardar si un archivo de datos está dañado
+• Ya no se cierra al cancelar un gesto de volver
