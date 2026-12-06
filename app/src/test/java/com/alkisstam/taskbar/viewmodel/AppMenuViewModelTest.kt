@@ -416,6 +416,20 @@ class AppMenuViewModelTest {
         coVerify { prefsRepo.setMusicPanelOpen(false) }
     }
 
+    @Test
+    fun `alternate launch is a normal launch when floating windows are off`() = runTest(mainDispatcherRule.dispatcher) {
+        every { prefsRepo.floatingWindowsEnabled } returns flowOf(false)
+        every { prefsRepo.floatingWindowsOnTap } returns flowOf(false)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.launchAppAlternate("com.a")
+        advanceUntilIdle()
+        verify { appRepo.launchApp("com.a") }
+        verify(exactly = 0) { appRepo.launchAppFloating(any()) }
+        coVerify { prefsRepo.incrementLaunchCount("com.a") }
+        coVerify { prefsRepo.addRecentOpenedApp("com.a") }
+    }
+
     // region Caffeine
 
     @Test

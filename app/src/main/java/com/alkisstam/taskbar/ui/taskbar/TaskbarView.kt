@@ -194,6 +194,7 @@ fun TaskbarView(
                     ) {
                         AppGroupPanel(
                             taskbarViewModel = taskbarViewModel,
+                            appMenuViewModel = appMenuViewModel,
                             group = group,
                             apps = apps,
                             surfaceColor = surfaceColor,
@@ -340,12 +341,12 @@ fun TaskbarView(
                                     showLabel = false,
                                     iconShape = taskbarSettings.iconShape,
                                     onLaunch = {
-                                        taskbarViewModel.launchAppTap(app.packageName)
+                                        appMenuViewModel.launchAppTap(app.packageName)
                                         taskbarViewModel.hideTaskbar()
                                     },
                                     altLaunchLabel = altLaunchLabel,
                                     onAltLaunch = {
-                                        taskbarViewModel.launchAppAlternate(app.packageName)
+                                        appMenuViewModel.launchAppAlternate(app.packageName)
                                         taskbarViewModel.hideTaskbar()
                                     },
                                     onUnpin = { taskbarViewModel.unpinApp(app.packageName) }
@@ -571,6 +572,7 @@ private fun ExpandedPanelSurface(
 @Composable
 private fun AppGroupPanel(
     taskbarViewModel: TaskbarViewModel,
+    appMenuViewModel: AppMenuViewModel,
     group: AppGroup,
     apps: List<AppInfo>,
     surfaceColor: Color,
@@ -617,12 +619,12 @@ private fun AppGroupPanel(
                             showLabel = false,
                             iconShape = taskbarSettings.iconShape,
                             onLaunch = {
-                                taskbarViewModel.launchAppTap(app.packageName)
+                                appMenuViewModel.launchAppTap(app.packageName)
                                 taskbarViewModel.hideTaskbar()
                             },
                             altLaunchLabel = altLaunchLabel,
                             onAltLaunch = {
-                                taskbarViewModel.launchAppAlternate(app.packageName)
+                                appMenuViewModel.launchAppAlternate(app.packageName)
                                 taskbarViewModel.hideTaskbar()
                             },
                             onUnpin = { taskbarViewModel.removeAppGroupPackage(group.id, app.packageName) },

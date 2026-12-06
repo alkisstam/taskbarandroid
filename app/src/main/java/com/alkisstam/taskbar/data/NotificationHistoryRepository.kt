@@ -12,6 +12,7 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -39,7 +40,11 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.notificationHistoryDataStore: DataStore<Preferences> by preferencesDataStore(name = "notification_history_prefs")
+private val Context.notificationHistoryDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "notification_history_prefs",
+    // Without this an unreadable file makes every later write throw, crashing the app on each save.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 data class NotificationEntry(
     val id: String,
@@ -87,6 +92,13 @@ class NotificationHistoryRepository @Inject constructor(
             storedIds: Set<String>,
             active: Map<String, LiveNotif>
         ): Map<String, LiveNotif> = live + active.filterKeys { it in storedIds }
+
+        // Records are written by concurrent jobs, so an older post of the same key can arrive
+        // last; null means it is stale and the stored, newer entry stays.
+        internal fun withEntry(current: List<NotificationEntry>, entry: NotificationEntry): List<NotificationEntry>? {
+            if (current.any { it.id == entry.id && it.timestamp > entry.timestamp }) return null
+            return (listOf(entry) + current.filter { it.id != entry.id }).take(MAX_NOTIFICATIONS)
+        }
 
         internal fun hasCorruptRecords(json: String): Boolean = try {
             JSONArray(json).length() != deserializeEntries(json).size
@@ -188,7 +200,7 @@ class NotificationHistoryRepository @Inject constructor(
                 context.notificationHistoryDataStore.edit { prefs ->
                     stashIfCorrupt(prefs)
                     val current = prefs[NOTIFICATIONS_KEY]?.let { deserializeEntries(it) } ?: emptyList()
-                    val updated = (listOf(entry) + current.filter { it.id != entry.id }).take(MAX_NOTIFICATIONS)
+                    val updated = withEntry(current, entry) ?: return@edit
                     prefs[NOTIFICATIONS_KEY] = serializeEntries(updated)
                     val ids = updated.map { it.id }.toSet()
                     _live.update { (it + (entry.id to liveNotif)).filterKeys { k -> k in ids } }

@@ -25,6 +25,15 @@ class NotificationHistoryRepositoryTest {
     }
 
     @Test
+    fun `an older post of the same notification does not replace a newer one`() {
+        fun entry(id: String, text: String, time: Long) = NotificationEntry(id, "p", "P", "t", text, time)
+        val newer = entry("a", "two messages", 2)
+        assertEquals(null, NotificationHistoryRepository.withEntry(listOf(newer), entry("a", "one message", 1)))
+        val updated = NotificationHistoryRepository.withEntry(listOf(entry("b", "x", 0), newer), entry("a", "three", 3))
+        assertEquals(listOf("three", "x"), updated?.map { it.text })
+    }
+
+    @Test
     fun `expanded text is used when the short text is blank`() {
         assertEquals("long", NotificationHistoryRepository.notificationText("", "long"))
         assertEquals("short", NotificationHistoryRepository.notificationText("short", "long"))

@@ -2,6 +2,7 @@ package com.alkisstam.taskbar.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -30,7 +31,11 @@ import org.json.JSONObject
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "taskbar_prefs")
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "taskbar_prefs",
+    // Without this an unreadable file makes every later write throw, crashing the app on each save.
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
+)
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
