@@ -108,5 +108,5 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     // Real org.json for unit tests: the android.jar stubs return defaults
     // (isReturnDefaultValues), which would make JSON round-trip tests pass vacuously.
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20260814")
 }
