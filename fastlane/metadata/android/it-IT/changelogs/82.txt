@@ -1,0 +1,5 @@
+Novità
+• Scegli un colore per la pillola in Dimensione e aspetto della pillola
+Modificato
+• Le pillole laterali sono larghe fino a 20 dp
+• La pillola non ha più l'ombra grigia

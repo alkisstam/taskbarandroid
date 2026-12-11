@@ -1,0 +1,5 @@
+Novidades
+• Escolha uma cor para a pílula em Tamanho & Aparência da Pílula
+Alterado
+• Pílulas laterais têm até 20 dp de largura
+• A pílula não tem mais sombra cinza

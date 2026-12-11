@@ -185,6 +185,14 @@ val whatsNewReleases = listOf(
             "Notification buttons that open an app now work",
             "Calculator fixes, and apps opened from the dock count as recent"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.27",
+        versionCode = 82,
+        highlights = listOf(
+            "Pick a color for the pill in Design → Pill Size & Appearance",
+            "Side pills are now up to 20dp wide, with no shadow"
+        )
     )
 )
 

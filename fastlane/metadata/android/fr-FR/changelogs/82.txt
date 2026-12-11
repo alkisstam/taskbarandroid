@@ -1,0 +1,5 @@
+Nouveautés
+• Choisissez une couleur pour la pastille dans Taille et apparence de la pastille
+Modifié
+• Les pastilles latérales font jusqu'à 20 dp de large
+• La pastille n'a plus d'ombre grise

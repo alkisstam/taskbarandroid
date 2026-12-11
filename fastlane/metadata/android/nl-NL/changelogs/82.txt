@@ -1,0 +1,5 @@
+Nieuw
+• Kies een kleur voor de pil bij Pilgrootte & uiterlijk
+Gewijzigd
+• Zijpillen zijn maximaal 20 dp breed
+• De pil heeft geen grijze schaduw meer

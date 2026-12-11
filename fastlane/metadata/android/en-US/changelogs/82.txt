@@ -1,0 +1,5 @@
+Added
+• Pick a color for the pill in Pill Size & Appearance
+Changed
+• Side pills are up to 20dp wide
+• The pill no longer has a gray shadow

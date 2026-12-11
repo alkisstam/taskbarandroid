@@ -4,6 +4,19 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.27] - 2026-12-11
+
+Pick a color for the pill.
+
+### Added
+- **Pill color** — Settings › Design › Pill Size & Appearance has a new Color option with Default, White, Black, Blue, Green, Orange and Pink, or any custom color. Transparency still sets how see-through it is.
+
+### Changed
+- **Side pill width** — on the left and right edges the pill's width now goes up to 20dp. Wider pills are narrowed to 20dp. The bottom pill is unchanged.
+- **No pill shadow** — the pill no longer draws a gray shadow beside it.
+
+---
+
 ## [1.5.26] - 2026-12-06
 
 Reliability fixes for the dock, notifications and calculator.
