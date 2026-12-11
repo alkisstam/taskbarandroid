@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Symbolgröße angehefteter Apps</string>
     <string name="dock_quick_controls_size_label">Größe der Schnellzugriffe</string>
     <string name="pill_alpha_transparency_label">Transparenz</string>
+    <string name="pill_color_label">Farbe</string>
     <string name="pill_custom_color_apply_button">Anwenden</string>
     <string name="pill_custom_color_cancel_button">Abbrechen</string>
     <string name="pill_custom_color_dialog_title">Eigene Farbe</string>

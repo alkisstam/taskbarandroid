@@ -63,6 +63,17 @@ val DARK_TINT_PRESETS: List<Pair<String, Long>> = listOf(
     "Espresso" to 0xFF2C221B
 )
 
+// 0 = theme default (onBackground).
+val PILL_COLOR_PRESETS: List<Pair<String, Long>> = listOf(
+    "Default" to 0L,
+    "White" to 0xFFFFFFFF,
+    "Black" to 0xFF000000,
+    "Blue" to 0xFF2196F3,
+    "Green" to 0xFF4CAF50,
+    "Orange" to 0xFFFF9800,
+    "Pink" to 0xFFE91E63
+)
+
 enum class GestureAction {
     SHOW_DOCK, SHOW_NOTIFICATIONS, SHOW_QUICK_SETTINGS, POWER_MENU, DISABLED,
     TAKE_SCREENSHOT, TOGGLE_FLASHLIGHT, LOCK_SCREEN, SHOW_APP_MENU, SHOW_SEARCH
@@ -161,7 +172,8 @@ data class PillSettings(
     val sidePositionPct: Float = 50f,
     val triggerAreaDp: Float = 22f,
     val restrictTriggerToPill: Boolean = true,
-    val swipeThresholdDp: Float = 8f
+    val swipeThresholdDp: Float = 8f,
+    val color: Long = 0L
 ) {
     // Swipe In needs the back-gesture exclusion, which is capped at 200dp, so it forces the pill-only area.
     val triggerOnWholeEdge: Boolean
@@ -177,6 +189,7 @@ data class AppGroup(
 )
 
 const val MAX_APP_GROUPS = 5
+const val PILL_SIDE_MAX_WIDTH_DP = 20f
 
 @Singleton
 class PreferencesRepository @Inject constructor(
@@ -252,6 +265,7 @@ class PreferencesRepository @Inject constructor(
         private val PILL_TRIGGER_AREA_KEY = floatPreferencesKey("pill_trigger_area")
         private val PILL_RESTRICT_TRIGGER_KEY = booleanPreferencesKey("pill_restrict_trigger")
         private val PILL_SWIPE_THRESHOLD_KEY = floatPreferencesKey("pill_swipe_threshold")
+        private val PILL_COLOR_KEY = stringPreferencesKey("pill_color")
         private val TRANSLUCENT_MODE_KEY = booleanPreferencesKey("translucent_mode")
         private val TRANSLUCENT_ALPHA_KEY = floatPreferencesKey("translucent_alpha")
         private val GRAIN_ALPHA_KEY = floatPreferencesKey("grain_alpha")
@@ -353,6 +367,7 @@ class PreferencesRepository @Inject constructor(
             TASKBAR_ICON_SHAPE_KEY,
             HIDDEN_APPS_KEY,
             SURFACE_TINT_COLOR_KEY,
+            PILL_COLOR_KEY,
             CONTROLS_ORDER_KEY,
             CONTROLS_DISABLED_KEY,
             ICON_PACK_KEY,
@@ -599,10 +614,13 @@ class PreferencesRepository @Inject constructor(
             sidePositionPct  = prefs[PILL_SIDE_POSITION_PCT_KEY]  ?: 50f,
             triggerAreaDp    = prefs[PILL_TRIGGER_AREA_KEY]       ?: 22f,
             restrictTriggerToPill = prefs[PILL_RESTRICT_TRIGGER_KEY] ?: true,
-            swipeThresholdDp = prefs[PILL_SWIPE_THRESHOLD_KEY] ?: 8f
+            swipeThresholdDp = prefs[PILL_SWIPE_THRESHOLD_KEY] ?: 8f,
+            color            = prefs[PILL_COLOR_KEY]?.toLongOrNull() ?: 0L
         ).let {
             // Android honours at most 200dp of back-gesture exclusion per edge.
-            if (it.edgePosition != PillEdgePosition.BOTTOM && it.heightDp > 200f) it.copy(heightDp = 200f) else it
+            if (it.edgePosition != PillEdgePosition.BOTTOM) {
+                it.copy(heightDp = it.heightDp.coerceAtMost(200f), widthDp = it.widthDp.coerceAtMost(PILL_SIDE_MAX_WIDTH_DP))
+            } else it
         }
     }
 
@@ -714,6 +732,7 @@ class PreferencesRepository @Inject constructor(
             prefs[PILL_TRIGGER_AREA_KEY]       = settings.triggerAreaDp
             prefs[PILL_RESTRICT_TRIGGER_KEY]   = settings.restrictTriggerToPill
             prefs[PILL_SWIPE_THRESHOLD_KEY]    = settings.swipeThresholdDp
+            prefs[PILL_COLOR_KEY]              = settings.color.toString()
         }
     }
 

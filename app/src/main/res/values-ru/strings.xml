@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Размер значков закреплённых приложений</string>
     <string name="dock_quick_controls_size_label">Размер быстрых кнопок</string>
     <string name="pill_alpha_transparency_label">Прозрачность</string>
+    <string name="pill_color_label">Цвет</string>
     <string name="pill_custom_color_apply_button">Применить</string>
     <string name="pill_custom_color_cancel_button">Отмена</string>
     <string name="pill_custom_color_dialog_title">Свой цвет</string>

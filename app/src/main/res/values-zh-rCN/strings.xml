@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">固定应用图标大小</string>
     <string name="dock_quick_controls_size_label">快捷控制大小</string>
     <string name="pill_alpha_transparency_label">透明度</string>
+    <string name="pill_color_label">颜色</string>
     <string name="pill_custom_color_apply_button">应用</string>
     <string name="pill_custom_color_cancel_button">取消</string>
     <string name="pill_custom_color_dialog_title">自定义颜色</string>

@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">גודל אייקון אפליקציה נעוצה</string>
     <string name="dock_quick_controls_size_label">גודל הפקדים המהירים</string>
     <string name="pill_alpha_transparency_label">שקיפות</string>
+    <string name="pill_color_label">צבע</string>
     <string name="pill_custom_color_apply_button">החלה</string>
     <string name="pill_custom_color_cancel_button">ביטול</string>
     <string name="pill_custom_color_dialog_title">צבע מותאם אישית</string>

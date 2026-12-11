@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Taille des icônes épinglées</string>
     <string name="dock_quick_controls_size_label">Taille des contrôles rapides</string>
     <string name="pill_alpha_transparency_label">Transparence</string>
+    <string name="pill_color_label">Couleur</string>
     <string name="pill_custom_color_apply_button">Appliquer</string>
     <string name="pill_custom_color_cancel_button">Annuler</string>
     <string name="pill_custom_color_dialog_title">Couleur personnalisée</string>

@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">حجم أيقونة التطبيق المثبت</string>
     <string name="dock_quick_controls_size_label">حجم عناصر التحكم السريع</string>
     <string name="pill_alpha_transparency_label">الشفافية</string>
+    <string name="pill_color_label">اللون</string>
     <string name="pill_custom_color_apply_button">تطبيق</string>
     <string name="pill_custom_color_cancel_button">إلغاء</string>
     <string name="pill_custom_color_dialog_title">لون مخصص</string>

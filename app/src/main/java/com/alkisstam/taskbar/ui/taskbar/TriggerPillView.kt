@@ -27,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -212,8 +213,8 @@ private fun PillShape(
             .width(pillSettings.widthDp.coerceAtLeast(2f).dp)
             .height(pillSettings.heightDp.coerceAtLeast(2f).dp),
         shape = RoundedCornerShape(percent = 50),
-        color = MaterialTheme.colorScheme.onBackground.copy(alpha = pillSettings.alpha),
-        shadowElevation = if (pillSettings.alpha > 0.1f) 4.dp else 0.dp
+        color = (if (pillSettings.color != 0L) Color(pillSettings.color) else MaterialTheme.colorScheme.onBackground)
+            .copy(alpha = pillSettings.alpha)
     ) {
         Box { content() }
     }

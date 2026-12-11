@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Dimensione icone bloccate</string>
     <string name="dock_quick_controls_size_label">Dimensione controlli rapidi</string>
     <string name="pill_alpha_transparency_label">Trasparenza</string>
+    <string name="pill_color_label">Colore</string>
     <string name="pill_custom_color_apply_button">Applica</string>
     <string name="pill_custom_color_cancel_button">Annulla</string>
     <string name="pill_custom_color_dialog_title">Colore personalizzato</string>

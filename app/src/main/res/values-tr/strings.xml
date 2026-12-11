@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Sabitlenmiş Uygulama Simge Boyutu</string>
     <string name="dock_quick_controls_size_label">Hızlı Kontroller Boyutu</string>
     <string name="pill_alpha_transparency_label">Saydamlık</string>
+    <string name="pill_color_label">Renk</string>
     <string name="pill_custom_color_apply_button">Uygula</string>
     <string name="pill_custom_color_cancel_button">İptal</string>
     <string name="pill_custom_color_dialog_title">Özel Renk</string>
