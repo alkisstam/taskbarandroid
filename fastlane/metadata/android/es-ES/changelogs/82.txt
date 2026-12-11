@@ -1,0 +1,5 @@
+Novedades
+• Elige un color para la píldora en Tamaño & aspecto de la píldora
+Cambios
+• Las píldoras laterales miden hasta 20 dp de ancho
+• La píldora ya no tiene sombra gris

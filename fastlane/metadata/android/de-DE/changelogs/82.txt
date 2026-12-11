@@ -1,0 +1,5 @@
+Neu
+• Wähle eine Farbe für die Pille unter Pillgröße & Erscheinungsbild
+Geändert
+• Seitliche Pillen sind bis zu 20 dp breit
+• Die Pille hat keinen grauen Schatten mehr

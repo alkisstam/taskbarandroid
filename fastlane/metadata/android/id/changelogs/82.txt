@@ -1,0 +1,5 @@
+Baru
+• Pilih warna pil di Ukuran & Tampilan Pil
+Diubah
+• Pil samping lebarnya hingga 20dp
+• Pil tidak lagi memiliki bayangan abu-abu

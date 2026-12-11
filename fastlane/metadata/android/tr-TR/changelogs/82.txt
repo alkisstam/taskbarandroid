@@ -1,0 +1,5 @@
+Yenilikler
+• Hap Boyutu & Görünümü bölümünden hap için renk seçin
+Değişenler
+• Yan haplar en fazla 20 dp genişliğinde
+• Hapta artık gri gölge yok
