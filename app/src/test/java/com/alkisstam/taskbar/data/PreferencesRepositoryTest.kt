@@ -79,6 +79,7 @@ class PreferencesRepositoryTest {
         put("taskbar_icon_shape", "SQUIRCLE")
         put("hidden_apps", "[\"com.hidden\"]")
         put("surface_tint_color", "4282664004")
+        put("pill_color", "4280391411")
         put("auto_hide_fullscreen", true)
         put("auto_hide_landscape", true)
         put("dock_always_visible", true)

@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">ขนาดไอคอนแอปที่ปักหมุด</string>
     <string name="dock_quick_controls_size_label">ขนาดควบคุมด่วน</string>
     <string name="pill_alpha_transparency_label">ความโปร่งใส</string>
+    <string name="pill_color_label">สี</string>
     <string name="pill_custom_color_apply_button">นำไปใช้</string>
     <string name="pill_custom_color_cancel_button">ยกเลิก</string>
     <string name="pill_custom_color_dialog_title">สีกำหนดเอง</string>

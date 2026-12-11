@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">पिन किए गए ऐप आइकन का आकार</string>
     <string name="dock_quick_controls_size_label">क्विक कंट्रोल्स का आकार</string>
     <string name="pill_alpha_transparency_label">पारदर्शिता</string>
+    <string name="pill_color_label">रंग</string>
     <string name="pill_custom_color_apply_button">लागू करें</string>
     <string name="pill_custom_color_cancel_button">रद्द करें</string>
     <string name="pill_custom_color_dialog_title">कस्टम कलर</string>

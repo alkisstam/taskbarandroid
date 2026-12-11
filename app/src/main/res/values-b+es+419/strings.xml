@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Tamaño de icono de apps ancladas</string>
     <string name="dock_quick_controls_size_label">Tamaño de controles rápidos</string>
     <string name="pill_alpha_transparency_label">Transparencia</string>
+    <string name="pill_color_label">Color</string>
     <string name="pill_custom_color_apply_button">Aplicar</string>
     <string name="pill_custom_color_cancel_button">Cancelar</string>
     <string name="pill_custom_color_dialog_title">Color personalizado</string>

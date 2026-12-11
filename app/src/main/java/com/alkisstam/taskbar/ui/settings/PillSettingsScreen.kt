@@ -147,6 +147,8 @@ import com.alkisstam.taskbar.data.DARK_TINT_PRESETS
 import com.alkisstam.taskbar.data.DockPadding
 import com.alkisstam.taskbar.data.IconShape
 import com.alkisstam.taskbar.data.LIGHT_TINT_PRESETS
+import com.alkisstam.taskbar.data.PILL_COLOR_PRESETS
+import com.alkisstam.taskbar.data.PILL_SIDE_MAX_WIDTH_DP
 import com.alkisstam.taskbar.data.GestureAction
 import com.alkisstam.taskbar.data.PillHoldDragAction
 import com.alkisstam.taskbar.data.PillEdgePosition
@@ -367,11 +369,13 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
     }
     // Android honours at most 200dp of back-gesture exclusion per edge.
     val pillHeightMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) heightMax else minOf(heightMax, 200f)
+    // On side edges width is the pill's thickness; on the bottom edge it is its length.
+    val pillWidthMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) widthMax else PILL_SIDE_MAX_WIDTH_DP
 
     SettingsSlider(
         label = stringResource(R.string.pill_width_label),
-        value = pillSettings.widthDp.coerceAtMost(widthMax),
-        valueRange = 2f..widthMax,
+        value = pillSettings.widthDp.coerceAtMost(pillWidthMax),
+        valueRange = 2f..pillWidthMax,
         unit = "dp",
         step = 1f,
         onValueChange = { viewModel.savePillSettings(pillSettings.copy(widthDp = it)) }
@@ -396,6 +400,11 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
         editValueTransform = { (it * 100).roundToInt().toString() },
         parseEditValue = { it.toFloatOrNull()?.div(100f) },
         onValueChange = { viewModel.savePillSettings(pillSettings.copy(alpha = it)) }
+    )
+    Spacer(modifier = Modifier.height(10.dp))
+    PillColorPicker(
+        currentColor = pillSettings.color,
+        onColorSelected = { viewModel.savePillSettings(pillSettings.copy(color = it)) }
     )
     Spacer(modifier = Modifier.height(10.dp))
     SettingsSlider(
@@ -516,7 +525,7 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
         )
     }
     Spacer(modifier = Modifier.height(12.dp))
-    PillPositionPreview(pillSettings.edgePosition, pillSettings.widthDp, pillSettings.heightDp, pillSettings.alpha, pillSettings.sidePositionPct, pillSettings.positionXPct, pillSettings.triggerOnWholeEdge)
+    PillPositionPreview(pillSettings.edgePosition, pillSettings.widthDp, pillSettings.heightDp, pillSettings.alpha, pillSettings.sidePositionPct, pillSettings.positionXPct, pillSettings.triggerOnWholeEdge, pillSettings.color)
     Spacer(modifier = Modifier.height(8.dp))
     if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeUpAction == GestureAction.SHOW_DOCK) {
         Text(
@@ -844,9 +853,10 @@ private fun PillPositionPreview(
     alpha: Float,
     sidePositionPct: Float = 50f,
     positionXPct: Float = 50f,
-    triggerOnWholeEdge: Boolean = false
+    triggerOnWholeEdge: Boolean = false,
+    color: Long = 0L
 ) {
-    val pillColor = MaterialTheme.colorScheme.primary.copy(alpha = alpha)
+    val pillColor = (if (color != 0L) Color(color) else MaterialTheme.colorScheme.primary).copy(alpha = alpha)
     val triggerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
     val frameColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
     val frameW = 60.dp
@@ -1208,6 +1218,55 @@ private fun SurfaceTintColorPicker(
         // QuickSettingsPanel, where a Dialog has no window token (BadTokenException).
         if (showCustomPicker) {
             Spacer(modifier = Modifier.height(4.dp))
+            CustomColorPicker(
+                initialColor = if (isCustomSelected) currentColor else 0xFF808080L,
+                onDismiss = { showCustomPicker = false },
+                onConfirm = { color ->
+                    onColorSelected(color)
+                    showCustomPicker = false
+                }
+            )
+        }
+    }
+}
+
+@Composable
+private fun PillColorPicker(
+    currentColor: Long,
+    onColorSelected: (Long) -> Unit
+) {
+    var showCustomPicker by rememberSaveable { mutableStateOf(false) }
+    val isCustomSelected = PILL_COLOR_PRESETS.none { it.second == currentColor }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.pill_color_label), style = MaterialTheme.typography.bodyMedium)
+        val cells: List<Pair<String, Long>?> = PILL_COLOR_PRESETS + null
+        cells.chunked(4).forEach { rowCells ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                rowCells.forEach { cell ->
+                    if (cell == null) {
+                        TintCell(
+                            label = stringResource(R.string.pill_tint_custom_label),
+                            swatchColor = if (isCustomSelected) Color(currentColor)
+                                          else MaterialTheme.colorScheme.surface,
+                            isSelected = isCustomSelected,
+                            showPlus = !isCustomSelected,
+                            onClick = { showCustomPicker = true }
+                        )
+                    } else {
+                        val (label, colorValue) = cell
+                        TintCell(
+                            label = label,
+                            swatchColor = if (colorValue != 0L) Color(colorValue) else MaterialTheme.colorScheme.onBackground,
+                            isSelected = currentColor == colorValue,
+                            onClick = { onColorSelected(colorValue) }
+                        )
+                    }
+                }
+            }
+        }
+        // Inline, not a Dialog: see SurfaceTintColorPicker.
+        if (showCustomPicker) {
             CustomColorPicker(
                 initialColor = if (isCustomSelected) currentColor else 0xFF808080L,
                 onDismiss = { showCustomPicker = false },

@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">ピン留めアプリのアイコンサイズ</string>
     <string name="dock_quick_controls_size_label">クイックコントロールのサイズ</string>
     <string name="pill_alpha_transparency_label">透明度</string>
+    <string name="pill_color_label">色</string>
     <string name="pill_custom_color_apply_button">適用</string>
     <string name="pill_custom_color_cancel_button">キャンセル</string>
     <string name="pill_custom_color_dialog_title">カスタムカラー</string>

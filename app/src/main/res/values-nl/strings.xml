@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Pictogramgrootte vastgezette apps</string>
     <string name="dock_quick_controls_size_label">Grootte snelle bediening</string>
     <string name="pill_alpha_transparency_label">Transparantie</string>
+    <string name="pill_color_label">Kleur</string>
     <string name="pill_custom_color_apply_button">Toepassen</string>
     <string name="pill_custom_color_cancel_button">Annuleren</string>
     <string name="pill_custom_color_dialog_title">Aangepaste kleur</string>

@@ -50,6 +50,7 @@
     <string name="dock_pinned_icon_size_label">Ukuran Ikon Aplikasi yang Disematkan</string>
     <string name="dock_quick_controls_size_label">Ukuran Kontrol Cepat</string>
     <string name="pill_alpha_transparency_label">Transparansi</string>
+    <string name="pill_color_label">Warna</string>
     <string name="pill_custom_color_apply_button">Terapkan</string>
     <string name="pill_custom_color_cancel_button">Batal</string>
     <string name="pill_custom_color_dialog_title">Warna Kustom</string>
