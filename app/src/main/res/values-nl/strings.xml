@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Zwevende vensters</string>
     <string name="settings_floating_windows_title">Zwevende vensters</string>
     <string name="settings_floating_windows_desc">Voegt een optie toe aan het lang-drukken-menu om apps in een zwevend venster te openen</string>
-    <string name="settings_floating_on_tap_title">Apps zwevend openen bij tikken</string>
-    <string name="settings_floating_on_tap_desc">Tikken opent apps in een zwevend venster; lang drukken biedt volledig scherm</string>
     <string name="settings_floating_windows_notice">Apparaten zonder ingebouwde ondersteuning voor zwevende vensters hebben Shizuku nodig, geïnstalleerd en actief.</string>
     <string name="settings_vibrate_feedback_title">Trilfeedback</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Back-up exporteren mislukt</string>
     <string name="settings_backup_restore_failed">Back-up herstellen mislukt: ongeldig bestand</string>
     <string name="music_no_media_playing">Er wordt geen media afgespeeld</string>
+    <string name="settings_hide_quick_controls_icon_title">Snelle bediening-icoon verbergen</string>
+    <string name="settings_hide_quick_controls_icon_desc">Verwijdert het icoon uit de pil boven het Dock. Het paneel opent nog steeds met het Dock</string>
+    <string name="settings_hide_music_icon_title">Muziekicoon verbergen</string>
+    <string name="settings_hide_music_icon_desc">Verwijdert het icoon uit de pil boven het Dock. Het paneel opent vanzelf zodra media begint te spelen</string>
+    <string name="settings_floating_on_tap_dock_title">Dock-apps zwevend openen bij tikken</string>
+    <string name="settings_floating_on_tap_dock_desc">Vastgezette apps en appgroepen. Lang indrukken biedt volledig scherm</string>
+    <string name="settings_floating_on_tap_drawer_title">Lade-apps zwevend openen bij tikken</string>
+    <string name="settings_floating_on_tap_drawer_desc">App-lade, recente apps en zoeken. Lang indrukken biedt volledig scherm</string>
 </resources>

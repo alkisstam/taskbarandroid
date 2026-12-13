@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">חלונות צפים</string>
     <string name="settings_floating_windows_title">חלונות צפים</string>
     <string name="settings_floating_windows_desc">הוספת אפשרות לתפריט הלחיצה הארוכה לפתיחת אפליקציות בחלון צף</string>
-    <string name="settings_floating_on_tap_title">פתיחת אפליקציות בחלון צף בהקשה</string>
-    <string name="settings_floating_on_tap_desc">הקשה פותחת אפליקציות בחלון צף; לחיצה ארוכה מציעה מסך מלא</string>
     <string name="settings_floating_windows_notice">מכשירים ללא תמיכה מובנית בחלונות צפים צריכים את Shizuku מותקן ופועל.</string>
     <string name="settings_vibrate_feedback_title">משוב רטט</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">ייצוא הגיבוי נכשל</string>
     <string name="settings_backup_restore_failed">שחזור הגיבוי נכשל: קובץ לא תקין</string>
     <string name="music_no_media_playing">אין מדיה מתנגנת</string>
+    <string name="settings_hide_quick_controls_icon_title">הסתרת סמל הפקדים המהירים</string>
+    <string name="settings_hide_quick_controls_icon_desc">הסרת הסמל מהגלולה שמעל ה-Dock. הלוח עדיין נפתח יחד עם ה-Dock</string>
+    <string name="settings_hide_music_icon_title">הסתרת סמל המוזיקה</string>
+    <string name="settings_hide_music_icon_desc">הסרת הסמל מהגלולה שמעל ה-Dock. הלוח נפתח מעצמו כשמדיה מתחילה לפעול</string>
+    <string name="settings_floating_on_tap_dock_title">פתיחת אפליקציות ה-Dock בחלון צף בהקשה</string>
+    <string name="settings_floating_on_tap_dock_desc">אפליקציות מוצמדות וקבוצות אפליקציות. לחיצה ארוכה מציעה מסך מלא</string>
+    <string name="settings_floating_on_tap_drawer_title">פתיחת אפליקציות המגירה בחלון צף בהקשה</string>
+    <string name="settings_floating_on_tap_drawer_desc">מגירת האפליקציות, אפליקציות אחרונות וחיפוש. לחיצה ארוכה מציעה מסך מלא</string>
 </resources>

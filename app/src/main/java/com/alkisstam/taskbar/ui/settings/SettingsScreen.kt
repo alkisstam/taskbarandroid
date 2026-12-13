@@ -870,7 +870,8 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
 @Composable
 internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
     val floatingWindowsEnabled by viewModel.floatingWindowsEnabled.collectAsState()
-    val floatingWindowsOnTap by viewModel.floatingWindowsOnTap.collectAsState()
+    val floatingOnTapDrawer by viewModel.floatingOnTapDrawer.collectAsState()
+    val floatingOnTapDock by viewModel.floatingOnTapDock.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_floating_windows_card_title)) {
         Row(
@@ -897,17 +898,36 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_floating_on_tap_title), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.settings_floating_on_tap_dock_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    stringResource(R.string.settings_floating_on_tap_desc),
+                    stringResource(R.string.settings_floating_on_tap_dock_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
-                checked = floatingWindowsOnTap,
+                checked = floatingOnTapDock,
                 enabled = floatingWindowsEnabled,
-                onCheckedChange = { viewModel.setFloatingWindowsOnTap(it) }
+                onCheckedChange = { viewModel.setFloatingOnTapDock(it) }
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.settings_floating_on_tap_drawer_title), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.settings_floating_on_tap_drawer_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Switch(
+                checked = floatingOnTapDrawer,
+                enabled = floatingWindowsEnabled,
+                onCheckedChange = { viewModel.setFloatingOnTapDrawer(it) }
             )
         }
         Text(
@@ -926,6 +946,7 @@ internal fun MusicPanelSettingsCard(
 ) {
     val musicPanelEnabled by viewModel.musicPanelEnabled.collectAsState()
     val alwaysShowMusicPanel by viewModel.alwaysShowMusicPanel.collectAsState()
+    val musicIconHidden by viewModel.musicIconHidden.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_music_panel_title)) {
         Row(
@@ -946,23 +967,43 @@ internal fun MusicPanelSettingsCard(
                 onCheckedChange = { viewModel.setMusicPanelEnabled(it) }
             )
         }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.settings_always_show_panel_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_always_show_panel_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+        if (musicPanelEnabled) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_always_show_panel_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.settings_always_show_panel_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = alwaysShowMusicPanel,
+                    onCheckedChange = { viewModel.setAlwaysShowMusicPanel(it) }
                 )
             }
-            Switch(
-                checked = alwaysShowMusicPanel,
-                onCheckedChange = { viewModel.setAlwaysShowMusicPanel(it) }
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_hide_music_icon_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.settings_hide_music_icon_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = musicIconHidden,
+                    onCheckedChange = { viewModel.setMusicIconHidden(it) }
+                )
+            }
         }
         if (!notificationAccessGranted) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -1829,6 +1870,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
     val taskbarSettings by viewModel.taskbarSettings.collectAsState()
     val quickSettingsPanelEnabled by viewModel.quickSettingsPanelEnabled.collectAsState()
     val pinDockControlEnabled by viewModel.pinDockControlEnabled.collectAsState()
+    val quickControlsIconHidden by viewModel.quickControlsIconHidden.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_quick_controls_title)) {
         Row(
@@ -1885,6 +1927,30 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                 onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(keepDockExpanded = it)) },
                 enabled = quickControlsEnabled
             )
+        }
+        if (taskbarSettings.keepDockExpanded) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(if (quickControlsEnabled) 1f else 0.38f),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(stringResource(R.string.settings_hide_quick_controls_icon_title), style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        stringResource(R.string.settings_hide_quick_controls_icon_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = quickControlsIconHidden,
+                    onCheckedChange = { viewModel.setQuickControlsIconHidden(it) },
+                    enabled = quickControlsEnabled
+                )
+            }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(

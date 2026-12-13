@@ -419,10 +419,10 @@ class AppMenuViewModelTest {
     @Test
     fun `alternate launch is a normal launch when floating windows are off`() = runTest(mainDispatcherRule.dispatcher) {
         every { prefsRepo.floatingWindowsEnabled } returns flowOf(false)
-        every { prefsRepo.floatingWindowsOnTap } returns flowOf(false)
+        every { prefsRepo.floatingOnTapDrawer } returns flowOf(false)
         val vm = createViewModel()
         advanceUntilIdle()
-        vm.launchAppAlternate("com.a")
+        vm.launchAppAlternate("com.a", dock = false)
         advanceUntilIdle()
         verify { appRepo.launchApp("com.a") }
         verify(exactly = 0) { appRepo.launchAppFloating(any()) }
@@ -484,4 +484,54 @@ class AppMenuViewModelTest {
     }
 
     // endregion
+
+    @Test
+    fun `music panel opens on its own when its icon is hidden and media starts`() = runTest(mainDispatcherRule.dispatcher) {
+        val media = MutableStateFlow(MediaState())
+        every { mediaRepo.mediaState } returns media
+        every { prefsRepo.musicPanelEnabled } returns flowOf(true)
+        every { prefsRepo.musicIconHidden } returns flowOf(true)
+        every { prefsRepo.alwaysShowMusicPanel } returns flowOf(false)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        assertFalse(vm.musicPanelVisible.value)
+
+        media.value = MediaState(hasSession = true)
+        advanceUntilIdle()
+        assertTrue(vm.musicPanelVisible.value)
+
+        vm.dismissMusicPanel()
+        media.value = MediaState(hasSession = true, isPlaying = true)
+        advanceUntilIdle()
+        assertFalse(vm.musicPanelVisible.value)
+    }
+
+    @Test
+    fun `music panel stays closed on media start while its icon is shown`() = runTest(mainDispatcherRule.dispatcher) {
+        val media = MutableStateFlow(MediaState())
+        every { mediaRepo.mediaState } returns media
+        every { prefsRepo.musicPanelEnabled } returns flowOf(true)
+        every { prefsRepo.musicIconHidden } returns flowOf(false)
+        every { prefsRepo.alwaysShowMusicPanel } returns flowOf(false)
+        val vm = createViewModel()
+        media.value = MediaState(hasSession = true)
+        advanceUntilIdle()
+        assertFalse(vm.musicPanelVisible.value)
+    }
+
+    @Test
+    fun `tap opens floating from the drawer and fullscreen from the dock`() = runTest(mainDispatcherRule.dispatcher) {
+        every { prefsRepo.floatingWindowsEnabled } returns flowOf(true)
+        every { prefsRepo.floatingOnTapDrawer } returns flowOf(true)
+        every { prefsRepo.floatingOnTapDock } returns flowOf(false)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        vm.launchAppTap("com.drawer", dock = false)
+        vm.launchAppTap("com.dock", dock = true)
+        vm.launchAppAlternate("com.dockalt", dock = true)
+        advanceUntilIdle()
+        verify { appRepo.launchAppFloating("com.drawer") }
+        verify { appRepo.launchApp("com.dock") }
+        verify { appRepo.launchAppFloating("com.dockalt") }
+    }
 }

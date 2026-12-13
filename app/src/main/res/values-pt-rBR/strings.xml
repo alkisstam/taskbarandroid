@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Janelas flutuantes</string>
     <string name="settings_floating_windows_title">Janelas flutuantes</string>
     <string name="settings_floating_windows_desc">Adiciona uma opção ao menu de toque longo para abrir apps em uma janela flutuante</string>
-    <string name="settings_floating_on_tap_title">Abrir apps flutuantes ao tocar</string>
-    <string name="settings_floating_on_tap_desc">Tocar abre apps em uma janela flutuante; o toque longo oferece tela cheia</string>
     <string name="settings_floating_windows_notice">Dispositivos sem suporte nativo a janelas flutuantes precisam do Shizuku instalado e em execução.</string>
     <string name="settings_vibrate_feedback_title">Feedback de Vibração</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Falha ao exportar o backup</string>
     <string name="settings_backup_restore_failed">Falha ao restaurar o backup: arquivo inválido</string>
     <string name="music_no_media_playing">Nenhuma mídia em reprodução</string>
+    <string name="settings_hide_quick_controls_icon_title">Ocultar ícone de Controles rápidos</string>
+    <string name="settings_hide_quick_controls_icon_desc">Remove o ícone da pílula acima do Dock. O painel continua abrindo com o Dock</string>
+    <string name="settings_hide_music_icon_title">Ocultar ícone de música</string>
+    <string name="settings_hide_music_icon_desc">Remove o ícone da pílula acima do Dock. O painel abre sozinho quando uma mídia começa a tocar</string>
+    <string name="settings_floating_on_tap_dock_title">Abrir apps do Dock flutuantes ao tocar</string>
+    <string name="settings_floating_on_tap_dock_desc">Apps fixados e grupos de apps. Toque e segure para tela cheia</string>
+    <string name="settings_floating_on_tap_drawer_title">Abrir apps da gaveta flutuantes ao tocar</string>
+    <string name="settings_floating_on_tap_drawer_desc">Gaveta de apps, apps recentes e pesquisa. Toque e segure para tela cheia</string>
 </resources>

@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Ventanas flotantes</string>
     <string name="settings_floating_windows_title">Ventanas flotantes</string>
     <string name="settings_floating_windows_desc">Añade una opción al menú de pulsación larga para abrir apps en una ventana flotante</string>
-    <string name="settings_floating_on_tap_title">Abrir apps flotantes al tocar</string>
-    <string name="settings_floating_on_tap_desc">Al tocar, las apps se abren en una ventana flotante; la pulsación larga ofrece pantalla completa</string>
     <string name="settings_floating_windows_notice">Los dispositivos sin soporte integrado para ventanas flotantes necesitan Shizuku instalado y en ejecución.</string>
     <string name="settings_vibrate_feedback_title">Vibración táctil</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">No se ha podido exportar la copia de seguridad</string>
     <string name="settings_backup_restore_failed">No se ha podido restaurar la copia de seguridad: archivo no válido</string>
     <string name="music_no_media_playing">No se está reproduciendo nada</string>
+    <string name="settings_hide_quick_controls_icon_title">Ocultar icono de Controles rápidos</string>
+    <string name="settings_hide_quick_controls_icon_desc">Quita el icono de la píldora sobre el Dock. El panel se sigue abriendo con el Dock</string>
+    <string name="settings_hide_music_icon_title">Ocultar icono de música</string>
+    <string name="settings_hide_music_icon_desc">Quita el icono de la píldora sobre el Dock. El panel se abre solo cuando empieza a reproducirse contenido</string>
+    <string name="settings_floating_on_tap_dock_title">Abrir apps del Dock flotantes al tocar</string>
+    <string name="settings_floating_on_tap_dock_desc">Apps fijadas y grupos de apps. Mantén pulsado para pantalla completa</string>
+    <string name="settings_floating_on_tap_drawer_title">Abrir apps del cajón flotantes al tocar</string>
+    <string name="settings_floating_on_tap_drawer_desc">Cajón de apps, apps recientes y búsqueda. Mantén pulsado para pantalla completa</string>
 </resources>

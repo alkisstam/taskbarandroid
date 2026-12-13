@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">फ़्लोटिंग विंडो</string>
     <string name="settings_floating_windows_title">फ़्लोटिंग विंडो</string>
     <string name="settings_floating_windows_desc">ऐप्स को फ़्लोटिंग विंडो में खोलने के लिए लॉन्ग-प्रेस मेनू में विकल्प जोड़ें</string>
-    <string name="settings_floating_on_tap_title">टैप पर ऐप्स फ़्लोटिंग खोलें</string>
-    <string name="settings_floating_on_tap_desc">टैप करने पर ऐप्स फ़्लोटिंग विंडो में खुलते हैं; लॉन्ग-प्रेस पर फ़ुलस्क्रीन विकल्प</string>
     <string name="settings_floating_windows_notice">जिन डिवाइस में फ़्लोटिंग विंडो का अंतर्निहित समर्थन नहीं है, उनमें Shizuku इंस्टॉल और चालू होना चाहिए।</string>
     <string name="settings_vibrate_feedback_title">वाइब्रेट फीडबैक</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">बैकअप निर्यात नहीं हो सका</string>
     <string name="settings_backup_restore_failed">बैकअप पुनर्स्थापित नहीं हो सका: अमान्य फ़ाइल</string>
     <string name="music_no_media_playing">कोई मीडिया नहीं चल रहा</string>
+    <string name="settings_hide_quick_controls_icon_title">क्विक कंट्रोल आइकन छिपाएं</string>
+    <string name="settings_hide_quick_controls_icon_desc">Dock के ऊपर वाली पिल से आइकन हटाएं। पैनल अब भी Dock के साथ खुलेगा</string>
+    <string name="settings_hide_music_icon_title">संगीत आइकन छिपाएं</string>
+    <string name="settings_hide_music_icon_desc">Dock के ऊपर वाली पिल से आइकन हटाएं। मीडिया चलने पर पैनल अपने आप खुलेगा</string>
+    <string name="settings_floating_on_tap_dock_title">टैप पर Dock ऐप्स फ़्लोटिंग विंडो में खोलें</string>
+    <string name="settings_floating_on_tap_dock_desc">पिन किए गए ऐप्स और ऐप समूह। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
+    <string name="settings_floating_on_tap_drawer_title">टैप पर ड्रॉअर ऐप्स फ़्लोटिंग विंडो में खोलें</string>
+    <string name="settings_floating_on_tap_drawer_desc">ऐप ड्रॉअर, हाल के ऐप्स और खोज। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
 </resources>
