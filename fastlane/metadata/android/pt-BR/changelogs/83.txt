@@ -1,0 +1,5 @@
+Novidades
+• Oculte o ícone de Controles rápidos; o painel continua abrindo com o Dock
+• Oculte o ícone de música; o painel abre quando uma mídia começa
+Alterado
+• Abrir apps flutuantes ao tocar agora tem opções separadas para o Dock e a gaveta de apps

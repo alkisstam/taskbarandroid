@@ -1,0 +1,5 @@
+Novedades
+• Oculta el ícono de Controles rápidos; el panel se sigue abriendo con el Dock
+• Oculta el ícono de música; el panel se abre al reproducir contenido
+Cambios
+• Abrir apps flotantes al tocar ahora tiene opciones separadas para el Dock y el cajón de apps

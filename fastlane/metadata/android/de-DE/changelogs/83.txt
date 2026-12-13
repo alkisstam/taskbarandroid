@@ -1,0 +1,5 @@
+Neu
+• Schnellsteuerungs-Symbol ausblenden; das Panel öffnet sich weiterhin mit dem Dock
+• Musik-Symbol ausblenden; das Musik-Panel öffnet sich bei Wiedergabe
+Geändert
+• Apps beim Tippen schwebend öffnen gibt es jetzt getrennt für Dock und App-Drawer

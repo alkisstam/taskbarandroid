@@ -1,0 +1,5 @@
+Baru
+• Sembunyikan ikon Kontrol Cepat; panel tetap terbuka bersama Dock
+• Sembunyikan ikon Musik; panel musik terbuka saat media diputar
+Diubah
+• Buka aplikasi mengambang saat diketuk kini punya opsi terpisah untuk Dock dan laci aplikasi

@@ -1,0 +1,5 @@
+Yenilikler
+• Hızlı Kontroller simgesini gizleyin; panel yine Dock ile açılır
+• Müzik simgesini gizleyin; medya başladığında müzik paneli açılır
+Değişenler
+• Dokununca kayan pencerede açma artık Dock ve uygulama çekmecesi için ayrı ayarlanır

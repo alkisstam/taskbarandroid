@@ -1,0 +1,5 @@
+Nieuw
+• Verberg het Snelle bediening-icoon; het paneel opent nog steeds met het Dock
+• Verberg het muziekicoon; het muziekpaneel opent zodra media speelt
+Gewijzigd
+• Apps zwevend openen bij tikken heeft nu aparte opties voor het Dock en de app-lade
