@@ -193,6 +193,14 @@ val whatsNewReleases = listOf(
             "Pick a color for the pill in Design → Pill Size & Appearance",
             "Side pills are now up to 20dp wide, with no shadow"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.28",
+        versionCode = 83,
+        highlights = listOf(
+            "Hide the Quick Controls and Music icons from the pill, and their panels open on their own",
+            "Open apps floating on tap separately for the dock and the app drawer"
+        )
     )
 )
 

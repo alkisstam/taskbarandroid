@@ -1,0 +1,5 @@
+Novità
+• Nascondi l'icona Controlli rapidi; il pannello si apre comunque con il Dock
+• Nascondi l'icona Musica; il pannello si apre quando parte la riproduzione
+Modificato
+• L'apertura in finestra mobile al tocco ora ha opzioni separate per il Dock e il drawer delle app

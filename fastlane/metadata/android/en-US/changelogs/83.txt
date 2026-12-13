@@ -1,0 +1,5 @@
+Added
+• Hide the Quick Controls icon; the panel still opens with the dock
+• Hide the Music icon; the music panel opens when media starts
+Changed
+• Open apps floating on tap now has separate options for the dock and the app drawer

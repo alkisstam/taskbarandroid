@@ -4,6 +4,20 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.28] - 2026-12-13
+
+Hide the Quick Controls and Music icons, and choose floating windows separately for the dock and the drawer.
+
+### Added
+- **Hide Quick Controls icon** — with Auto Reveal Controls on, a new option removes the Quick Controls icon from the pill above the dock. The panel still opens with the dock.
+- **Hide Music icon** — a new Music Panel option removes the Music icon from the pill. The music panel then opens on its own when media starts playing.
+
+### Changed
+- **Floating on tap, per place** — "Open apps floating on tap" is now two options: one for the dock (pinned apps and app groups) and one for the app drawer (app grid, recent apps and search). Your current choice carries over to both.
+- **Music Panel settings** — Always Show Panel and Hide Music Icon only appear when Show Music Panel is on.
+
+---
+
 ## [1.5.27] - 2026-12-11
 
 Pick a color for the pill.

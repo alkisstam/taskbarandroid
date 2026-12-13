@@ -1,0 +1,5 @@
+Nouveautés
+• Masquez l'icône Contrôles rapides ; le panneau s'ouvre toujours avec le Dock
+• Masquez l'icône Musique ; le panneau s'ouvre quand un média démarre
+Modifié
+• L'ouverture en fenêtre flottante au toucher a désormais une option pour le Dock et une pour le tiroir d'apps
