@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Kayan Pencereler</string>
     <string name="settings_floating_windows_title">Kayan pencereler</string>
     <string name="settings_floating_windows_desc">Uygulamaları kayan pencerede açmak için uzun basma menüsüne seçenek ekler</string>
-    <string name="settings_floating_on_tap_title">Dokununca uygulamaları kayan pencerede aç</string>
-    <string name="settings_floating_on_tap_desc">Dokunma uygulamaları kayan pencerede açar; uzun basma tam ekran sunar</string>
     <string name="settings_floating_windows_notice">Yerleşik kayan pencere desteği olmayan cihazlarda Shizuku kurulu ve çalışıyor olmalıdır.</string>
     <string name="settings_vibrate_feedback_title">Titreşimli Geri Bildirim</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Yedek dışa aktarılamadı</string>
     <string name="settings_backup_restore_failed">Yedek geri yüklenemedi: geçersiz dosya</string>
     <string name="music_no_media_playing">Oynatılan medya yok</string>
+    <string name="settings_hide_quick_controls_icon_title">Hızlı Kontroller Simgesini Gizle</string>
+    <string name="settings_hide_quick_controls_icon_desc">Simgeyi Dock\'un üstündeki hapdan kaldırır. Panel yine Dock ile birlikte açılır</string>
+    <string name="settings_hide_music_icon_title">Müzik Simgesini Gizle</string>
+    <string name="settings_hide_music_icon_desc">Simgeyi Dock\'un üstündeki hapdan kaldırır. Medya çalmaya başladığında panel kendiliğinden açılır</string>
+    <string name="settings_floating_on_tap_dock_title">Dock uygulamalarını dokununca kayan pencerede aç</string>
+    <string name="settings_floating_on_tap_dock_desc">Sabitlenmiş uygulamalar ve uygulama grupları. Uzun basma tam ekran sunar</string>
+    <string name="settings_floating_on_tap_drawer_title">Çekmece uygulamalarını dokununca kayan pencerede aç</string>
+    <string name="settings_floating_on_tap_drawer_desc">Uygulama çekmecesi, son uygulamalar ve arama. Uzun basma tam ekran sunar</string>
 </resources>

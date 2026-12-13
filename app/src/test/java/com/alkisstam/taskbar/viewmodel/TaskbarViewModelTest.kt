@@ -66,6 +66,8 @@ class TaskbarViewModelTest {
             every { appGroups } returns flowOf(emptyList())
             every { pinDockControlEnabled } returns flowOf(false)
             every { iconsPillAutoHide } returns flowOf(false)
+            every { quickControlsIconHidden } returns flowOf(false)
+            every { musicIconHidden } returns flowOf(false)
         }
         iconPackRepo = mockk<IconPackRepository>(relaxed = true)
     }
@@ -197,6 +199,30 @@ class TaskbarViewModelTest {
         val vm = createViewModel()
         advanceUntilIdle()
         assertEquals(1, vm.pillIconCount.value)
+    }
+
+    @Test
+    fun `hidden quick controls icon only drops out while keep expanded is on`() = runTest(mainDispatcherRule.dispatcher) {
+        every { prefsRepo.quickControlsIconHidden } returns flowOf(true)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        assertEquals(1, vm.pillIconCount.value)
+
+        every { prefsRepo.taskbarSettings } returns flowOf(TaskbarSettings(keepDockExpanded = true))
+        val vm2 = createViewModel()
+        advanceUntilIdle()
+        assertEquals(0, vm2.pillIconCount.value)
+        assertFalse(vm2.showQuickControlsIcon.value)
+    }
+
+    @Test
+    fun `hidden music icon drops out of the pill`() = runTest(mainDispatcherRule.dispatcher) {
+        every { prefsRepo.musicPanelEnabled } returns flowOf(true)
+        every { prefsRepo.musicIconHidden } returns flowOf(true)
+        val vm = createViewModel()
+        advanceUntilIdle()
+        assertEquals(1, vm.pillIconCount.value)
+        assertFalse(vm.showMusicIcon.value)
     }
 
     @Test

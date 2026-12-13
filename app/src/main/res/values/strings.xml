@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Floating Windows</string>
     <string name="settings_floating_windows_title">Floating windows</string>
     <string name="settings_floating_windows_desc">Add an option to the app long-press menu to open apps in a floating window</string>
-    <string name="settings_floating_on_tap_title">Open apps floating on tap</string>
-    <string name="settings_floating_on_tap_desc">Tap opens apps in a floating window; long-press offers fullscreen</string>
     <string name="settings_floating_windows_notice">Devices without built-in floating window support need Shizuku installed and running.</string>
     <string name="settings_vibrate_feedback_title">Vibrate Feedback</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Failed to export backup</string>
     <string name="settings_backup_restore_failed">Failed to restore backup: invalid file</string>
     <string name="music_no_media_playing">No media playing</string>
+    <string name="settings_hide_quick_controls_icon_title">Hide Quick Controls Icon</string>
+    <string name="settings_hide_quick_controls_icon_desc">Remove the icon from the pill above the Dock. The panel still opens with the Dock</string>
+    <string name="settings_hide_music_icon_title">Hide Music Icon</string>
+    <string name="settings_hide_music_icon_desc">Remove the icon from the pill above the Dock. The panel opens on its own when media starts playing</string>
+    <string name="settings_floating_on_tap_dock_title">Open dock apps floating on tap</string>
+    <string name="settings_floating_on_tap_dock_desc">Pinned apps and app groups. Long-press offers fullscreen</string>
+    <string name="settings_floating_on_tap_drawer_title">Open drawer apps floating on tap</string>
+    <string name="settings_floating_on_tap_drawer_desc">App drawer, recent apps and search. Long-press offers fullscreen</string>
 </resources>

@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">หน้าต่างลอย</string>
     <string name="settings_floating_windows_title">หน้าต่างลอย</string>
     <string name="settings_floating_windows_desc">เพิ่มตัวเลือกในเมนูกดค้างเพื่อเปิดแอปในหน้าต่างลอย</string>
-    <string name="settings_floating_on_tap_title">เปิดแอปแบบลอยเมื่อแตะ</string>
-    <string name="settings_floating_on_tap_desc">แตะเพื่อเปิดแอปในหน้าต่างลอย กดค้างเพื่อเลือกเต็มหน้าจอ</string>
     <string name="settings_floating_windows_notice">อุปกรณ์ที่ไม่รองรับหน้าต่างลอยในตัวต้องติดตั้งและเปิดใช้งาน Shizuku</string>
     <string name="settings_vibrate_feedback_title">การสั่นตอบสนอง</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">ส่งออกข้อมูลสำรองไม่สำเร็จ</string>
     <string name="settings_backup_restore_failed">กู้คืนข้อมูลสำรองไม่สำเร็จ: ไฟล์ไม่ถูกต้อง</string>
     <string name="music_no_media_playing">ไม่มีสื่อที่กำลังเล่น</string>
+    <string name="settings_hide_quick_controls_icon_title">ซ่อนไอคอนการควบคุมด่วน</string>
+    <string name="settings_hide_quick_controls_icon_desc">นำไอคอนออกจากแถบเหนือ Dock แผงยังคงเปิดพร้อม Dock</string>
+    <string name="settings_hide_music_icon_title">ซ่อนไอคอนเพลง</string>
+    <string name="settings_hide_music_icon_desc">นำไอคอนออกจากแถบเหนือ Dock แผงจะเปิดเองเมื่อเริ่มเล่นสื่อ</string>
+    <string name="settings_floating_on_tap_dock_title">เปิดแอปใน Dock แบบหน้าต่างลอยเมื่อแตะ</string>
+    <string name="settings_floating_on_tap_dock_desc">แอปที่ปักหมุดและกลุ่มแอป กดค้างเพื่อเปิดเต็มหน้าจอ</string>
+    <string name="settings_floating_on_tap_drawer_title">เปิดแอปในลิ้นชักแบบหน้าต่างลอยเมื่อแตะ</string>
+    <string name="settings_floating_on_tap_drawer_desc">ลิ้นชักแอป แอปล่าสุด และการค้นหา กดค้างเพื่อเปิดเต็มหน้าจอ</string>
 </resources>

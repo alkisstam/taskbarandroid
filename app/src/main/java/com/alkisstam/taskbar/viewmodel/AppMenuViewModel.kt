@@ -30,7 +30,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -119,8 +121,14 @@ class AppMenuViewModel(
     val floatingWindowsEnabled: StateFlow<Boolean> = prefsRepository.floatingWindowsEnabled
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
-    val floatingWindowsOnTap: StateFlow<Boolean> = prefsRepository.floatingWindowsOnTap
+    val floatingOnTapDrawer: StateFlow<Boolean> = prefsRepository.floatingOnTapDrawer
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val floatingOnTapDock: StateFlow<Boolean> = prefsRepository.floatingOnTapDock
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    private fun floatingOnTap(dock: Boolean) =
+        floatingWindowsEnabled.value && (if (dock) floatingOnTapDock.value else floatingOnTapDrawer.value)
 
     val allApps: StateFlow<List<AppInfo>> = combine(
         appRepository.apps, appSortOrder, appLaunchCounts
@@ -535,6 +543,17 @@ class AppMenuViewModel(
     init {
         viewModelScope.launch {
             _musicPanelVisible.value = prefsRepository.musicPanelOpen.first()
+            // No pill icon to open it, so open on each new reason to show (media starts, setting turned on).
+            combine(
+                prefsRepository.musicPanelEnabled, prefsRepository.musicIconHidden,
+                alwaysShowMusicPanel, mediaState.map { it.hasSession }
+            ) { enabled, hidden, always, session -> enabled && hidden && (session || always) }
+                .distinctUntilChanged()
+                .collect { show ->
+                    if (!show) return@collect
+                    if (anyOverlayPanelVisible()) _musicWasVisibleBeforeOverlay = true
+                    else _musicPanelVisible.value = true
+                }
         }
         viewModelScope.launch {
             // Leftover value means the process died while caffeine was active; put the
@@ -589,15 +608,15 @@ class AppMenuViewModel(
         recordLaunchAndClose(packageName)
     }
 
-    fun launchAppTap(packageName: String) {
-        if (floatingWindowsEnabled.value && floatingWindowsOnTap.value) appRepository.launchAppFloating(packageName)
+    fun launchAppTap(packageName: String, dock: Boolean) {
+        if (floatingOnTap(dock)) appRepository.launchAppFloating(packageName)
         else appRepository.launchApp(packageName)
         recordLaunchAndClose(packageName)
     }
 
     // With floating windows off, the alternate gesture is a normal launch, like a tap.
-    fun launchAppAlternate(packageName: String) {
-        if (!floatingWindowsEnabled.value || floatingWindowsOnTap.value) appRepository.launchApp(packageName)
+    fun launchAppAlternate(packageName: String, dock: Boolean) {
+        if (!floatingWindowsEnabled.value || floatingOnTap(dock)) appRepository.launchApp(packageName)
         else appRepository.launchAppFloating(packageName)
         recordLaunchAndClose(packageName)
     }

@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Schwebende Fenster</string>
     <string name="settings_floating_windows_title">Schwebende Fenster</string>
     <string name="settings_floating_windows_desc">Option im Langdruck-Menü, um Apps in einem schwebenden Fenster zu öffnen</string>
-    <string name="settings_floating_on_tap_title">Apps beim Tippen schwebend öffnen</string>
-    <string name="settings_floating_on_tap_desc">Tippen öffnet Apps in einem schwebenden Fenster; Langdruck bietet Vollbild</string>
     <string name="settings_floating_windows_notice">Geräte ohne integrierte Unterstützung für schwebende Fenster benötigen installiertes und laufendes Shizuku.</string>
     <string name="settings_vibrate_feedback_title">Vibrationsfeedback</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Sicherung konnte nicht exportiert werden</string>
     <string name="settings_backup_restore_failed">Sicherung konnte nicht wiederhergestellt werden: ungültige Datei</string>
     <string name="music_no_media_playing">Keine Medienwiedergabe</string>
+    <string name="settings_hide_quick_controls_icon_title">Schnellsteuerungs-Symbol ausblenden</string>
+    <string name="settings_hide_quick_controls_icon_desc">Entfernt das Symbol aus der Leiste über dem Dock. Das Panel öffnet sich weiterhin mit dem Dock</string>
+    <string name="settings_hide_music_icon_title">Musik-Symbol ausblenden</string>
+    <string name="settings_hide_music_icon_desc">Entfernt das Symbol aus der Leiste über dem Dock. Das Panel öffnet sich automatisch, wenn Medien abgespielt werden</string>
+    <string name="settings_floating_on_tap_dock_title">Dock-Apps beim Tippen schwebend öffnen</string>
+    <string name="settings_floating_on_tap_dock_desc">Angeheftete Apps und App-Gruppen. Langes Drücken bietet Vollbild</string>
+    <string name="settings_floating_on_tap_drawer_title">Drawer-Apps beim Tippen schwebend öffnen</string>
+    <string name="settings_floating_on_tap_drawer_desc">App-Drawer, letzte Apps und Suche. Langes Drücken bietet Vollbild</string>
 </resources>

@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Fenêtres flottantes</string>
     <string name="settings_floating_windows_title">Fenêtres flottantes</string>
     <string name="settings_floating_windows_desc">Ajoute une option au menu d\'appui long pour ouvrir les applis dans une fenêtre flottante</string>
-    <string name="settings_floating_on_tap_title">Ouvrir les applis en fenêtre flottante au toucher</string>
-    <string name="settings_floating_on_tap_desc">Un appui ouvre les applis en fenêtre flottante ; l\'appui long propose le plein écran</string>
     <string name="settings_floating_windows_notice">Les appareils sans prise en charge native des fenêtres flottantes nécessitent Shizuku installé et actif.</string>
     <string name="settings_vibrate_feedback_title">Retour vibrant</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Impossible d\'exporter la sauvegarde</string>
     <string name="settings_backup_restore_failed">Impossible de restaurer la sauvegarde : fichier non valide</string>
     <string name="music_no_media_playing">Aucun média en cours de lecture</string>
+    <string name="settings_hide_quick_controls_icon_title">Masquer l\'icône Contrôles rapides</string>
+    <string name="settings_hide_quick_controls_icon_desc">Retire l\'icône de la pastille au-dessus du Dock. Le panneau s\'ouvre toujours avec le Dock</string>
+    <string name="settings_hide_music_icon_title">Masquer l\'icône Musique</string>
+    <string name="settings_hide_music_icon_desc">Retire l\'icône de la pastille au-dessus du Dock. Le panneau s\'ouvre tout seul quand un média démarre</string>
+    <string name="settings_floating_on_tap_dock_title">Ouvrir les apps du Dock en fenêtre flottante</string>
+    <string name="settings_floating_on_tap_dock_desc">Apps épinglées et groupes d\'apps. Un appui long propose le plein écran</string>
+    <string name="settings_floating_on_tap_drawer_title">Ouvrir les apps du tiroir en fenêtre flottante</string>
+    <string name="settings_floating_on_tap_drawer_desc">Tiroir d\'apps, apps récentes et recherche. Un appui long propose le plein écran</string>
 </resources>

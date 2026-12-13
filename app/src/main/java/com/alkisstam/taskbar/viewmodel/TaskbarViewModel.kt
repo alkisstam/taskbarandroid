@@ -205,9 +205,24 @@ class TaskbarViewModel @Inject constructor(
         groups.map { g -> g to g.packages.mapNotNull { appMap[it] } }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    val quickControlsIconHidden: StateFlow<Boolean> = prefsRepository.quickControlsIconHidden
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    val musicIconHidden: StateFlow<Boolean> = prefsRepository.musicIconHidden
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    // Hiding only sticks while Keep Expanded can still open the panel, so the user is never locked out.
+    val showQuickControlsIcon: StateFlow<Boolean> = combine(
+        quickControlsEnabled, quickControlsIconHidden, taskbarSettings
+    ) { enabled, hidden, settings -> enabled && !(hidden && settings.keepDockExpanded) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    val showMusicIcon: StateFlow<Boolean> = combine(musicPanelEnabled, musicIconHidden) { enabled, hidden -> enabled && !hidden }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     // Icons in the pill above the dock: quick controls, one per enabled app group, music, pin dock.
     val pillIconCount: StateFlow<Int> = combine(
-        quickControlsEnabled, appGroups, musicPanelEnabled, pinDockControlEnabled
+        showQuickControlsIcon, appGroups, showMusicIcon, pinDockControlEnabled
     ) { qc, groups, music, pin ->
         (if (qc) 1 else 0) + groups.count { it.enabled } + (if (music) 1 else 0) + (if (pin) 1 else 0)
     }
@@ -287,15 +302,22 @@ class TaskbarViewModel @Inject constructor(
     val floatingWindowsEnabled: StateFlow<Boolean> = prefsRepository.floatingWindowsEnabled
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
-    val floatingWindowsOnTap: StateFlow<Boolean> = prefsRepository.floatingWindowsOnTap
+    val floatingOnTapDrawer: StateFlow<Boolean> = prefsRepository.floatingOnTapDrawer
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     fun setFloatingWindowsEnabled(enabled: Boolean) {
         viewModelScope.launch { prefsRepository.setFloatingWindowsEnabled(enabled) }
     }
 
-    fun setFloatingWindowsOnTap(enabled: Boolean) {
-        viewModelScope.launch { prefsRepository.setFloatingWindowsOnTap(enabled) }
+    val floatingOnTapDock: StateFlow<Boolean> = prefsRepository.floatingOnTapDock
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun setFloatingOnTapDock(enabled: Boolean) {
+        viewModelScope.launch { prefsRepository.setFloatingOnTapDock(enabled) }
+    }
+
+    fun setFloatingOnTapDrawer(enabled: Boolean) {
+        viewModelScope.launch { prefsRepository.setFloatingOnTapDrawer(enabled) }
     }
 
     fun setPanelOutlineEnabled(enabled: Boolean) {
@@ -644,6 +666,14 @@ class TaskbarViewModel @Inject constructor(
 
     fun setIconsPillCentered(enabled: Boolean) {
         viewModelScope.launch { prefsRepository.setIconsPillCentered(enabled) }
+    }
+
+    fun setQuickControlsIconHidden(hidden: Boolean) {
+        viewModelScope.launch { prefsRepository.setQuickControlsIconHidden(hidden) }
+    }
+
+    fun setMusicIconHidden(hidden: Boolean) {
+        viewModelScope.launch { prefsRepository.setMusicIconHidden(hidden) }
     }
 
     fun setAlwaysShowMusicPanel(enabled: Boolean) {

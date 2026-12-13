@@ -91,6 +91,10 @@ class PreferencesRepositoryTest {
         put("controls_disabled_ids", "[\"qr\"]")
         put("music_panel_enabled", true)
         put("always_show_music_panel", true)
+        put("music_icon_hidden", true)
+        put("quick_controls_icon_hidden", true)
+        put("floating_windows_on_tap", true)
+        put("floating_on_tap_dock", false)
         put("haptic_feedback", true)
         put("panel_outline_enabled", true)
         put("app_grid_columns", 5)
@@ -153,6 +157,15 @@ class PreferencesRepositoryTest {
         PreferencesRepository.importPrefs(prefs, JSONObject().put("theme_mode", "LIGHT").put("app_grid_columns", 3))
         val expected = fullBackup().put("theme_mode", "LIGHT").put("app_grid_columns", 3)
         assertSameJson(expected, PreferencesRepository.exportPrefs(prefs))
+    }
+
+    @Test
+    fun `backup from before the dock switch gives the dock the old floating-on-tap value`() {
+        val prefs = mutablePreferencesOf()
+        PreferencesRepository.importPrefs(prefs, JSONObject().put("floating_windows_on_tap", true))
+        val exported = PreferencesRepository.exportPrefs(prefs)
+        assertEquals(true, exported.getBoolean("floating_on_tap_dock"))
+        assertEquals(true, exported.getBoolean("floating_windows_on_tap"))
     }
 
     @Test

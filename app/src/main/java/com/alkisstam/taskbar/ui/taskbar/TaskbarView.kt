@@ -109,10 +109,10 @@ fun TaskbarView(
     val menuVisible by appMenuViewModel.menuVisible.collectAsState()
     val taskbarSettings by taskbarViewModel.taskbarSettings.collectAsState()
     val floatingWindowsEnabled by taskbarViewModel.floatingWindowsEnabled.collectAsState()
-    val floatingWindowsOnTap by taskbarViewModel.floatingWindowsOnTap.collectAsState()
+    val floatingOnTapDock by taskbarViewModel.floatingOnTapDock.collectAsState()
     val altLaunchLabel = when {
         !floatingWindowsEnabled -> null
-        floatingWindowsOnTap -> stringResource(R.string.app_action_open_fullscreen)
+        floatingOnTapDock -> stringResource(R.string.app_action_open_fullscreen)
         else -> stringResource(R.string.app_action_open_floating)
     }
     val surfaceTintColor by taskbarViewModel.surfaceTintColor.collectAsState()
@@ -127,7 +127,8 @@ fun TaskbarView(
     val iconsPillAutoHide by taskbarViewModel.iconsPillAutoHide.collectAsState()
     val iconsPillCentered by taskbarViewModel.iconsPillCentered.collectAsState()
     val density = LocalDensity.current
-    val musicPanelEnabled by taskbarViewModel.musicPanelEnabled.collectAsState()
+    val showMusicIcon by taskbarViewModel.showMusicIcon.collectAsState()
+    val showQuickControlsIcon by taskbarViewModel.showQuickControlsIcon.collectAsState()
     val musicPanelVisible by appMenuViewModel.musicPanelVisible.collectAsState()
     val batteryLevel by taskbarViewModel.batteryLevel.collectAsState()
     val isCharging by taskbarViewModel.isCharging.collectAsState()
@@ -166,7 +167,7 @@ fun TaskbarView(
             .onGloballyPositioned { taskbarViewModel.setDockStackHeightPx(it.size.height) },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (pillIconCount > 0) {
+        if (pillIconCount > 0 || quickControlsEnabled) {
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth(dockWidthFraction)
@@ -230,14 +231,14 @@ fun TaskbarView(
                         active = musicPanelVisible, icon = Icons.Filled.MusicNote
                     ) to { appMenuViewModel.toggleMusicPanel() }
                     val tiles = buildList {
-                        if (quickControlsEnabled) add(controlsTile)
+                        if (showQuickControlsIcon) add(controlsTile)
                         appGroups.forEach { (group, _) ->
                             add(QuickControlItemData(
                                 id = "group_${group.id}", label = group.name,
                                 active = false, icon = appGroupIcon(group.iconKey)
                             ) to { taskbarViewModel.toggleGroupPanel(group.id) })
                         }
-                        if (musicPanelEnabled) add(musicTile)
+                        if (showMusicIcon) add(musicTile)
                         if (pinDockControlEnabled) add(QuickControlItemData(
                             id = "pin_dock", label = stringResource(R.string.quick_control_pin_dock_label),
                             active = isDockPinned, icon = Icons.Filled.PushPin
@@ -341,12 +342,12 @@ fun TaskbarView(
                                     showLabel = false,
                                     iconShape = taskbarSettings.iconShape,
                                     onLaunch = {
-                                        appMenuViewModel.launchAppTap(app.packageName)
+                                        appMenuViewModel.launchAppTap(app.packageName, dock = true)
                                         taskbarViewModel.hideTaskbar()
                                     },
                                     altLaunchLabel = altLaunchLabel,
                                     onAltLaunch = {
-                                        appMenuViewModel.launchAppAlternate(app.packageName)
+                                        appMenuViewModel.launchAppAlternate(app.packageName, dock = true)
                                         taskbarViewModel.hideTaskbar()
                                     },
                                     onUnpin = { taskbarViewModel.unpinApp(app.packageName) }
@@ -619,12 +620,12 @@ private fun AppGroupPanel(
                             showLabel = false,
                             iconShape = taskbarSettings.iconShape,
                             onLaunch = {
-                                appMenuViewModel.launchAppTap(app.packageName)
+                                appMenuViewModel.launchAppTap(app.packageName, dock = true)
                                 taskbarViewModel.hideTaskbar()
                             },
                             altLaunchLabel = altLaunchLabel,
                             onAltLaunch = {
-                                appMenuViewModel.launchAppAlternate(app.packageName)
+                                appMenuViewModel.launchAppAlternate(app.packageName, dock = true)
                                 taskbarViewModel.hideTaskbar()
                             },
                             onUnpin = { taskbarViewModel.removeAppGroupPackage(group.id, app.packageName) },

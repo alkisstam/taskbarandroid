@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Плавающие окна</string>
     <string name="settings_floating_windows_title">Плавающие окна</string>
     <string name="settings_floating_windows_desc">Добавляет в меню долгого нажатия пункт для открытия приложений в плавающем окне</string>
-    <string name="settings_floating_on_tap_title">Открывать приложения в плавающем окне по нажатию</string>
-    <string name="settings_floating_on_tap_desc">Нажатие открывает приложение в плавающем окне; долгое нажатие предлагает полный экран</string>
     <string name="settings_floating_windows_notice">Устройствам без встроенной поддержки плавающих окон нужен установленный и запущенный Shizuku.</string>
     <string name="settings_vibrate_feedback_title">Вибрация</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Не удалось экспортировать резервную копию</string>
     <string name="settings_backup_restore_failed">Не удалось восстановить резервную копию: недопустимый файл</string>
     <string name="music_no_media_playing">Ничего не воспроизводится</string>
+    <string name="settings_hide_quick_controls_icon_title">Скрыть значок быстрых настроек</string>
+    <string name="settings_hide_quick_controls_icon_desc">Убирает значок из панели над Dock. Панель по-прежнему открывается вместе с Dock</string>
+    <string name="settings_hide_music_icon_title">Скрыть значок музыки</string>
+    <string name="settings_hide_music_icon_desc">Убирает значок из панели над Dock. Панель открывается сама, когда начинается воспроизведение</string>
+    <string name="settings_floating_on_tap_dock_title">Открывать приложения Dock в плавающем окне</string>
+    <string name="settings_floating_on_tap_dock_desc">Закреплённые приложения и группы. Долгое нажатие — полноэкранный режим</string>
+    <string name="settings_floating_on_tap_drawer_title">Открывать приложения из меню в плавающем окне</string>
+    <string name="settings_floating_on_tap_drawer_desc">Меню приложений, недавние и поиск. Долгое нажатие — полноэкранный режим</string>
 </resources>

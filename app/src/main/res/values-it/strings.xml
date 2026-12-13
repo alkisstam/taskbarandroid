@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Finestre mobili</string>
     <string name="settings_floating_windows_title">Finestre mobili</string>
     <string name="settings_floating_windows_desc">Aggiunge al menu di pressione prolungata un\'opzione per aprire le app in una finestra mobile</string>
-    <string name="settings_floating_on_tap_title">Apri le app in finestra mobile al tocco</string>
-    <string name="settings_floating_on_tap_desc">Il tocco apre le app in una finestra mobile; la pressione prolungata offre lo schermo intero</string>
     <string name="settings_floating_windows_notice">I dispositivi senza supporto integrato per le finestre mobili richiedono Shizuku installato e in esecuzione.</string>
     <string name="settings_vibrate_feedback_title">Feedback vibrazione</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Impossibile esportare il backup</string>
     <string name="settings_backup_restore_failed">Impossibile ripristinare il backup: file non valido</string>
     <string name="music_no_media_playing">Nessun contenuto in riproduzione</string>
+    <string name="settings_hide_quick_controls_icon_title">Nascondi icona Controlli rapidi</string>
+    <string name="settings_hide_quick_controls_icon_desc">Rimuove l\'icona dalla pillola sopra il Dock. Il pannello si apre comunque con il Dock</string>
+    <string name="settings_hide_music_icon_title">Nascondi icona Musica</string>
+    <string name="settings_hide_music_icon_desc">Rimuove l\'icona dalla pillola sopra il Dock. Il pannello si apre da solo quando parte un contenuto multimediale</string>
+    <string name="settings_floating_on_tap_dock_title">Apri le app del Dock in finestra mobile al tocco</string>
+    <string name="settings_floating_on_tap_dock_desc">App fissate e gruppi di app. La pressione prolungata offre lo schermo intero</string>
+    <string name="settings_floating_on_tap_drawer_title">Apri le app del drawer in finestra mobile al tocco</string>
+    <string name="settings_floating_on_tap_drawer_desc">Drawer delle app, app recenti e ricerca. La pressione prolungata offre lo schermo intero</string>
 </resources>

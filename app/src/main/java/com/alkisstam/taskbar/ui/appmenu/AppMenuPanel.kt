@@ -65,10 +65,10 @@ fun AppMenuPanel(
     val apps by viewModel.filteredApps.collectAsState()
     val pinnedPackages by viewModel.pinnedPackages.collectAsState()
     val floatingWindowsEnabled by viewModel.floatingWindowsEnabled.collectAsState()
-    val floatingWindowsOnTap by viewModel.floatingWindowsOnTap.collectAsState()
+    val floatingOnTapDrawer by viewModel.floatingOnTapDrawer.collectAsState()
     val altLaunchLabel = when {
         !floatingWindowsEnabled -> null
-        floatingWindowsOnTap -> stringResource(R.string.app_action_open_fullscreen)
+        floatingOnTapDrawer -> stringResource(R.string.app_action_open_fullscreen)
         else -> stringResource(R.string.app_action_open_floating)
     }
     val surfaceTintColor by taskbarViewModel.surfaceTintColor.collectAsState()
@@ -136,7 +136,7 @@ fun AppMenuPanel(
                                         app = app,
                                         iconShape = taskbarSettings.iconShape,
                                         iconSize = appGridIconSize.dp,
-                                        onLaunch = { viewModel.launchAppTap(app.packageName); onHideTaskbar() }
+                                        onLaunch = { viewModel.launchAppTap(app.packageName, dock = false); onHideTaskbar() }
                                     )
                                 }
                             }
@@ -152,9 +152,9 @@ fun AppMenuPanel(
                 AppGrid(
                     apps = apps,
                     pinnedPackages = pinnedPackages,
-                    onLaunchApp = { pkg -> viewModel.launchAppTap(pkg); onHideTaskbar() },
+                    onLaunchApp = { pkg -> viewModel.launchAppTap(pkg, dock = false); onHideTaskbar() },
                     altLaunchLabel = altLaunchLabel,
-                    onAltLaunchApp = { pkg -> viewModel.launchAppAlternate(pkg); onHideTaskbar() },
+                    onAltLaunchApp = { pkg -> viewModel.launchAppAlternate(pkg, dock = false); onHideTaskbar() },
                     onPinApp = taskbarViewModel::pinApp,
                     onUnpinApp = taskbarViewModel::unpinApp,
                     onHideApp = taskbarViewModel::hideApp,

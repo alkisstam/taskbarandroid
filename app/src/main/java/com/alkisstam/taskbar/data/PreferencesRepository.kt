@@ -247,6 +247,7 @@ class PreferencesRepository @Inject constructor(
         private val PIN_DOCK_CONTROL_ENABLED_KEY = booleanPreferencesKey("pin_dock_control_enabled")
         private val DISABLE_ON_LOCKSCREEN_KEY = booleanPreferencesKey("disable_on_lockscreen")
         private val QUICK_CONTROLS_ENABLED_KEY = booleanPreferencesKey("quick_controls_enabled")
+        private val QUICK_CONTROLS_ICON_HIDDEN_KEY = booleanPreferencesKey("quick_controls_icon_hidden")
         private val QUICK_SETTINGS_PANEL_ENABLED_KEY = booleanPreferencesKey("quick_settings_panel_enabled")
         private val CONTROLS_ORDER_KEY = stringPreferencesKey("controls_order")
         private val CONTROLS_DISABLED_KEY = stringPreferencesKey("controls_disabled_ids")
@@ -256,9 +257,12 @@ class PreferencesRepository @Inject constructor(
         private val MUSIC_PANEL_ENABLED_KEY = booleanPreferencesKey("music_panel_enabled")
         private val MUSIC_PANEL_OPEN_KEY = booleanPreferencesKey("music_panel_open")
         private val ALWAYS_SHOW_MUSIC_PANEL_KEY = booleanPreferencesKey("always_show_music_panel")
+        private val MUSIC_ICON_HIDDEN_KEY = booleanPreferencesKey("music_icon_hidden")
         private val HAPTIC_FEEDBACK_KEY = booleanPreferencesKey("haptic_feedback")
         private val FLOATING_WINDOWS_KEY = booleanPreferencesKey("floating_windows_enabled")
+        // App drawer and search. Before the dock got its own switch this covered the dock too, so the dock key falls back to it.
         private val FLOATING_ON_TAP_KEY = booleanPreferencesKey("floating_windows_on_tap")
+        private val FLOATING_ON_TAP_DOCK_KEY = booleanPreferencesKey("floating_on_tap_dock")
         private val PANEL_OUTLINE_KEY = booleanPreferencesKey("panel_outline_enabled")
         private val APP_GRID_COLUMNS_KEY = intPreferencesKey("app_grid_columns")
         private val APP_GRID_ICON_SIZE_KEY = floatPreferencesKey("app_grid_icon_size")
@@ -387,12 +391,15 @@ class PreferencesRepository @Inject constructor(
             PIN_DOCK_CONTROL_ENABLED_KEY,
             DISABLE_ON_LOCKSCREEN_KEY,
             QUICK_CONTROLS_ENABLED_KEY,
+            QUICK_CONTROLS_ICON_HIDDEN_KEY,
             QUICK_SETTINGS_PANEL_ENABLED_KEY,
             MUSIC_PANEL_ENABLED_KEY,
             ALWAYS_SHOW_MUSIC_PANEL_KEY,
+            MUSIC_ICON_HIDDEN_KEY,
             HAPTIC_FEEDBACK_KEY,
             FLOATING_WINDOWS_KEY,
             FLOATING_ON_TAP_KEY,
+            FLOATING_ON_TAP_DOCK_KEY,
             PANEL_OUTLINE_KEY,
             PILL_RESTRICT_TRIGGER_KEY,
             FUZZY_SEARCH_ENABLED_KEY,
@@ -474,6 +481,10 @@ class PreferencesRepository @Inject constructor(
         internal fun importPrefs(prefs: MutablePreferences, obj: JSONObject) {
             BACKUP_STRING_KEYS.forEach { if (obj.has(it.name)) prefs[it] = obj.getString(it.name) }
             BACKUP_BOOLEAN_KEYS.forEach { if (obj.has(it.name)) prefs[it] = obj.getBoolean(it.name) }
+            // Backups from before the dock switch: the one switch covered the dock too.
+            if (!obj.has(FLOATING_ON_TAP_DOCK_KEY.name) && obj.has(FLOATING_ON_TAP_KEY.name)) {
+                prefs[FLOATING_ON_TAP_DOCK_KEY] = obj.getBoolean(FLOATING_ON_TAP_KEY.name)
+            }
             BACKUP_FLOAT_KEYS.forEach { key ->
                 if (!obj.has(key.name)) return@forEach
                 val v = obj.getDouble(key.name).toFloat()
@@ -660,11 +671,17 @@ class PreferencesRepository @Inject constructor(
     val floatingWindowsEnabled: Flow<Boolean> = pref(FLOATING_WINDOWS_KEY, false)
     suspend fun setFloatingWindowsEnabled(enabled: Boolean) = set(FLOATING_WINDOWS_KEY, enabled)
 
-    val floatingWindowsOnTap: Flow<Boolean> = pref(FLOATING_ON_TAP_KEY, false)
-    suspend fun setFloatingWindowsOnTap(enabled: Boolean) = set(FLOATING_ON_TAP_KEY, enabled)
+    val floatingOnTapDrawer: Flow<Boolean> = pref(FLOATING_ON_TAP_KEY, false)
+    suspend fun setFloatingOnTapDrawer(enabled: Boolean) = set(FLOATING_ON_TAP_KEY, enabled)
+
+    val floatingOnTapDock: Flow<Boolean> = safeData.map { it[FLOATING_ON_TAP_DOCK_KEY] ?: it[FLOATING_ON_TAP_KEY] ?: false }
+    suspend fun setFloatingOnTapDock(enabled: Boolean) = set(FLOATING_ON_TAP_DOCK_KEY, enabled)
 
     val quickControlsEnabled: Flow<Boolean> = pref(QUICK_CONTROLS_ENABLED_KEY, true)
     suspend fun setQuickControlsEnabled(enabled: Boolean) = set(QUICK_CONTROLS_ENABLED_KEY, enabled)
+
+    val quickControlsIconHidden: Flow<Boolean> = pref(QUICK_CONTROLS_ICON_HIDDEN_KEY, false)
+    suspend fun setQuickControlsIconHidden(hidden: Boolean) = set(QUICK_CONTROLS_ICON_HIDDEN_KEY, hidden)
 
     val quickSettingsPanelEnabled: Flow<Boolean> = pref(QUICK_SETTINGS_PANEL_ENABLED_KEY, true)
     suspend fun setQuickSettingsPanelEnabled(enabled: Boolean) = set(QUICK_SETTINGS_PANEL_ENABLED_KEY, enabled)
@@ -804,6 +821,9 @@ class PreferencesRepository @Inject constructor(
 
     val alwaysShowMusicPanel: Flow<Boolean> = pref(ALWAYS_SHOW_MUSIC_PANEL_KEY, false)
     suspend fun setAlwaysShowMusicPanel(enabled: Boolean) = set(ALWAYS_SHOW_MUSIC_PANEL_KEY, enabled)
+
+    val musicIconHidden: Flow<Boolean> = pref(MUSIC_ICON_HIDDEN_KEY, false)
+    suspend fun setMusicIconHidden(hidden: Boolean) = set(MUSIC_ICON_HIDDEN_KEY, hidden)
 
     val iconsPillAutoHide: Flow<Boolean> = pref(PILL_AUTO_HIDE_KEY, false)
     suspend fun setIconsPillAutoHide(enabled: Boolean) = set(PILL_AUTO_HIDE_KEY, enabled)

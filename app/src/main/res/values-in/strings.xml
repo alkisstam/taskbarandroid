@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">Jendela Mengambang</string>
     <string name="settings_floating_windows_title">Jendela mengambang</string>
     <string name="settings_floating_windows_desc">Tambahkan opsi di menu tekan lama untuk membuka aplikasi di jendela mengambang</string>
-    <string name="settings_floating_on_tap_title">Buka aplikasi mengambang saat diketuk</string>
-    <string name="settings_floating_on_tap_desc">Ketuk membuka aplikasi di jendela mengambang; tekan lama menawarkan layar penuh</string>
     <string name="settings_floating_windows_notice">Perangkat tanpa dukungan jendela mengambang bawaan memerlukan Shizuku yang terpasang dan berjalan.</string>
     <string name="settings_vibrate_feedback_title">Umpan Balik Getar</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">Gagal mengekspor cadangan</string>
     <string name="settings_backup_restore_failed">Gagal memulihkan cadangan: file tidak valid</string>
     <string name="music_no_media_playing">Tidak ada media yang diputar</string>
+    <string name="settings_hide_quick_controls_icon_title">Sembunyikan Ikon Kontrol Cepat</string>
+    <string name="settings_hide_quick_controls_icon_desc">Hapus ikon dari pil di atas Dock. Panel tetap terbuka bersama Dock</string>
+    <string name="settings_hide_music_icon_title">Sembunyikan Ikon Musik</string>
+    <string name="settings_hide_music_icon_desc">Hapus ikon dari pil di atas Dock. Panel terbuka sendiri saat media mulai diputar</string>
+    <string name="settings_floating_on_tap_dock_title">Buka aplikasi Dock mengambang saat diketuk</string>
+    <string name="settings_floating_on_tap_dock_desc">Aplikasi yang disematkan dan grup aplikasi. Tekan lama untuk layar penuh</string>
+    <string name="settings_floating_on_tap_drawer_title">Buka aplikasi laci mengambang saat diketuk</string>
+    <string name="settings_floating_on_tap_drawer_desc">Laci aplikasi, aplikasi terbaru, dan pencarian. Tekan lama untuk layar penuh</string>
 </resources>

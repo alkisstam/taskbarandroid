@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">النوافذ العائمة</string>
     <string name="settings_floating_windows_title">النوافذ العائمة</string>
     <string name="settings_floating_windows_desc">إضافة خيار في قائمة الضغط المطوّل لفتح التطبيقات في نافذة عائمة</string>
-    <string name="settings_floating_on_tap_title">فتح التطبيقات عائمة عند النقر</string>
-    <string name="settings_floating_on_tap_desc">النقر يفتح التطبيقات في نافذة عائمة؛ والضغط المطوّل يوفر ملء الشاشة</string>
     <string name="settings_floating_windows_notice">الأجهزة التي لا تدعم النوافذ العائمة تحتاج إلى تثبيت Shizuku وتشغيله.</string>
     <string name="settings_vibrate_feedback_title">استجابة الاهتزاز</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">تعذّر تصدير النسخة الاحتياطية</string>
     <string name="settings_backup_restore_failed">تعذّرت استعادة النسخة الاحتياطية: ملف غير صالح</string>
     <string name="music_no_media_playing">لا توجد وسائط قيد التشغيل</string>
+    <string name="settings_hide_quick_controls_icon_title">إخفاء أيقونة عناصر التحكم السريعة</string>
+    <string name="settings_hide_quick_controls_icon_desc">إزالة الأيقونة من الشريط فوق Dock. تظل اللوحة تُفتح مع Dock</string>
+    <string name="settings_hide_music_icon_title">إخفاء أيقونة الموسيقى</string>
+    <string name="settings_hide_music_icon_desc">إزالة الأيقونة من الشريط فوق Dock. تُفتح اللوحة تلقائيًا عند بدء تشغيل الوسائط</string>
+    <string name="settings_floating_on_tap_dock_title">فتح تطبيقات Dock في نافذة عائمة عند النقر</string>
+    <string name="settings_floating_on_tap_dock_desc">التطبيقات المثبتة ومجموعات التطبيقات. يتيح الضغط المطوّل وضع ملء الشاشة</string>
+    <string name="settings_floating_on_tap_drawer_title">فتح تطبيقات الدرج في نافذة عائمة عند النقر</string>
+    <string name="settings_floating_on_tap_drawer_desc">درج التطبيقات والتطبيقات الأخيرة والبحث. يتيح الضغط المطوّل وضع ملء الشاشة</string>
 </resources>

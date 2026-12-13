@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">悬浮窗</string>
     <string name="settings_floating_windows_title">悬浮窗</string>
     <string name="settings_floating_windows_desc">在长按菜单中添加以悬浮窗打开应用的选项</string>
-    <string name="settings_floating_on_tap_title">点按时以悬浮窗打开应用</string>
-    <string name="settings_floating_on_tap_desc">点按以悬浮窗打开应用；长按可选择全屏</string>
     <string name="settings_floating_windows_notice">不支持内置悬浮窗的设备需要安装并运行 Shizuku。</string>
     <string name="settings_vibrate_feedback_title">震动反馈</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">无法导出备份</string>
     <string name="settings_backup_restore_failed">无法恢复备份：文件无效</string>
     <string name="music_no_media_playing">没有正在播放的媒体</string>
+    <string name="settings_hide_quick_controls_icon_title">隐藏快捷控制图标</string>
+    <string name="settings_hide_quick_controls_icon_desc">从 Dock 上方的胶囊中移除该图标。面板仍会随 Dock 一起打开</string>
+    <string name="settings_hide_music_icon_title">隐藏音乐图标</string>
+    <string name="settings_hide_music_icon_desc">从 Dock 上方的胶囊中移除该图标。媒体开始播放时面板会自动打开</string>
+    <string name="settings_floating_on_tap_dock_title">点按时以悬浮窗打开 Dock 应用</string>
+    <string name="settings_floating_on_tap_dock_desc">固定的应用和应用组。长按可选择全屏打开</string>
+    <string name="settings_floating_on_tap_drawer_title">点按时以悬浮窗打开抽屉应用</string>
+    <string name="settings_floating_on_tap_drawer_desc">应用抽屉、最近应用和搜索。长按可选择全屏打开</string>
 </resources>

@@ -284,8 +284,6 @@
     <string name="settings_floating_windows_card_title">フローティングウィンドウ</string>
     <string name="settings_floating_windows_title">フローティングウィンドウ</string>
     <string name="settings_floating_windows_desc">長押しメニューにアプリをフローティングウィンドウで開くオプションを追加</string>
-    <string name="settings_floating_on_tap_title">タップでフローティング表示</string>
-    <string name="settings_floating_on_tap_desc">タップでアプリをフローティングウィンドウで開き、長押しで全画面を選択</string>
     <string name="settings_floating_windows_notice">フローティングウィンドウに標準対応していない端末では、Shizuku のインストールと起動が必要です。</string>
     <string name="settings_vibrate_feedback_title">バイブレーションフィードバック</string>
 
@@ -486,4 +484,12 @@
     <string name="settings_backup_export_failed">バックアップをエクスポートできませんでした</string>
     <string name="settings_backup_restore_failed">バックアップを復元できませんでした: 無効なファイルです</string>
     <string name="music_no_media_playing">再生中のメディアはありません</string>
+    <string name="settings_hide_quick_controls_icon_title">クイックコントロールのアイコンを非表示</string>
+    <string name="settings_hide_quick_controls_icon_desc">Dock 上のピルからアイコンを削除します。パネルは引き続き Dock と一緒に開きます</string>
+    <string name="settings_hide_music_icon_title">音楽アイコンを非表示</string>
+    <string name="settings_hide_music_icon_desc">Dock 上のピルからアイコンを削除します。メディアの再生が始まるとパネルが自動で開きます</string>
+    <string name="settings_floating_on_tap_dock_title">タップで Dock のアプリをフローティング表示</string>
+    <string name="settings_floating_on_tap_dock_desc">固定したアプリとアプリグループ。長押しで全画面表示を選べます</string>
+    <string name="settings_floating_on_tap_drawer_title">タップでドロワーのアプリをフローティング表示</string>
+    <string name="settings_floating_on_tap_drawer_desc">アプリドロワー、最近使ったアプリ、検索。長押しで全画面表示を選べます</string>
 </resources>
