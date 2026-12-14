@@ -38,8 +38,14 @@ class ClipboardShareActivity : ComponentActivity() {
             "application/vnd.ms-powerpoint" to "ppt"
         )
 
+        // ContentResolver strips a "userId@" prefix, so content://0@<own>.fileprovider still reaches our provider.
         internal fun isAllowedStream(uri: Uri, ownPackage: String): Boolean =
-            uri.scheme == "content" && uri.authority != "$ownPackage.fileprovider"
+            uri.scheme == "content" && uri.authority?.substringAfterLast('@') != "$ownPackage.fileprovider"
+
+        // getReferrer() returns a caller-supplied EXTRA_REFERRER(_NAME) as-is; only the system-recorded caller is trustworthy.
+        internal fun trustedReferrerHost(intent: Intent?, referrer: Uri?): String? =
+            if (intent?.hasExtra(Intent.EXTRA_REFERRER) == true || intent?.hasExtra(Intent.EXTRA_REFERRER_NAME) == true) null
+            else referrer?.host
     }
 
     @Inject lateinit var clipboardRepository: ClipboardRepository
@@ -142,7 +148,7 @@ class ClipboardShareActivity : ComponentActivity() {
     }
 
     private fun callerPackageLabel(): String {
-        val pkg = referrer?.host ?: return "System"
+        val pkg = trustedReferrerHost(intent, referrer) ?: return "System"
         return try {
             val info = packageManager.getApplicationInfo(pkg, 0)
             packageManager.getApplicationLabel(info).toString()

@@ -126,12 +126,12 @@ class NotificationHistoryRepository @Inject constructor(
                         }.orEmpty()
                     )
                 } catch (e: Exception) {
-                    Log.w(TAG, "Skipping corrupt notification record at index $i", e)
+                    Log.w(TAG, "Skipping corrupt notification record at index $i: ${e.javaClass.simpleName}")
                     null
                 }
             }
         } catch (e: Exception) {
-            Log.w(TAG, "Failed to parse notifications JSON", e)
+            Log.w(TAG, "Failed to parse notifications JSON: ${e.javaClass.simpleName}")
             emptyList()
         }
     }

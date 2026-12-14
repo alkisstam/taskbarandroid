@@ -186,9 +186,11 @@ class AppMenuViewModelTest {
         vm.toggleClipboardPanel()
         vm.toggleNotesPanel()
         vm.toggleNotificationPanel()
+        vm.toggleQuickSettingsPanel()
         assertFalse(vm.clipboardPanelVisible.value)
         assertFalse(vm.notesPanelVisible.value)
         assertFalse(vm.notificationPanelVisible.value)
+        assertFalse(vm.quickSettingsPanelVisible.value)
     }
 
     @Test

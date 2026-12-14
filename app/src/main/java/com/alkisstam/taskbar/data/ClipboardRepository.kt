@@ -244,12 +244,12 @@ class ClipboardRepository @Inject constructor(
                     fileName = if (obj.has("fileName")) obj.getString("fileName") else null
                 )
             } catch (e: Exception) {
-                Log.w("ClipboardRepository", "Skipping corrupt clip record at index $i", e)
+                Log.w("ClipboardRepository", "Skipping corrupt clip record at index $i: ${e.javaClass.simpleName}")
                 null
             }
         }
     } catch (e: Exception) {
-        Log.w("ClipboardRepository", "Failed to parse clips JSON", e)
+        Log.w("ClipboardRepository", "Failed to parse clips JSON: ${e.javaClass.simpleName}")
         emptyList()
     }
 
@@ -280,12 +280,12 @@ class ClipboardRepository @Inject constructor(
                     isFavorite = obj.optBoolean("isFavorite", false)
                 )
             } catch (e: Exception) {
-                Log.w("ClipboardRepository", "Skipping corrupt note record at index $i", e)
+                Log.w("ClipboardRepository", "Skipping corrupt note record at index $i: ${e.javaClass.simpleName}")
                 null
             }
         }
     } catch (e: Exception) {
-        Log.w("ClipboardRepository", "Failed to parse notes JSON", e)
+        Log.w("ClipboardRepository", "Failed to parse notes JSON: ${e.javaClass.simpleName}")
         emptyList()
     }
 
@@ -316,12 +316,12 @@ class ClipboardRepository @Inject constructor(
                     isPinned = obj.optBoolean("isPinned", false)
                 )
             } catch (e: Exception) {
-                Log.w("ClipboardRepository", "Skipping corrupt todo record at index $i", e)
+                Log.w("ClipboardRepository", "Skipping corrupt todo record at index $i: ${e.javaClass.simpleName}")
                 null
             }
         }
     } catch (e: Exception) {
-        Log.w("ClipboardRepository", "Failed to parse todos JSON", e)
+        Log.w("ClipboardRepository", "Failed to parse todos JSON: ${e.javaClass.simpleName}")
         emptyList()
     }
 }

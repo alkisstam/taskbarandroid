@@ -308,7 +308,7 @@ class AppMenuViewModel(
     var dockVisibleBeforeExternalOpen = false
         private set
 
-    // Clipboard, notes and notification history hold private data; never show them over a secure keyguard.
+    // Clipboard, notes and notification history hold private data, and quick settings changes app config; never show them over a secure keyguard.
     private fun isSecurelyLocked(): Boolean {
         val km = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager ?: return false
         return km.isKeyguardLocked && km.isDeviceSecure
@@ -365,6 +365,7 @@ class AppMenuViewModel(
 
     fun toggleQuickSettingsPanel() {
         val newValue = !_quickSettingsPanelVisible.value
+        if (newValue && isSecurelyLocked()) return
         if (newValue) {
             _calculatorPanelVisible.value = false
             _notificationPanelVisible.value = false
