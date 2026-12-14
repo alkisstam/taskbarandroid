@@ -201,6 +201,14 @@ val whatsNewReleases = listOf(
             "Hide the Quick Controls and Music icons from the pill, and their panels open on their own",
             "Open apps floating on tap separately for the dock and the app drawer"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.29",
+        versionCode = 84,
+        highlights = listOf(
+            "Quick Settings no longer opens over a locked screen",
+            "Privacy fixes for sharing and system logs"
+        )
     )
 )
 

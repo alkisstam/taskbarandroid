@@ -1,0 +1,4 @@
+Düzeltilenler
+• Hızlı Ayarlar artık kilit ekranının üzerinde açılmıyor
+• Diğer uygulamalardan paylaşılan öğeler artık başka bir uygulama gibi görünemiyor
+• Pano ve bildirim metinleri artık sistem günlüklerine yazılmıyor

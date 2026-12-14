@@ -4,6 +4,18 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.29] - 2026-12-14
+
+Security and privacy fixes for the lock screen, sharing and logs.
+
+### Fixed
+- **Quick Settings on the lock screen** — the Quick Settings panel no longer opens over a secure lock screen, like the clipboard, notes and notification history panels.
+- **Shared items' source** — an app that shares an item into the clipboard can no longer make it look like it came from a different app.
+- **Sharing the app's own files** — a share that points back at the app's own clipboard files is rejected in every form.
+- **Private text in logs** — if a stored clipboard, notes or notification history file can't be read, the log no longer includes its contents.
+
+---
+
 ## [1.5.28] - 2026-12-13
 
 Hide the Quick Controls and Music icons, and choose floating windows separately for the dock and the drawer.

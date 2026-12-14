@@ -1,0 +1,4 @@
+Corretto
+• Le impostazioni rapide non si aprono più sopra la schermata di blocco
+• Gli elementi condivisi da altre app non possono più fingersi un'altra app
+• Il testo degli appunti e delle notifiche non viene più scritto nei log di sistema

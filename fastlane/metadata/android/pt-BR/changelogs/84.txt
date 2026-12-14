@@ -1,0 +1,4 @@
+Corrigido
+• As configurações rápidas não abrem mais sobre a tela de bloqueio
+• Itens compartilhados de outros apps não podem mais se passar por outro app
+• Textos da área de transferência e das notificações não são mais gravados nos logs do sistema

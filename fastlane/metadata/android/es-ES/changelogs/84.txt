@@ -1,0 +1,4 @@
+Correcciones
+• Los ajustes rápidos ya no se abren sobre la pantalla de bloqueo
+• Los elementos compartidos desde otras apps ya no pueden hacerse pasar por otra app
+• El texto del portapapeles y de las notificaciones ya no se escribe en los registros del sistema

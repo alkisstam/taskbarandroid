@@ -1,0 +1,4 @@
+Diperbaiki
+• Setelan Cepat tidak lagi terbuka di atas layar kunci
+• Item yang dibagikan dari aplikasi lain tidak bisa lagi menyamar sebagai aplikasi lain
+• Teks papan klip dan notifikasi tidak lagi ditulis ke log sistem
