@@ -37,3 +37,5 @@ AUDIT-*.md
 
 # Code-modernization analysis artifacts (local only)
 /analysis/
+/legacy/
+/modernized/
