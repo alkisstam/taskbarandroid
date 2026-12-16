@@ -1364,7 +1364,7 @@ private fun AppGroupPreview(
             modifier = Modifier.fillMaxWidth().height(settings.dockHeightDp.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
+                if (!group.hideIcon) Box(
                     modifier = Modifier
                         .padding(start = 8.dp)
                         .size(settings.pinnedIconSizeDp.dp)
@@ -1413,8 +1413,8 @@ private fun AppGroupPreview(
 private const val COMPACT_WIDTH_DP = 360
 
 private val AppGroupSaver = listSaver<AppGroup, Any>(
-    save = { listOf(it.id, it.name, it.iconKey, ArrayList(it.packages), it.enabled) },
-    restore = { AppGroup(it[0] as String, it[1] as String, it[2] as String, (it[3] as List<*>).map { p -> p as String }, it[4] as Boolean) }
+    save = { listOf(it.id, it.name, it.iconKey, ArrayList(it.packages), it.enabled, it.hideIcon) },
+    restore = { AppGroup(it[0] as String, it[1] as String, it[2] as String, (it[3] as List<*>).map { p -> p as String }, it[4] as Boolean, it[5] as Boolean) }
 )
 
 @Composable
@@ -1454,7 +1454,10 @@ private fun AppGroupDialog(
             Text(stringResource(if (isNew) R.string.app_group_dialog_new_title else R.string.app_group_dialog_edit_title))
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -1543,6 +1546,24 @@ private fun AppGroupDialog(
                     Switch(
                         checked = draft.enabled,
                         onCheckedChange = { draft = draft.copy(enabled = it) }
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                        Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            stringResource(R.string.panel_hide_icon_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = draft.hideIcon,
+                        onCheckedChange = { draft = draft.copy(hideIcon = it) }
                     )
                 }
                 ReorderableAppRow(
@@ -1871,6 +1892,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
     val quickSettingsPanelEnabled by viewModel.quickSettingsPanelEnabled.collectAsState()
     val pinDockControlEnabled by viewModel.pinDockControlEnabled.collectAsState()
     val quickControlsIconHidden by viewModel.quickControlsIconHidden.collectAsState()
+    val quickControlsPanelIconHidden by viewModel.quickControlsPanelIconHidden.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_quick_controls_title)) {
         Row(
@@ -1951,6 +1973,28 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     enabled = quickControlsEnabled
                 )
             }
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .alpha(if (quickControlsEnabled) 1f else 0.38f),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.panel_hide_icon_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Switch(
+                checked = quickControlsPanelIconHidden,
+                onCheckedChange = { viewModel.setQuickControlsPanelIconHidden(it) },
+                enabled = quickControlsEnabled
+            )
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(

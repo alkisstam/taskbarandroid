@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">แอปที่ปักหมุดและกลุ่มแอป กดค้างเพื่อเปิดเต็มหน้าจอ</string>
     <string name="settings_floating_on_tap_drawer_title">เปิดแอปในลิ้นชักแบบหน้าต่างลอยเมื่อแตะ</string>
     <string name="settings_floating_on_tap_drawer_desc">ลิ้นชักแอป แอปล่าสุด และการค้นหา กดค้างเพื่อเปิดเต็มหน้าจอ</string>
+    <string name="panel_hide_icon_title">ซ่อนไอคอนในแผง</string>
+    <string name="panel_hide_icon_desc">นำไอคอนออกจากแผงที่เปิดอยู่ ปัดแผงลงหรือแตะด้านนอกเพื่อปิด</string>
 </resources>

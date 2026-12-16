@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Apps fixados e grupos de apps. Toque e segure para tela cheia</string>
     <string name="settings_floating_on_tap_drawer_title">Abrir apps da gaveta flutuantes ao tocar</string>
     <string name="settings_floating_on_tap_drawer_desc">Gaveta de apps, apps recentes e pesquisa. Toque e segure para tela cheia</string>
+    <string name="panel_hide_icon_title">Ocultar ícone no painel</string>
+    <string name="panel_hide_icon_desc">Remove o ícone do painel aberto. Deslize para baixo no painel ou toque fora para fechá-lo</string>
 </resources>

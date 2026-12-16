@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">固定的应用和应用组。长按可选择全屏打开</string>
     <string name="settings_floating_on_tap_drawer_title">点按时以悬浮窗打开抽屉应用</string>
     <string name="settings_floating_on_tap_drawer_desc">应用抽屉、最近应用和搜索。长按可选择全屏打开</string>
+    <string name="panel_hide_icon_title">隐藏面板内的图标</string>
+    <string name="panel_hide_icon_desc">从打开的面板中移除该图标。在面板上向下滑动或点按外部即可关闭</string>
 </resources>

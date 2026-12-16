@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">التطبيقات المثبتة ومجموعات التطبيقات. يتيح الضغط المطوّل وضع ملء الشاشة</string>
     <string name="settings_floating_on_tap_drawer_title">فتح تطبيقات الدرج في نافذة عائمة عند النقر</string>
     <string name="settings_floating_on_tap_drawer_desc">درج التطبيقات والتطبيقات الأخيرة والبحث. يتيح الضغط المطوّل وضع ملء الشاشة</string>
+    <string name="panel_hide_icon_title">إخفاء الأيقونة داخل اللوحة</string>
+    <string name="panel_hide_icon_desc">إزالة الأيقونة من اللوحة المفتوحة. اسحب اللوحة لأسفل أو اضغط خارجها لإغلاقها</string>
 </resources>

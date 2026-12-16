@@ -208,6 +208,9 @@ class TaskbarViewModel @Inject constructor(
     val quickControlsIconHidden: StateFlow<Boolean> = prefsRepository.quickControlsIconHidden
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val quickControlsPanelIconHidden: StateFlow<Boolean> = prefsRepository.quickControlsPanelIconHidden
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     val musicIconHidden: StateFlow<Boolean> = prefsRepository.musicIconHidden
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
@@ -670,6 +673,10 @@ class TaskbarViewModel @Inject constructor(
 
     fun setQuickControlsIconHidden(hidden: Boolean) {
         viewModelScope.launch { prefsRepository.setQuickControlsIconHidden(hidden) }
+    }
+
+    fun setQuickControlsPanelIconHidden(hidden: Boolean) {
+        viewModelScope.launch { prefsRepository.setQuickControlsPanelIconHidden(hidden) }
     }
 
     fun setMusicIconHidden(hidden: Boolean) {

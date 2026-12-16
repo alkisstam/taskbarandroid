@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Sabitlenmiş uygulamalar ve uygulama grupları. Uzun basma tam ekran sunar</string>
     <string name="settings_floating_on_tap_drawer_title">Çekmece uygulamalarını dokununca kayan pencerede aç</string>
     <string name="settings_floating_on_tap_drawer_desc">Uygulama çekmecesi, son uygulamalar ve arama. Uzun basma tam ekran sunar</string>
+    <string name="panel_hide_icon_title">Paneldeki simgeyi gizle</string>
+    <string name="panel_hide_icon_desc">Simgeyi açık panelden kaldırır. Kapatmak için panelde aşağı kaydırın veya dışına dokunun</string>
 </resources>

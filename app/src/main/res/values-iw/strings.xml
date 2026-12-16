@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">אפליקציות מוצמדות וקבוצות אפליקציות. לחיצה ארוכה מציעה מסך מלא</string>
     <string name="settings_floating_on_tap_drawer_title">פתיחת אפליקציות המגירה בחלון צף בהקשה</string>
     <string name="settings_floating_on_tap_drawer_desc">מגירת האפליקציות, אפליקציות אחרונות וחיפוש. לחיצה ארוכה מציעה מסך מלא</string>
+    <string name="panel_hide_icon_title">הסתרת הסמל בלוח</string>
+    <string name="panel_hide_icon_desc">הסרת הסמל מהלוח הפתוח. החלק את הלוח למטה או הקש מחוצה לו כדי לסגור</string>
 </resources>

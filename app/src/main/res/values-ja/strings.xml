@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">固定したアプリとアプリグループ。長押しで全画面表示を選べます</string>
     <string name="settings_floating_on_tap_drawer_title">タップでドロワーのアプリをフローティング表示</string>
     <string name="settings_floating_on_tap_drawer_desc">アプリドロワー、最近使ったアプリ、検索。長押しで全画面表示を選べます</string>
+    <string name="panel_hide_icon_title">パネル内のアイコンを非表示</string>
+    <string name="panel_hide_icon_desc">開いたパネルからアイコンを削除します。パネルを下にスワイプするか外側をタップすると閉じます</string>
 </resources>

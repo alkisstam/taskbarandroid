@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Pinned apps and app groups. Long-press offers fullscreen</string>
     <string name="settings_floating_on_tap_drawer_title">Open drawer apps floating on tap</string>
     <string name="settings_floating_on_tap_drawer_desc">App drawer, recent apps and search. Long-press offers fullscreen</string>
+    <string name="panel_hide_icon_title">Hide icon in panel</string>
+    <string name="panel_hide_icon_desc">Remove the icon from the open panel. Swipe down on the panel or tap outside to close it</string>
 </resources>

@@ -35,7 +35,7 @@ class PreferencesRepositoryTest {
     fun `app groups JSON round-trip`() {
         val groups = listOf(
             AppGroup("g1", "Social", "social", listOf("com.a", "com.b")),
-            AppGroup("g2", "Empty", "folder", emptyList())
+            AppGroup("g2", "Empty", "folder", emptyList(), hideIcon = true)
         )
         assertEquals(groups, PreferencesRepository.deserializeAppGroups(PreferencesRepository.serializeAppGroups(groups)))
     }
@@ -93,6 +93,7 @@ class PreferencesRepositoryTest {
         put("always_show_music_panel", true)
         put("music_icon_hidden", true)
         put("quick_controls_icon_hidden", true)
+        put("quick_controls_panel_icon_hidden", true)
         put("floating_windows_on_tap", true)
         put("floating_on_tap_dock", false)
         put("haptic_feedback", true)

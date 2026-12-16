@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">App fissate e gruppi di app. La pressione prolungata offre lo schermo intero</string>
     <string name="settings_floating_on_tap_drawer_title">Apri le app del drawer in finestra mobile al tocco</string>
     <string name="settings_floating_on_tap_drawer_desc">Drawer delle app, app recenti e ricerca. La pressione prolungata offre lo schermo intero</string>
+    <string name="panel_hide_icon_title">Nascondi icona nel pannello</string>
+    <string name="panel_hide_icon_desc">Rimuove l\'icona dal pannello aperto. Scorri verso il basso sul pannello o tocca fuori per chiuderlo</string>
 </resources>

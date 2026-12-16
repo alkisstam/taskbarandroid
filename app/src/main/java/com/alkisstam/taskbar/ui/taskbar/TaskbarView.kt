@@ -434,6 +434,7 @@ private fun QuickControlsPanel(
     val controlsOrder by taskbarViewModel.controlsOrder.collectAsState()
     val controlsDisabledIds by taskbarViewModel.controlsDisabledIds.collectAsState()
     val quickSettingsPanelEnabled by taskbarViewModel.quickSettingsPanelEnabled.collectAsState()
+    val panelIconHidden by taskbarViewModel.quickControlsPanelIconHidden.collectAsState()
     val quickSettingsPanelVisible by appMenuViewModel.quickSettingsPanelVisible.collectAsState()
     val quickControls by appMenuViewModel.quickControlsState.collectAsState()
 
@@ -462,6 +463,7 @@ private fun QuickControlsPanel(
             buttonOnLeft = buttonOnLeft,
             icon = Icons.Filled.Tune,
             label = stringResource(R.string.quick_controls),
+            hideIcon = panelIconHidden,
             onClose = { taskbarViewModel.toggleDockExpanded() }
         ) {
             LazyRow(
@@ -510,6 +512,7 @@ private fun PanelRow(
     buttonOnLeft: Boolean,
     icon: ImageVector,
     label: String,
+    hideIcon: Boolean,
     onClose: () -> Unit,
     content: @Composable RowScope.() -> Unit
 ) {
@@ -529,9 +532,9 @@ private fun PanelRow(
                 iconShape = taskbarSettings.iconShape
             )
         }
-        if (buttonOnLeft) button(Modifier.padding(start = 8.dp))
+        if (buttonOnLeft && !hideIcon) button(Modifier.padding(start = 8.dp))
         content()
-        if (!buttonOnLeft) button(Modifier.padding(end = 8.dp))
+        if (!buttonOnLeft && !hideIcon) button(Modifier.padding(end = 8.dp))
     }
 }
 
@@ -589,13 +592,15 @@ private fun AppGroupPanel(
             buttonOnLeft = buttonOnLeft,
             icon = appGroupIcon(group.iconKey),
             label = group.name,
+            hideIcon = group.hideIcon,
             onClose = { taskbarViewModel.toggleGroupPanel(group.id) }
         ) {
             if (apps.isEmpty()) {
                 Box(
                     modifier = Modifier
                         .weight(1f, fill = false)
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(

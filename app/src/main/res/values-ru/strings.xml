@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Закреплённые приложения и группы. Долгое нажатие — полноэкранный режим</string>
     <string name="settings_floating_on_tap_drawer_title">Открывать приложения из меню в плавающем окне</string>
     <string name="settings_floating_on_tap_drawer_desc">Меню приложений, недавние и поиск. Долгое нажатие — полноэкранный режим</string>
+    <string name="panel_hide_icon_title">Скрыть значок в панели</string>
+    <string name="panel_hide_icon_desc">Убирает значок из открытой панели. Смахните панель вниз или нажмите вне её, чтобы закрыть</string>
 </resources>
