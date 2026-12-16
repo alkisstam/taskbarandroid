@@ -1,6 +1,7 @@
 Nouveautés
 • Masquez l'icône dans les panneaux d'applis et le panneau Contrôles rapides
 Corrigé
+• Plus de demandes Shizuku répétées sur les téléphones avec fenêtres flottantes intégrées
 • Les réglages rapides ne s'ouvrent plus par-dessus l'écran de verrouillage
 • Les éléments partagés depuis d'autres applis ne peuvent plus se faire passer pour une autre appli
 • Le texte du presse-papiers et des notifications n'est plus écrit dans les journaux système

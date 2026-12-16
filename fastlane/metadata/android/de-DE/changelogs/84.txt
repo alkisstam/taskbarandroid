@@ -1,6 +1,7 @@
 Neu
 • Symbol in App-Panels und im Schnellzugriff-Panel ausblenden
 Behoben
+• Keine wiederholten Shizuku-Anfragen mehr auf Geräten mit integrierten schwebenden Fenstern
 • Die Schnelleinstellungen öffnen sich nicht mehr über dem Sperrbildschirm
 • Aus anderen Apps geteilte Inhalte können sich nicht mehr als andere App ausgeben
 • Zwischenablage- und Benachrichtigungstexte landen nicht mehr in den Systemprotokollen

@@ -1,6 +1,7 @@
 Added
 • Hide the icon inside app panels and the Quick Controls panel
 Fixed
+• No more repeated Shizuku requests on phones with built-in floating windows
 • Quick Settings no longer opens over a locked screen
 • Items shared from other apps can no longer pose as a different app
 • Clipboard and notification text is no longer written to system logs

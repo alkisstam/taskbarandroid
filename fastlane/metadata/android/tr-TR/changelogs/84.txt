@@ -1,6 +1,7 @@
 Yenilikler
 • Uygulama panellerindeki ve Hızlı Kontroller panelindeki simgeyi gizleyin
 Düzeltilenler
+• Yerleşik kayan pencere desteği olan telefonlarda artık tekrarlanan Shizuku istekleri yok
 • Hızlı Ayarlar artık kilit ekranının üzerinde açılmıyor
 • Diğer uygulamalardan paylaşılan öğeler artık başka bir uygulama gibi görünemiyor
 • Pano ve bildirim metinleri artık sistem günlüklerine yazılmıyor

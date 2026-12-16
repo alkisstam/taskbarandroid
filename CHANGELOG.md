@@ -13,6 +13,7 @@ Hide the icon inside panels, plus security and privacy fixes for the lock screen
 - **Hide icon in the Quick Controls panel** — the same option in Settings → Controls → Quick Controls.
 
 ### Fixed
+- **Repeated Shizuku requests** — phones with built-in floating window support are no longer asked for Shizuku access each time an app opens in a floating window. You can still allow it in Shizuku's app list to have window sizes and positions remembered.
 - **Quick Settings on the lock screen** — the Quick Settings panel no longer opens over a secure lock screen, like the clipboard, notes and notification history panels.
 - **Shared items' source** — an app that shares an item into the clipboard can no longer make it look like it came from a different app.
 - **Sharing the app's own files** — a share that points back at the app's own clipboard files is rejected in every form.

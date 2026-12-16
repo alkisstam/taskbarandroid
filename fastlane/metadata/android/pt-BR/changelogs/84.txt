@@ -1,6 +1,7 @@
 Novidades
 • Oculte o ícone dentro dos painéis de apps e do painel Controles Rápidos
 Corrigido
+• Sem pedidos repetidos do Shizuku em celulares com janelas flutuantes nativas
 • As configurações rápidas não abrem mais sobre a tela de bloqueio
 • Itens compartilhados de outros apps não podem mais se passar por outro app
 • Textos da área de transferência e das notificações não são mais gravados nos logs do sistema
