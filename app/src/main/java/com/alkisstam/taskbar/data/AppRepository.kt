@@ -276,13 +276,13 @@ class AppRepository @Inject constructor(
         val shizukuState = try {
             if (!Shizuku.pingBinder()) null else Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
         } catch (e: Exception) { null }
-        // Shizuku also remembers window sizes on devices with native freeform, so ask for it there too,
-        // unless the user already chose "deny" in Shizuku's dialog.
-        if (shizukuState == false) runCatching {
+        val nativeFreeform = freeformSupported()
+        // Shizuku doesn't remember "Deny", so asking on devices that only gain window size memory would nag on every launch.
+        if (shizukuState == false && !nativeFreeform) runCatching {
             if (!Shizuku.shouldShowRequestPermissionRationale()) Shizuku.requestPermission(SHIZUKU_PERMISSION_CODE)
         }
         val component = intent.component?.flattenToString()
-        if (!freeformSupported() && shizukuState == true && component != null) {
+        if (!nativeFreeform && shizukuState == true && component != null) {
             scope.launch { shizukuFreeformLaunch(packageName, component, savedBounds) }
             return
         }
