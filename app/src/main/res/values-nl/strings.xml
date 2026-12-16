@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Vastgezette apps en appgroepen. Lang indrukken biedt volledig scherm</string>
     <string name="settings_floating_on_tap_drawer_title">Lade-apps zwevend openen bij tikken</string>
     <string name="settings_floating_on_tap_drawer_desc">App-lade, recente apps en zoeken. Lang indrukken biedt volledig scherm</string>
+    <string name="panel_hide_icon_title">Icoon in paneel verbergen</string>
+    <string name="panel_hide_icon_desc">Verwijdert het icoon uit het geopende paneel. Veeg omlaag op het paneel of tik ernaast om het te sluiten</string>
 </resources>

@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">पिन किए गए ऐप्स और ऐप समूह। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
     <string name="settings_floating_on_tap_drawer_title">टैप पर ड्रॉअर ऐप्स फ़्लोटिंग विंडो में खोलें</string>
     <string name="settings_floating_on_tap_drawer_desc">ऐप ड्रॉअर, हाल के ऐप्स और खोज। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
+    <string name="panel_hide_icon_title">पैनल में आइकन छिपाएं</string>
+    <string name="panel_hide_icon_desc">खुले पैनल से आइकन हटाएं। बंद करने के लिए पैनल पर नीचे स्वाइप करें या बाहर टैप करें</string>
 </resources>

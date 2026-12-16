@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Apps épinglées et groupes d\'apps. Un appui long propose le plein écran</string>
     <string name="settings_floating_on_tap_drawer_title">Ouvrir les apps du tiroir en fenêtre flottante</string>
     <string name="settings_floating_on_tap_drawer_desc">Tiroir d\'apps, apps récentes et recherche. Un appui long propose le plein écran</string>
+    <string name="panel_hide_icon_title">Masquer l\'icône dans le panneau</string>
+    <string name="panel_hide_icon_desc">Retire l\'icône du panneau ouvert. Balayez le panneau vers le bas ou appuyez à l\'extérieur pour le fermer</string>
 </resources>

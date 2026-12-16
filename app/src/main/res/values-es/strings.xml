@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Apps fijadas y grupos de apps. Mantén pulsado para pantalla completa</string>
     <string name="settings_floating_on_tap_drawer_title">Abrir apps del cajón flotantes al tocar</string>
     <string name="settings_floating_on_tap_drawer_desc">Cajón de apps, apps recientes y búsqueda. Mantén pulsado para pantalla completa</string>
+    <string name="panel_hide_icon_title">Ocultar icono en el panel</string>
+    <string name="panel_hide_icon_desc">Quita el icono del panel abierto. Desliza hacia abajo en el panel o toca fuera para cerrarlo</string>
 </resources>

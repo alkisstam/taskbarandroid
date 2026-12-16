@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Aplikasi yang disematkan dan grup aplikasi. Tekan lama untuk layar penuh</string>
     <string name="settings_floating_on_tap_drawer_title">Buka aplikasi laci mengambang saat diketuk</string>
     <string name="settings_floating_on_tap_drawer_desc">Laci aplikasi, aplikasi terbaru, dan pencarian. Tekan lama untuk layar penuh</string>
+    <string name="panel_hide_icon_title">Sembunyikan ikon di panel</string>
+    <string name="panel_hide_icon_desc">Hapus ikon dari panel yang terbuka. Geser ke bawah pada panel atau ketuk di luar untuk menutupnya</string>
 </resources>

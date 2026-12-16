@@ -185,7 +185,8 @@ data class AppGroup(
     val name: String,
     val iconKey: String,
     val packages: List<String>,
-    val enabled: Boolean = true
+    val enabled: Boolean = true,
+    val hideIcon: Boolean = false
 )
 
 const val MAX_APP_GROUPS = 5
@@ -248,6 +249,7 @@ class PreferencesRepository @Inject constructor(
         private val DISABLE_ON_LOCKSCREEN_KEY = booleanPreferencesKey("disable_on_lockscreen")
         private val QUICK_CONTROLS_ENABLED_KEY = booleanPreferencesKey("quick_controls_enabled")
         private val QUICK_CONTROLS_ICON_HIDDEN_KEY = booleanPreferencesKey("quick_controls_icon_hidden")
+        private val QUICK_CONTROLS_PANEL_ICON_HIDDEN_KEY = booleanPreferencesKey("quick_controls_panel_icon_hidden")
         private val QUICK_SETTINGS_PANEL_ENABLED_KEY = booleanPreferencesKey("quick_settings_panel_enabled")
         private val CONTROLS_ORDER_KEY = stringPreferencesKey("controls_order")
         private val CONTROLS_DISABLED_KEY = stringPreferencesKey("controls_disabled_ids")
@@ -320,6 +322,7 @@ class PreferencesRepository @Inject constructor(
                     .put("icon", g.iconKey)
                     .put("packages", JSONArray(g.packages))
                     .put("enabled", g.enabled)
+                    .put("hideIcon", g.hideIcon)
             }).toString()
 
         internal fun deserializeAppGroups(stored: String): List<AppGroup> =
@@ -336,7 +339,8 @@ class PreferencesRepository @Inject constructor(
                             name = o.getString("name"),
                             iconKey = o.getString("icon"),
                             packages = List(pkgs.length()) { pkgs.getString(it) },
-                            enabled = o.optBoolean("enabled", true)
+                            enabled = o.optBoolean("enabled", true),
+                            hideIcon = o.optBoolean("hideIcon", false)
                         )
                     } catch (e: JSONException) {
                         null
@@ -392,6 +396,7 @@ class PreferencesRepository @Inject constructor(
             DISABLE_ON_LOCKSCREEN_KEY,
             QUICK_CONTROLS_ENABLED_KEY,
             QUICK_CONTROLS_ICON_HIDDEN_KEY,
+            QUICK_CONTROLS_PANEL_ICON_HIDDEN_KEY,
             QUICK_SETTINGS_PANEL_ENABLED_KEY,
             MUSIC_PANEL_ENABLED_KEY,
             ALWAYS_SHOW_MUSIC_PANEL_KEY,
@@ -682,6 +687,9 @@ class PreferencesRepository @Inject constructor(
 
     val quickControlsIconHidden: Flow<Boolean> = pref(QUICK_CONTROLS_ICON_HIDDEN_KEY, false)
     suspend fun setQuickControlsIconHidden(hidden: Boolean) = set(QUICK_CONTROLS_ICON_HIDDEN_KEY, hidden)
+
+    val quickControlsPanelIconHidden: Flow<Boolean> = pref(QUICK_CONTROLS_PANEL_ICON_HIDDEN_KEY, false)
+    suspend fun setQuickControlsPanelIconHidden(hidden: Boolean) = set(QUICK_CONTROLS_PANEL_ICON_HIDDEN_KEY, hidden)
 
     val quickSettingsPanelEnabled: Flow<Boolean> = pref(QUICK_SETTINGS_PANEL_ENABLED_KEY, true)
     suspend fun setQuickSettingsPanelEnabled(enabled: Boolean) = set(QUICK_SETTINGS_PANEL_ENABLED_KEY, enabled)

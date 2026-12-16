@@ -492,4 +492,6 @@
     <string name="settings_floating_on_tap_dock_desc">Angeheftete Apps und App-Gruppen. Langes Drücken bietet Vollbild</string>
     <string name="settings_floating_on_tap_drawer_title">Drawer-Apps beim Tippen schwebend öffnen</string>
     <string name="settings_floating_on_tap_drawer_desc">App-Drawer, letzte Apps und Suche. Langes Drücken bietet Vollbild</string>
+    <string name="panel_hide_icon_title">Symbol im Panel ausblenden</string>
+    <string name="panel_hide_icon_desc">Entfernt das Symbol aus dem geöffneten Panel. Wische auf dem Panel nach unten oder tippe daneben, um es zu schließen</string>
 </resources>

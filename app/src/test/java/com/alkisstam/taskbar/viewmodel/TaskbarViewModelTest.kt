@@ -67,6 +67,7 @@ class TaskbarViewModelTest {
             every { pinDockControlEnabled } returns flowOf(false)
             every { iconsPillAutoHide } returns flowOf(false)
             every { quickControlsIconHidden } returns flowOf(false)
+            every { quickControlsPanelIconHidden } returns flowOf(false)
             every { musicIconHidden } returns flowOf(false)
         }
         iconPackRepo = mockk<IconPackRepository>(relaxed = true)
