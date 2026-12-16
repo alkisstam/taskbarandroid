@@ -1,3 +1,5 @@
+Neu
+• Symbol in App-Panels und im Schnellzugriff-Panel ausblenden
 Behoben
 • Die Schnelleinstellungen öffnen sich nicht mehr über dem Sperrbildschirm
 • Aus anderen Apps geteilte Inhalte können sich nicht mehr als andere App ausgeben

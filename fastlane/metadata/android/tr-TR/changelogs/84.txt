@@ -1,3 +1,5 @@
+Yenilikler
+• Uygulama panellerindeki ve Hızlı Kontroller panelindeki simgeyi gizleyin
 Düzeltilenler
 • Hızlı Ayarlar artık kilit ekranının üzerinde açılmıyor
 • Diğer uygulamalardan paylaşılan öğeler artık başka bir uygulama gibi görünemiyor

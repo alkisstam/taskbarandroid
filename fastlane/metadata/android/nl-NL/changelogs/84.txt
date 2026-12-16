@@ -1,3 +1,5 @@
+Nieuw
+• Verberg het icoon in app-panelen en het paneel Snelle bediening
 Opgelost
 • Snelle instellingen openen niet meer boven het vergrendelscherm
 • Items die vanuit andere apps worden gedeeld, kunnen zich niet meer voordoen als een andere app

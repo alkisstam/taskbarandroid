@@ -1,3 +1,5 @@
+Nouveautés
+• Masquez l'icône dans les panneaux d'applis et le panneau Contrôles rapides
 Corrigé
 • Les réglages rapides ne s'ouvrent plus par-dessus l'écran de verrouillage
 • Les éléments partagés depuis d'autres applis ne peuvent plus se faire passer pour une autre appli

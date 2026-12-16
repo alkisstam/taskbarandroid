@@ -1,3 +1,5 @@
+Novidades
+• Oculte o ícone dentro dos painéis de apps e do painel Controles Rápidos
 Corrigido
 • As configurações rápidas não abrem mais sobre a tela de bloqueio
 • Itens compartilhados de outros apps não podem mais se passar por outro app

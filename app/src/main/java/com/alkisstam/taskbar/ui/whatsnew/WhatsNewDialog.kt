@@ -206,6 +206,7 @@ val whatsNewReleases = listOf(
         versionName = "1.5.29",
         versionCode = 84,
         highlights = listOf(
+            "Hide the icon inside app panels and the Quick Controls panel",
             "Quick Settings no longer opens over a locked screen",
             "Privacy fixes for sharing and system logs"
         )

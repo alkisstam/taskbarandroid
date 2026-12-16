@@ -4,9 +4,13 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
-## [1.5.29] - 2026-12-14
+## [1.5.29] - 2026-12-16
 
-Security and privacy fixes for the lock screen, sharing and logs.
+Hide the icon inside panels, plus security and privacy fixes for the lock screen, sharing and logs.
+
+### Added
+- **Hide icon in app panels** — a new "Hide icon in panel" option when you add or edit a panel in Settings → Apps removes the icon from the open panel. Its icon in the pill stays. Swipe down on the panel or tap outside to close it.
+- **Hide icon in the Quick Controls panel** — the same option in Settings → Controls → Quick Controls.
 
 ### Fixed
 - **Quick Settings on the lock screen** — the Quick Settings panel no longer opens over a secure lock screen, like the clipboard, notes and notification history panels.

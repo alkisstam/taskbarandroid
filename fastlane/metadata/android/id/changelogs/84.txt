@@ -1,3 +1,5 @@
+Baru
+• Sembunyikan ikon di dalam panel aplikasi dan panel Kontrol Cepat
 Diperbaiki
 • Setelan Cepat tidak lagi terbuka di atas layar kunci
 • Item yang dibagikan dari aplikasi lain tidak bisa lagi menyamar sebagai aplikasi lain

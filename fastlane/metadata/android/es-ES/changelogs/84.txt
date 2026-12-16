@@ -1,3 +1,5 @@
+Novedades
+• Oculta el icono dentro de los paneles de apps y del panel de Controles rápidos
 Correcciones
 • Los ajustes rápidos ya no se abren sobre la pantalla de bloqueo
 • Los elementos compartidos desde otras apps ya no pueden hacerse pasar por otra app

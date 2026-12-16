@@ -1,3 +1,5 @@
+Added
+• Hide the icon inside app panels and the Quick Controls panel
 Fixed
 • Quick Settings no longer opens over a locked screen
 • Items shared from other apps can no longer pose as a different app

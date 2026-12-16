@@ -1,3 +1,5 @@
+Novità
+• Nascondi l'icona nei pannelli delle app e nel pannello Controlli rapidi
 Corretto
 • Le impostazioni rapide non si aprono più sopra la schermata di blocco
 • Gli elementi condivisi da altre app non possono più fingersi un'altra app
