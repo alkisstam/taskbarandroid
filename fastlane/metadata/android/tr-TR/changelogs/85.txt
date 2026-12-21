@@ -1,0 +1,2 @@
+Düzeltilenler
+• Dock, tam ekran bir uygulamadan sonra artık gezinme düğmelerinin üzerine kaymıyor

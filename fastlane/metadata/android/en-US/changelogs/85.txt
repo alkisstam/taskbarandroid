@@ -1,0 +1,2 @@
+Fixed
+• The dock no longer slips down over the navigation buttons after using a fullscreen app

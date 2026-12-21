@@ -1,0 +1,2 @@
+Behoben
+• Das Dock rutscht nach einer Vollbild-App nicht mehr über die Navigationstasten

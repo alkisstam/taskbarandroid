@@ -4,6 +4,15 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.30] - 2026-12-21
+
+The dock no longer slips down over the navigation buttons.
+
+### Fixed
+- **Dock covering the navigation buttons** — after using an app that hides the navigation bar, the dock could open lower than set and cover the navigation buttons until the service was restarted. It now always keeps the navigation bar's space below it.
+
+---
+
 ## [1.5.29] - 2026-12-16
 
 Hide the icon inside panels, plus security and privacy fixes for the lock screen, sharing and logs.

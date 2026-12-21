@@ -1,0 +1,2 @@
+Correcciones
+• El dock ya no baja sobre los botones de navegación después de usar una app en pantalla completa

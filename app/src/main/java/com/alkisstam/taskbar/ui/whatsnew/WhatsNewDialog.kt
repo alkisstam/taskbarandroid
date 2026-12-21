@@ -211,6 +211,13 @@ val whatsNewReleases = listOf(
             "Quick Settings no longer opens over a locked screen",
             "Privacy fixes for sharing and system logs"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.30",
+        versionCode = 85,
+        highlights = listOf(
+            "The dock no longer slips down over the navigation buttons"
+        )
     )
 )
 

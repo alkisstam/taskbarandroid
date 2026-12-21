@@ -1,0 +1,2 @@
+Corrigido
+• O dock não desce mais sobre os botões de navegação depois de usar um app em tela cheia

@@ -1,0 +1,2 @@
+Diperbaiki
+• Dock tidak lagi turun menutupi tombol navigasi setelah memakai aplikasi layar penuh

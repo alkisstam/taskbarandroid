@@ -1,0 +1,2 @@
+Corretto
+• Il dock non scende più sopra i pulsanti di navigazione dopo aver usato un'app a schermo intero
