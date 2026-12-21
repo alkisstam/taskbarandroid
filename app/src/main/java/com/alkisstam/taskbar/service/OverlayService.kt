@@ -1021,9 +1021,11 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     private fun navBarInsetDp(): Float {
         // Insets dispatched to TYPE_ACCESSIBILITY_OVERLAY windows are unreliable (often zero),
         // so query WindowManager metrics directly instead of the view's dispatched insets.
+        // Ignore visibility: a read taken while an app hides the nav bar would return 0 and stick
+        // until the next insets dispatch, which overlays don't reliably get.
         val bottomPx = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             windowManager.currentWindowMetrics.windowInsets
-                .getInsets(android.view.WindowInsets.Type.navigationBars()).bottom
+                .getInsetsIgnoringVisibility(android.view.WindowInsets.Type.navigationBars()).bottom
         } else {
             val view = taskbarView ?: overlayView ?: return 0f
             ViewCompat.getRootWindowInsets(view)
@@ -1048,7 +1050,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     private fun sideInsetsDp(): Pair<Float, Float> {
         val insets = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             windowManager.currentWindowMetrics.windowInsets
-                .getInsets(android.view.WindowInsets.Type.navigationBars() or android.view.WindowInsets.Type.displayCutout())
+                .getInsetsIgnoringVisibility(android.view.WindowInsets.Type.navigationBars() or android.view.WindowInsets.Type.displayCutout())
                 .let { it.left to it.right }
         } else {
             val view = taskbarView ?: overlayView ?: return 0f to 0f
