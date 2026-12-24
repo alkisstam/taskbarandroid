@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.BrightnessAuto
@@ -59,6 +58,10 @@ import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.foundation.shape.CircleShape
 
 data class VolumeStreamInfo(
     val streamType: Int,
@@ -82,19 +85,19 @@ fun VolumePanel(
     val surfaceColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
     Surface(
         modifier = modifier
-            .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, RoundedCornerShape(20.dp)) else Modifier)
-            .clip(RoundedCornerShape(20.dp))
+            .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, MaterialTheme.shapes.largeIncreased) else Modifier)
+            .clip(MaterialTheme.shapes.largeIncreased)
             .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
-            .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = RoundedCornerShape(20.dp)),
-        shape = RoundedCornerShape(20.dp),
+            .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = MaterialTheme.shapes.largeIncreased),
+        shape = MaterialTheme.shapes.largeIncreased,
         color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else surfaceColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 3.dp
+        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised
     ) {
-        GlassBackdrop(enabled = translucentMode, cornerRadius = 20.dp, tint = surfaceColor.copy(alpha = translucentAlpha), windowBlur = true) {
+        GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.largeIncreased, tint = surfaceColor.copy(alpha = translucentAlpha), windowBlur = true) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.lg),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                 verticalAlignment = Alignment.Bottom
             ) {
                 streams.forEach { stream ->
@@ -148,7 +151,7 @@ private fun VolumeSliderColumn(
                 .size(32.dp)
                 .background(
                     MaterialTheme.colorScheme.surfaceVariant.glass(),
-                    RoundedCornerShape(8.dp)
+                    MaterialTheme.shapes.small
                 ),
             contentAlignment = Alignment.Center
         ) {
@@ -163,7 +166,7 @@ private fun VolumeSliderColumn(
             modifier = Modifier
                 .width(40.dp)
                 .height(140.dp)
-                .clip(RoundedCornerShape(20.dp))
+                .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant.glass())
                 .onSizeChanged { trackHeightPx = it.height.toFloat() }
                 .draggable(
@@ -234,31 +237,31 @@ fun BrightnessPanel(
     val surfaceColor2 = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
     Surface(
         modifier = modifier
-            .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, RoundedCornerShape(20.dp)) else Modifier)
-            .clip(RoundedCornerShape(20.dp))
+            .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, MaterialTheme.shapes.largeIncreased) else Modifier)
+            .clip(MaterialTheme.shapes.largeIncreased)
             .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
-            .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = RoundedCornerShape(20.dp)),
-        shape = RoundedCornerShape(20.dp),
+            .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = MaterialTheme.shapes.largeIncreased),
+        shape = MaterialTheme.shapes.largeIncreased,
         color = if (translucentMode) surfaceColor2.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else surfaceColor2,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 3.dp
+        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised
     ) {
-        GlassBackdrop(enabled = translucentMode, cornerRadius = 20.dp, tint = surfaceColor2.copy(alpha = translucentAlpha), windowBlur = true) {
+        GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.largeIncreased, tint = surfaceColor2.copy(alpha = translucentAlpha), windowBlur = true) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.lg),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 FilledTonalIconToggleButton(
                     checked = autoBrightnessEnabled,
                     onCheckedChange = { onAutoBrightnessToggle() },
                     modifier = Modifier.size(32.dp),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = MaterialTheme.shapes.small,
                     colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant.glass(),
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        checkedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                        checkedContentColor = MaterialTheme.colorScheme.primary
+                        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 ) {
                     Icon(
@@ -272,7 +275,7 @@ fun BrightnessPanel(
                         .weight(1f)
                         .height(40.dp)
                         .alpha(if (autoBrightnessEnabled) 0.4f else 1f)
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceVariant.glass())
                         .onSizeChanged { trackWidthPx = it.width.toFloat() }
                         .draggable(

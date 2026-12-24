@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -51,6 +50,9 @@ import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.AppMenuViewModel
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,22 +105,22 @@ fun FloatingSearchBar(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
+                .padding(horizontal = Spacing.md)
                 .statusBarsPadding()
-                .padding(top = 8.dp)
+                .padding(top = Spacing.sm)
         ) {
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(MaterialTheme.shapes.large)
                     .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
-                    .glassSheen(enabled = translucentMode, shape = RoundedCornerShape(16.dp)),
-                shape = RoundedCornerShape(16.dp),
+                    .glassSheen(enabled = translucentMode, shape = MaterialTheme.shapes.large),
+                shape = MaterialTheme.shapes.large,
                 color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else surfaceColor,
-                tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 8.dp,
-                shadowElevation = if (translucentMode) 0.dp else 8.dp
+                tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+                shadowElevation = if (translucentMode) 0.dp else Elevation.panel
             ) {
-                GlassBackdrop(enabled = translucentMode, cornerRadius = 16.dp, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+                GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.large, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
                     // Show keyboard reliably when search field is laid out
                     OutlinedTextField(
                         value = searchQuery,
@@ -154,7 +156,7 @@ fun FloatingSearchBar(
                             .fillMaxWidth()
                             .focusRequester(focusRequester)
                             .onPlaced { fieldPlaced = true },
-                        shape = RoundedCornerShape(16.dp)
+                        shape = MaterialTheme.shapes.large
                     )
                 }
             }
@@ -162,18 +164,18 @@ fun FloatingSearchBar(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
+                        .padding(top = Spacing.xs)
                         .heightIn(max = 360.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(MaterialTheme.shapes.large)
                         .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
-                        .glassSheen(enabled = translucentMode, shape = RoundedCornerShape(16.dp)),
-                    shape = RoundedCornerShape(16.dp),
+                        .glassSheen(enabled = translucentMode, shape = MaterialTheme.shapes.large),
+                    shape = MaterialTheme.shapes.large,
                     color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else surfaceColor,
-                    tonalElevation = if (translucentMode) 0.dp else 6.dp,
-                    shadowElevation = if (translucentMode) 0.dp else 6.dp
+                    tonalElevation = if (translucentMode) 0.dp else Elevation.raised,
+                    shadowElevation = if (translucentMode) 0.dp else Elevation.panel
                 ) {
-                    GlassBackdrop(enabled = translucentMode, cornerRadius = 16.dp, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
-                        LazyColumn(modifier = Modifier.padding(vertical = 4.dp)) {
+                    GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.large, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+                        LazyColumn(modifier = Modifier.padding(vertical = Spacing.xs)) {
                             itemsIndexed(filteredApps, key = { _, app -> app.packageName }) { index, app ->
                                 SearchResultItem(
                                     app = app,
@@ -198,18 +200,18 @@ fun FloatingSearchBar(
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 4.dp)
+                        .padding(top = Spacing.xs)
                         .heightIn(max = 360.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(MaterialTheme.shapes.large)
                         .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
-                        .glassSheen(enabled = translucentMode, shape = RoundedCornerShape(16.dp)),
-                    shape = RoundedCornerShape(16.dp),
+                        .glassSheen(enabled = translucentMode, shape = MaterialTheme.shapes.large),
+                    shape = MaterialTheme.shapes.large,
                     color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else surfaceColor,
-                    tonalElevation = if (translucentMode) 0.dp else 6.dp,
-                    shadowElevation = if (translucentMode) 0.dp else 6.dp
+                    tonalElevation = if (translucentMode) 0.dp else Elevation.raised,
+                    shadowElevation = if (translucentMode) 0.dp else Elevation.panel
                 ) {
-                    GlassBackdrop(enabled = translucentMode, cornerRadius = 16.dp, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
-                        LazyColumn(modifier = Modifier.padding(vertical = 4.dp)) {
+                    GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.large, tint = surfaceColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+                        LazyColumn(modifier = Modifier.padding(vertical = Spacing.xs)) {
                             items(recentApps, key = { it.packageName }) { app ->
                                 SearchResultItem(
                                     app = app,

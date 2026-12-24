@@ -172,6 +172,15 @@ import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.math.roundToInt
+import com.alkisstam.taskbar.ui.theme.glassLensSupported
+import com.alkisstam.taskbar.ui.theme.rememberGlassSource
+import com.alkisstam.taskbar.ui.theme.glassSource
+import com.alkisstam.taskbar.ui.theme.glassSheen
+import com.alkisstam.taskbar.ui.theme.GlassLens
+import com.alkisstam.taskbar.ui.theme.TelegramBlue
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -216,6 +225,9 @@ fun SettingsScreen(
     val navBottomPadding = 88.dp + navBarPadding
     // Narrow split-screen / freeform windows (down to ~220dp) can't fit the labelled tab bar.
     val compact = LocalConfiguration.current.screenWidthDp < COMPACT_WIDTH_DP
+    val translucentMode by viewModel.translucentMode.collectAsState()
+    val glassBar = translucentMode && glassLensSupported
+    val glassSource = rememberGlassSource()
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -238,7 +250,7 @@ fun SettingsScreen(
         ) {
             HorizontalPager(
                 state = pagerState,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize().then(if (glassBar) Modifier.glassSource(glassSource) else Modifier)
             ) { page ->
                 when (page) {
                     0 -> GeneralTab(
@@ -269,16 +281,19 @@ fun SettingsScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 16.dp, start = if (compact) 8.dp else 16.dp, end = if (compact) 8.dp else 16.dp),
-                shape = RoundedCornerShape(40.dp),
-                tonalElevation = 6.dp,
-                shadowElevation = 16.dp
+                    .padding(bottom = Spacing.lg, start = if (compact) Spacing.sm else Spacing.lg, end = if (compact) Spacing.sm else Spacing.lg)
+                    .glassSheen(glassBar, CircleShape),
+                shape = CircleShape,
+                color = if (glassBar) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shadowElevation = if (glassBar) Elevation.panel else Elevation.floating
             ) {
+                if (glassBar) GlassLens(glassSource, Modifier.matchParentSize())
                 Row(
                     modifier = Modifier
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = if (compact) 4.dp else 8.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(if (compact) 0.dp else 4.dp),
+                        .padding(horizontal = if (compact) Spacing.xs else Spacing.sm, vertical = Spacing.sm),
+                    horizontalArrangement = Arrangement.spacedBy(if (compact) 0.dp else Spacing.xs),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     tabs.forEachIndexed { index, title ->
@@ -289,13 +304,13 @@ fun SettingsScreen(
                             }
                         } else if (selected) {
                             androidx.compose.material3.Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                shape = RoundedCornerShape(28.dp),
+                                shape = CircleShape,
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                    modifier = Modifier.padding(horizontal = Spacing.lg, vertical = 10.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                                 ) {
                                     Icon(
                                         imageVector = tabIcons[index],
@@ -372,8 +387,8 @@ private fun GeneralTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         SettingsCard(title = stringResource(R.string.settings_overlay_status_title)) {
             if (!hasOverlayPermission) {
@@ -411,13 +426,13 @@ private fun GeneralTab(
                             )
                         ) {
                             Icon(Icons.Filled.PowerSettingsNew, contentDescription = null)
-                            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                            Spacer(modifier = Modifier.padding(horizontal = Spacing.xs))
                             Text(stringResource(R.string.settings_stop_button))
                         }
                     } else {
                         Button(onClick = viewModel::startOverlay) {
                             Icon(Icons.Filled.PowerSettingsNew, contentDescription = null)
-                            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                            Spacer(modifier = Modifier.padding(horizontal = Spacing.xs))
                             Text(stringResource(R.string.settings_start_button))
                         }
                     }
@@ -441,10 +456,10 @@ private fun GeneralTab(
                     Surface(
                         color = MaterialTheme.colorScheme.tertiaryContainer,
                         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = MaterialTheme.shapes.medium,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Column(modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp)) {
+                        Column(modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.md, bottom = Spacing.xs)) {
                             Text(
                                 text = stringResource(R.string.settings_a11y_notice_text),
                                 style = MaterialTheme.typography.bodyMedium
@@ -453,10 +468,16 @@ private fun GeneralTab(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.End
                             ) {
-                                TextButton(onClick = viewModel::hideA11yNoticeForever) {
+                                TextButton(
+                                    onClick = viewModel::hideA11yNoticeForever,
+                                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+                                ) {
                                     Text(stringResource(R.string.settings_a11y_notice_dont_show))
                                 }
-                                TextButton(onClick = viewModel::dismissA11yNotice) {
+                                TextButton(
+                                    onClick = viewModel::dismissA11yNotice,
+                                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+                                ) {
                                     Text(stringResource(R.string.settings_a11y_notice_understand))
                                 }
                             }
@@ -665,9 +686,9 @@ private fun ContactCard() {
                         Brush.horizontalGradient(
                             listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary)
                         ),
-                        RoundedCornerShape(28.dp)
+                        CircleShape
                     ),
-                shape = RoundedCornerShape(28.dp),
+                shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onPrimary),
                 contentPadding = PaddingValues(vertical = 14.dp)
             ) {
@@ -683,7 +704,7 @@ private fun ContactCard() {
                 onClick = { openUrl(context, "https://t.me/floatingdock") },
                 modifier = Modifier.size(56.dp),
                 shape = CircleShape,
-                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFF26A5E4), contentColor = Color.White)
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = TelegramBlue, contentColor = Color.White)
             ) {
                 Icon(
                     painterResource(R.drawable.ic_telegram),
@@ -1126,8 +1147,8 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         item {
             Text(
@@ -1170,8 +1191,8 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         item {
             SettingsCard(title = stringResource(R.string.settings_hidden_apps_title, hiddenApps.size)) {
                 LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(vertical = 4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                    contentPadding = PaddingValues(vertical = Spacing.xs)
                 ) {
                     item {
                         AddAppTile(onClick = { showHideAppPicker = true })
@@ -1179,7 +1200,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                     items(hiddenApps, key = { it.packageName }) { app ->
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                         ) {
                             Box {
                                 AppIconImage(
@@ -1272,7 +1293,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
 private fun AddAppTile(onClick: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         FilledTonalIconButton(
             onClick = onClick,
@@ -1355,7 +1376,7 @@ private fun AppGroupPreview(
             text = group.name,
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 4.dp)
+            modifier = Modifier.padding(start = Spacing.xs)
         )
         Surface(
             onClick = onClick,
@@ -1366,7 +1387,7 @@ private fun AppGroupPreview(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (!group.hideIcon) Box(
                     modifier = Modifier
-                        .padding(start = 8.dp)
+                        .padding(start = Spacing.sm)
                         .size(settings.pinnedIconSizeDp.dp)
                         .clip(PolygonShape(CookiePolygon))
                         .background(MaterialTheme.colorScheme.primary),
@@ -1391,7 +1412,7 @@ private fun AppGroupPreview(
                         modifier = Modifier
                             .weight(1f)
                             .horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = Spacing.md),
                         horizontalArrangement = Arrangement.spacedBy(settings.pinnedIconPaddingDp.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1456,11 +1477,11 @@ private fun AppGroupDialog(
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
                     FilledTonalIconButton(
                         onClick = { showIcons = !showIcons },
@@ -1492,7 +1513,7 @@ private fun AppGroupDialog(
                             singleLine = true,
                             visualTransformation = VisualTransformation.None,
                             interactionSource = interactionSource,
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                            contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.sm),
                             container = {
                                 OutlinedTextFieldDefaults.Container(
                                     enabled = true,
@@ -1506,9 +1527,9 @@ private fun AppGroupDialog(
                     }
                 }
                 if (showIcons) {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                         AppGroupIcons.chunked(6).forEach { row ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                                 row.forEach { (key, icon) ->
                                     val selected = key == draft.iconKey
                                     Box(
@@ -1519,7 +1540,7 @@ private fun AppGroupDialog(
                                                 if (selected) MaterialTheme.colorScheme.primary
                                                 else MaterialTheme.colorScheme.surfaceVariant
                                             )
-                                            .clickable {
+                                            .clickable(interactionSource = null, indication = ripple(focusRingShape = CircleShape)) {
                                                 draft = draft.copy(iconKey = key)
                                                 showIcons = false
                                             },
@@ -1553,7 +1574,7 @@ private fun AppGroupDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                         Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.panel_hide_icon_desc),
@@ -1620,8 +1641,8 @@ private fun ReorderableAppRow(
     }
     LazyRow(
         state = lazyListState,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(vertical = 4.dp)
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        contentPadding = PaddingValues(vertical = Spacing.xs)
     ) {
         item(key = "add") {
             AddAppTile(onClick = onAdd)
@@ -1630,7 +1651,7 @@ private fun ReorderableAppRow(
             ReorderableItem(reorderableState, key = app.packageName) { isDragging ->
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
                     modifier = Modifier
                         .longPressDraggableHandle(
                             onDragStarted = {
@@ -1748,9 +1769,9 @@ internal fun AllAppGridItem(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         Box {
             AppIconImage(
@@ -1762,7 +1783,7 @@ internal fun AllAppGridItem(
             CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
                 onClick = onTogglePin,
                 modifier = Modifier.align(Alignment.BottomEnd).size(20.dp),
-                shape = RoundedCornerShape(6.dp),
+                shape = MaterialTheme.shapes.extraSmall,
                 color = if (isPinned) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.surfaceVariant
             ) { Box(contentAlignment = Alignment.Center) {
@@ -1821,7 +1842,7 @@ private fun AppPickerGrid(
         if (query.isBlank()) apps
         else apps.filter { it.label.contains(query, ignoreCase = true) }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         if (showSearch) {
             OutlinedTextField(
                 value = query,
@@ -1834,18 +1855,18 @@ private fun AppPickerGrid(
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
             modifier = Modifier.height(340.dp),
-            contentPadding = PaddingValues(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            contentPadding = PaddingValues(Spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
         ) {
             items(filtered, key = { it.packageName }) { app ->
                 Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { onToggle(app.packageName) }
-                        .padding(vertical = 4.dp),
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onToggle(app.packageName) }
+                        .padding(vertical = Spacing.xs),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                 ) {
                     Box {
                         AppIconImage(
@@ -1859,7 +1880,7 @@ private fun AppPickerGrid(
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
                                     .size(20.dp)
-                                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(6.dp)),
+                                    .background(MaterialTheme.colorScheme.primary, MaterialTheme.shapes.extraSmall),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -1900,7 +1921,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_enable_quick_controls_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_enable_quick_controls_desc),
@@ -1936,7 +1957,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_keep_controls_expanded_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_keep_controls_expanded_desc),
@@ -1959,7 +1980,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                     Text(stringResource(R.string.settings_hide_quick_controls_icon_title), style = MaterialTheme.typography.bodyLarge)
                     Text(
                         stringResource(R.string.settings_hide_quick_controls_icon_desc),
@@ -1982,7 +2003,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.panel_hide_icon_desc),
@@ -2004,7 +2025,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_enable_quick_settings_panel_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_enable_quick_settings_panel_desc),
@@ -2024,7 +2045,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_enable_pin_dock_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_enable_pin_dock_desc),
@@ -2099,8 +2120,8 @@ private fun ControlsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         item {
             QuickControlsToggleCard(viewModel = viewModel)
@@ -2134,8 +2155,8 @@ private fun ControlsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp) {
                     }
                     LazyRow(
                         state = lazyListState,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        contentPadding = PaddingValues(vertical = 4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                        contentPadding = PaddingValues(vertical = Spacing.xs)
                     ) {
                         items(localActiveIds, key = { it }) { id ->
                             ReorderableItem(reorderableState, key = id) { isDragging ->
@@ -2172,9 +2193,9 @@ private fun ControlsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp) {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(4),
                     modifier = Modifier.height(260.dp),
-                    contentPadding = PaddingValues(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    contentPadding = PaddingValues(Spacing.xs),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
                 ) {
                     items(controlMeta, key = { it.first }) { meta ->
                         val (id, label, icon) = meta
@@ -2212,7 +2233,7 @@ private fun ActiveControlItem(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
         modifier = modifier
     ) {
         Box(
@@ -2253,9 +2274,9 @@ private fun ControlGridItem(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(vertical = 4.dp),
+        modifier = modifier.padding(vertical = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         Box {
             val toggleColors = IconButtonDefaults.filledTonalIconToggleButtonColors(
@@ -2289,7 +2310,7 @@ private fun ControlGridItem(
                     .background(
                         color = if (isEnabled) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.surfaceVariant,
-                        shape = RoundedCornerShape(4.dp)
+                        shape = MaterialTheme.shapes.extraSmall
                     ),
                 contentAlignment = Alignment.Center
             ) {
@@ -2324,9 +2345,9 @@ private fun PermissionStatusRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 4.dp),
+            .clip(MaterialTheme.shapes.small)
+            .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small), onClick = onClick)
+            .padding(vertical = Spacing.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -2371,14 +2392,14 @@ internal fun SettingsCard(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(Spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             Text(
                 text = title,

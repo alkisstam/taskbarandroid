@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -64,6 +63,9 @@ import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.ui.graphics.Color
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
 
 @Composable
 internal fun NoteComposer(
@@ -88,18 +90,18 @@ internal fun NoteComposer(
     }
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceVariant.glass(),
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
+        modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
     ) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onPlaced { fieldPlaced = true },
                 placeholder = { Text(placeholder) },
-                shape = RoundedCornerShape(8.dp),
+                shape = MaterialTheme.shapes.small,
                 minLines = 3
             )
             Row(
@@ -125,14 +127,14 @@ internal fun NoteItemCard(
     onEdit: (() -> Unit)? = null
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceVariant.glass(),
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(Spacing.md),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -151,14 +153,14 @@ internal fun NoteItemCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
+                    shape = MaterialTheme.shapes.extraSmall,
                     color = MaterialTheme.colorScheme.surface.glass(),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Text(
                         stringResource(R.string.note_item_badge_label),
                         style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = Spacing.sm, vertical = 2.dp)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -190,7 +192,7 @@ internal fun NoteItemCard(
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
                 if (onEdit != null) {
                     IconButton(onClick = onEdit) {
@@ -233,13 +235,13 @@ internal fun TodoItemCard(
     onDelete: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceVariant.glass(),
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(Spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -298,8 +300,8 @@ internal fun TodoItemCard(
                     // goes fully transparent on glass: the blur can't reach the 8dp padding it adds.
                     GlassBackdrop(
                         enabled = LocalGlassSurface.current,
-                        cornerRadius = 12.dp,
-                        tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.8f)
+                        cornerRadius = Radius.medium,
+                        tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = GlassTintAlpha)
                             ) {
                         Column {
                             DropdownMenuItem(

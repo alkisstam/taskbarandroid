@@ -63,6 +63,8 @@ import kotlin.math.ln
 import kotlin.math.log10
 import kotlin.math.sqrt
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
 
 // '-' kept last so it isn't parsed as a character-class range (e.g. "+-×" == range '+'..'×').
 private const val OPERATORS = "+×÷^-"
@@ -274,8 +276,8 @@ fun CalculatorPanel(
         shape = cornerShape,
         color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else surfaceColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 3.dp,
-        shadowElevation = if (translucentMode) 0.dp else 8.dp,
+        tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+        shadowElevation = if (translucentMode) 0.dp else Elevation.panel,
         modifier = modifier
             .fillMaxWidth(dockWidthFraction)
             .widthIn(max = PanelMaxWidth)
@@ -294,7 +296,7 @@ fun CalculatorPanel(
                     textAlign = TextAlign.End,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 8.dp)
+                        .padding(top = Spacing.sm)
                 )
                 val preview = state.preview(errorText)
                 Text(
@@ -306,7 +308,7 @@ fun CalculatorPanel(
                     textAlign = TextAlign.End,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 8.dp)
+                        .padding(bottom = Spacing.sm)
                 )
 
                 var dragAccum by remember { mutableStateOf(0f) }
@@ -422,8 +424,8 @@ fun CalculatorPanel(
 
             if (compact) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.md),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.lg)
                 ) {
                     Column(modifier = Modifier.weight(1f), content = display)
                     Box(modifier = Modifier.weight(1.3f)) {
@@ -431,7 +433,7 @@ fun CalculatorPanel(
                     }
                 }
             } else {
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Column(modifier = Modifier.padding(horizontal = Spacing.lg, vertical = Spacing.md)) {
                     display()
                     Box(modifier = Modifier.height(4.dp))
                     keypad()
@@ -447,7 +449,7 @@ private val LocalCalcKeyHeight = staticCompositionLocalOf { 52.dp }
 private fun CalcRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         content = content
     )
 }

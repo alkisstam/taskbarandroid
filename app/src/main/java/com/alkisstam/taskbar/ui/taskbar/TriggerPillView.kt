@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -42,6 +41,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import androidx.compose.foundation.shape.CircleShape
 
 @Composable
 fun TriggerPillView(
@@ -212,7 +212,7 @@ private fun PillShape(
         modifier = modifier
             .width(pillSettings.widthDp.coerceAtLeast(2f).dp)
             .height(pillSettings.heightDp.coerceAtLeast(2f).dp),
-        shape = RoundedCornerShape(percent = 50),
+        shape = CircleShape,
         color = (if (pillSettings.color != 0L) Color(pillSettings.color) else MaterialTheme.colorScheme.onBackground)
             .copy(alpha = pillSettings.alpha)
     ) {

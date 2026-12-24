@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BrokenImage
 import androidx.compose.material.icons.filled.ContentCopy
@@ -72,6 +71,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Spacing
+import androidx.compose.material3.ripple
 
 @Composable
 fun ClipItemCard(
@@ -87,14 +88,14 @@ fun ClipItemCard(
     val copyScope = rememberCoroutineScope()
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceVariant.glass(),
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(Spacing.md),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -120,14 +121,14 @@ fun ClipItemCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(4.dp),
+                    shape = MaterialTheme.shapes.extraSmall,
                     color = MaterialTheme.colorScheme.surface.glass(),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 ) {
                     Text(
                         text = item.sourceApp,
                         style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = Spacing.sm, vertical = 2.dp)
                     )
                 }
                 Spacer(Modifier.weight(1f))
@@ -195,7 +196,7 @@ fun ClipItemCard(
                         }
                     }
                     Box(modifier = Modifier.clickable { onOpenExternal(); openFile(context, item.content, "text/plain") }) {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                             Text(
                                 text = filename,
                                 style = MaterialTheme.typography.labelSmall,
@@ -230,8 +231,8 @@ fun ClipItemCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(160.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .clickable { onOpenExternal(); openFile(context, item.content, "image/*") },
+                                .clip(MaterialTheme.shapes.small)
+                                .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onOpenExternal(); openFile(context, item.content, "image/*") },
                             contentScale = ContentScale.Crop
                         )
                     } else {
@@ -239,7 +240,7 @@ fun ClipItemCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(100.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(MaterialTheme.shapes.small)
                                 .background(MaterialTheme.colorScheme.surface.glass()),
                             contentAlignment = Alignment.Center
                         ) {
@@ -259,9 +260,9 @@ fun ClipItemCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(120.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(MaterialTheme.shapes.small)
                             .background(MaterialTheme.colorScheme.surface.glass())
-                            .clickable { onOpenExternal(); openFile(context, item.content, "application/pdf") },
+                            .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onOpenExternal(); openFile(context, item.content, "application/pdf") },
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -287,9 +288,9 @@ fun ClipItemCard(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(120.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(MaterialTheme.shapes.small)
                             .background(MaterialTheme.colorScheme.surface.glass())
-                            .clickable { onOpenExternal(); openFile(context, item.content, mimeType) },
+                            .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onOpenExternal(); openFile(context, item.content, mimeType) },
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -314,7 +315,7 @@ fun ClipItemCard(
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
             ) {
                 if (onEdit != null) {
                     IconButton(onClick = onEdit) {

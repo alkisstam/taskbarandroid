@@ -273,7 +273,7 @@ class TaskbarViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     val translucentMode: StateFlow<Boolean> = prefsRepository.translucentMode
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     val translucentAlpha: StateFlow<Float> = prefsRepository.translucentAlpha
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.80f)
@@ -285,7 +285,7 @@ class TaskbarViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 24f)
 
     val blurTint: StateFlow<Boolean> = prefsRepository.blurTint
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     val blurTintAlpha: StateFlow<Float> = prefsRepository.blurTintAlpha
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.80f)

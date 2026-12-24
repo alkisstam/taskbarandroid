@@ -74,6 +74,7 @@ import com.alkisstam.taskbar.ui.settings.LANGUAGE_OPTIONS
 import com.alkisstam.taskbar.ui.settings.GradientDropdownField
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import kotlinx.coroutines.launch
+import com.alkisstam.taskbar.ui.theme.Spacing
 
 @Composable
 fun OnboardingScreen(
@@ -149,7 +150,7 @@ fun OnboardingScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                    .padding(horizontal = Spacing.xl, vertical = 20.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 PageDots(currentPage = pagerState.currentPage, totalPages = 6)
@@ -273,9 +274,9 @@ private fun AppsPickerPage(viewModel: TaskbarViewModel) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            contentPadding = PaddingValues(Spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
         ) {
             items(allApps, key = { it.packageName }) { app ->
                 AllAppGridItem(
@@ -376,7 +377,7 @@ private fun HandlePositionPage(
         Spacer(modifier = Modifier.height(24.dp))
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             listOf(
                 PillEdgePosition.LEFT to stringResource(R.string.onboarding_position_left),
@@ -677,9 +678,9 @@ private fun OptionalPermissionsPage(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = Spacing.xl)
             .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -800,18 +801,18 @@ private fun PermissionCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(Spacing.lg),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(modifier = Modifier.size(28.dp)) { icon() }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(text = title, style = MaterialTheme.typography.titleSmall)
                 Text(
                     text = description,

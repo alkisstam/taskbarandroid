@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,10 @@ import androidx.compose.foundation.layout.Column
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.ui.graphics.Color
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
+import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -60,21 +63,23 @@ fun SearchResultItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MaterialTheme.shapes.medium)
             .then(
                 if (isHighlighted) Modifier
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+                    .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.medium)
                     .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f))
                 else Modifier
             )
             .combinedClickable(
+                interactionSource = null,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.medium),
                 onClick = onLaunch,
                 onLongClick = {
                     if (hapticEnabled) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     showMenu = true
                 }
             )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AppIconImage(
@@ -101,8 +106,8 @@ fun SearchResultItem(
             // goes fully transparent on glass: the blur can't reach the 8dp padding it adds.
             GlassBackdrop(
                 enabled = LocalGlassSurface.current,
-                cornerRadius = 12.dp,
-                tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.8f)
+                cornerRadius = Radius.medium,
+                tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = GlassTintAlpha)
             ) {
                 Column {
                     if (altLaunchLabel != null) {

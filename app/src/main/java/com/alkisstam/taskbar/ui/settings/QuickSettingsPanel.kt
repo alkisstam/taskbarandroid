@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
@@ -51,6 +50,11 @@ import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import kotlinx.coroutines.launch
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.foundation.shape.CircleShape
+import com.alkisstam.taskbar.ui.theme.glass
 
 @Composable
 fun QuickSettingsPanel(
@@ -82,7 +86,7 @@ fun QuickSettingsPanel(
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val coroutineScope = rememberCoroutineScope()
 
-    val panelShape = RoundedCornerShape(24.dp)
+    val panelShape = MaterialTheme.shapes.extraLarge
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -101,7 +105,7 @@ fun QuickSettingsPanel(
                 .padding(systemInsets)
                 .widthIn(max = PanelMaxWidth)
                 .fillMaxSize()
-                .padding(top = 4.dp, start = 2.dp, end = 2.dp)
+                .padding(top = Spacing.xs, start = 2.dp, end = 2.dp)
                 .padding(bottom = dockBottomPadding)
                 .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, panelShape) else Modifier)
                 .clip(panelShape)
@@ -110,10 +114,10 @@ fun QuickSettingsPanel(
             shape = panelShape,
             color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else panelColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 2.dp,
-            shadowElevation = if (translucentMode) 0.dp else 8.dp
+            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+            shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
-            GlassBackdrop(enabled = translucentMode, cornerRadius = 24.dp, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.weight(1f)) {
                         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
@@ -122,8 +126,8 @@ fun QuickSettingsPanel(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .verticalScroll(rememberScrollState())
-                                        .padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                                        .padding(Spacing.lg),
+                                    verticalArrangement = Arrangement.spacedBy(Spacing.lg)
                                 ) {
                                     BehaviourCard(viewModel = taskbarViewModel)
                                     FloatingWindowsCard(viewModel = taskbarViewModel)
@@ -143,8 +147,8 @@ fun QuickSettingsPanel(
                                         modifier = Modifier
                                             .fillMaxSize()
                                             .verticalScroll(rememberScrollState())
-                                            .padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                                            .padding(Spacing.lg),
+                                        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
                                     ) {
                                         PinnedAppsReorderCard(
                                             viewModel = taskbarViewModel,
@@ -160,8 +164,8 @@ fun QuickSettingsPanel(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .verticalScroll(rememberScrollState())
-                                        .padding(16.dp),
-                                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                                        .padding(Spacing.lg),
+                                    verticalArrangement = Arrangement.spacedBy(Spacing.lg)
                                 ) {
                                     QuickControlsToggleCard(viewModel = taskbarViewModel)
                                 }
@@ -173,33 +177,35 @@ fun QuickSettingsPanel(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 16.dp, start = 16.dp, end = 16.dp),
-                        shape = RoundedCornerShape(40.dp),
-                        tonalElevation = 6.dp,
-                        shadowElevation = 16.dp
+                            .padding(bottom = Spacing.lg, start = Spacing.lg, end = Spacing.lg)
+                            .glassSheen(translucentMode, CircleShape),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh.glass(),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        shadowElevation = if (translucentMode) 0.dp else Elevation.floating
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                .padding(horizontal = Spacing.sm, vertical = Spacing.sm),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             tabs.forEachIndexed { index, title ->
                                 val selected = pagerState.currentPage == index
                                 Box(
-                                    modifier = Modifier.weight(1f),
+                                    modifier = if (selected) Modifier else Modifier.weight(1f),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     if (selected) {
                                         Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                            shape = RoundedCornerShape(28.dp),
+                                            shape = CircleShape,
                                             color = MaterialTheme.colorScheme.primaryContainer
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = 10.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                                             ) {
                                                 Icon(
                                                     tabIcons[index],

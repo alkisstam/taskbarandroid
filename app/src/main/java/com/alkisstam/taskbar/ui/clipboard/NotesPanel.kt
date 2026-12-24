@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
@@ -67,6 +66,11 @@ import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.ClipboardViewModel
 import kotlinx.coroutines.launch
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.foundation.shape.CircleShape
+import com.alkisstam.taskbar.ui.theme.glass
 
 @Composable
 fun NotesPanel(
@@ -89,7 +93,7 @@ fun NotesPanel(
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val coroutineScope = rememberCoroutineScope()
 
-    val panelShape = RoundedCornerShape(24.dp)
+    val panelShape = MaterialTheme.shapes.extraLarge
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -108,7 +112,7 @@ fun NotesPanel(
                 .padding(systemInsets)
                 .widthIn(max = PanelMaxWidth)
                 .fillMaxSize()
-                .padding(top = 4.dp, start = 2.dp, end = 2.dp)
+                .padding(top = Spacing.xs, start = 2.dp, end = 2.dp)
                 .padding(bottom = dockBottomPadding)
                 .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, panelShape) else Modifier)
                 .clip(panelShape)
@@ -117,10 +121,10 @@ fun NotesPanel(
             shape = panelShape,
             color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else panelColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 2.dp,
-            shadowElevation = if (translucentMode) 0.dp else 8.dp
+            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+            shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
-            GlassBackdrop(enabled = translucentMode, cornerRadius = 24.dp, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     Box(modifier = Modifier.weight(1f)) {
                         HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
@@ -150,16 +154,18 @@ fun NotesPanel(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 16.dp, start = 16.dp, end = 16.dp),
-                        shape = RoundedCornerShape(40.dp),
-                        tonalElevation = 6.dp,
-                        shadowElevation = 16.dp
+                            .padding(bottom = Spacing.lg, start = Spacing.lg, end = Spacing.lg)
+                            .glassSheen(translucentMode, CircleShape),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh.glass(),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        shadowElevation = if (translucentMode) 0.dp else Elevation.floating
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                .padding(horizontal = Spacing.sm, vertical = Spacing.sm),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             tabs.forEachIndexed { index, title ->
@@ -170,13 +176,13 @@ fun NotesPanel(
                                 ) {
                                     if (selected) {
                                         Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                            shape = RoundedCornerShape(28.dp),
+                                            shape = CircleShape,
                                             color = MaterialTheme.colorScheme.primaryContainer
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = 10.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                                             ) {
                                                 Icon(
                                                     tabIcons[index],
@@ -242,7 +248,7 @@ private fun NotesTab(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
                     Icon(
                         Icons.Default.Edit,
@@ -259,8 +265,8 @@ private fun NotesTab(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 80.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.md, bottom = 80.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(noteItems, key = { it.id }) { note ->
@@ -307,7 +313,7 @@ private fun NotesTab(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(Spacing.lg)
                     .offset(y = -composerLift)
             ) {
                 NoteComposer(
@@ -326,7 +332,7 @@ private fun NotesTab(
                 },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(16.dp),
+                    .padding(Spacing.lg),
                 containerColor = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Icon(
@@ -370,7 +376,7 @@ private fun ToDoTab(
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                 ) {
                     Icon(
                         Icons.Default.CheckCircle,
@@ -387,8 +393,8 @@ private fun ToDoTab(
             }
         } else {
             LazyColumn(
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 80.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(start = Spacing.lg, end = Spacing.lg, top = Spacing.md, bottom = 80.dp),
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(open, key = { it.id }) { todo ->
@@ -409,7 +415,7 @@ private fun ToDoTab(
                             stringResource(R.string.notes_panel_completed_count, completed.size),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 4.dp)
+                            modifier = Modifier.padding(top = Spacing.xs)
                         )
                     }
                 }
@@ -433,7 +439,7 @@ private fun ToDoTab(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(Spacing.lg)
                     .offset(y = -composerLift)
             ) {
                 NoteComposer(
@@ -453,7 +459,7 @@ private fun ToDoTab(
                 },
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(16.dp),
+                    .padding(Spacing.lg),
                 containerColor = MaterialTheme.colorScheme.primaryContainer
             ) {
                 Icon(

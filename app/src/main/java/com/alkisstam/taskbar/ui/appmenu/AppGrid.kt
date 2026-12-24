@@ -2,7 +2,6 @@ package com.alkisstam.taskbar.ui.appmenu
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,6 +48,13 @@ import com.alkisstam.taskbar.ui.common.AboveAnchorPopupPosition
 import com.alkisstam.taskbar.ui.common.rememberPressMorphShape
 import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
+import com.alkisstam.taskbar.ui.theme.glassSheen
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -70,7 +75,7 @@ fun AppGrid(
     LazyVerticalGrid(
         columns = GridCells.Fixed(columns),
         modifier = modifier,
-        contentPadding = PaddingValues(4.dp),
+        contentPadding = PaddingValues(Spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
@@ -115,10 +120,10 @@ private fun AppGridItem(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MaterialTheme.shapes.medium)
             .combinedClickable(
                 interactionSource = interactionSource,
-                indication = LocalIndication.current,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.medium),
                 onClick = onLaunch,
                 onLongClick = {
                     if (hapticEnabled) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -127,7 +132,7 @@ private fun AppGridItem(
             )
             .padding(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         Box {
             AppIconImage(
@@ -144,7 +149,7 @@ private fun AppGridItem(
                         .size(12.dp)
                         .background(
                             MaterialTheme.colorScheme.primary,
-                            RoundedCornerShape(6.dp)
+                            CircleShape
                         )
                 )
             }
@@ -166,12 +171,13 @@ private fun AppGridItem(
                 properties = PopupProperties(focusable = true)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    tonalElevation = 8.dp,
-                    shadowElevation = 8.dp
+                    modifier = Modifier.glassSheen(LocalGlassSurface.current, MaterialTheme.shapes.medium),
+                    shape = MaterialTheme.shapes.medium,
+                    tonalElevation = Elevation.raised,
+                    shadowElevation = Elevation.panel
                 ) {
                     // Popups inherit the panel's glass state, so the menu frosts like the panel it opens from.
-                    GlassBackdrop(enabled = LocalGlassSurface.current, cornerRadius = 12.dp, tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)) {
+                    GlassBackdrop(enabled = LocalGlassSurface.current, cornerRadius = Radius.medium, tint = MaterialTheme.colorScheme.surface.copy(alpha = GlassTintAlpha)) {
                         Column(Modifier.width(IntrinsicSize.Max)) {
                             altLaunchLabel?.let { AppGridMenuAction(it) { onAltLaunch(); showMenu = false } }
                             AppGridMenuAction(
@@ -190,7 +196,7 @@ private fun AppGridItem(
 private fun AppGridMenuAction(label: String, onClick: () -> Unit) {
     TextButton(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.xs)
     ) {
         Text(
             text = label,

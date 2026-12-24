@@ -24,7 +24,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
@@ -63,6 +62,9 @@ import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.ClipboardViewModel
 import kotlinx.coroutines.launch
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
 
 private enum class ClipCategory {
     ALL, TEXT, IMAGES, FILES, LINKS
@@ -108,7 +110,7 @@ fun ClipboardPanel(
     val coroutineScope = rememberCoroutineScope()
     var selectedCategory by rememberSaveable { mutableStateOf(ClipCategory.ALL) }
 
-    val panelShape = RoundedCornerShape(24.dp)
+    val panelShape = MaterialTheme.shapes.extraLarge
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -127,7 +129,7 @@ fun ClipboardPanel(
                 .padding(systemInsets)
                 .widthIn(max = PanelMaxWidth)
                 .fillMaxSize()
-                .padding(top = 4.dp, start = 2.dp, end = 2.dp)
+                .padding(top = Spacing.xs, start = 2.dp, end = 2.dp)
                 .padding(bottom = dockBottomPadding)
                 .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, panelShape) else Modifier)
                 .clip(panelShape)
@@ -136,18 +138,18 @@ fun ClipboardPanel(
             shape = panelShape,
             color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else panelColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 2.dp,
-            shadowElevation = if (translucentMode) 0.dp else 8.dp
+            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+            shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
-            GlassBackdrop(enabled = translucentMode, cornerRadius = 24.dp, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     if (pagerState.currentPage == 0) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .horizontalScroll(rememberScrollState())
-                                .padding(top = 12.dp, bottom = 4.dp, start = 16.dp, end = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                .padding(top = Spacing.md, bottom = Spacing.xs, start = Spacing.lg, end = Spacing.lg),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                         ) {
                             ClipCategory.entries.forEach { category ->
                                 val selected = category == selectedCategory
@@ -155,7 +157,7 @@ fun ClipboardPanel(
                                     selected = selected,
                                     onClick = { selectedCategory = category },
                                     label = { Text(category.displayLabel()) },
-                                    shape = RoundedCornerShape(16.dp),
+                                    shape = MaterialTheme.shapes.large,
                                     border = null,
                                     colors = FilterChipDefaults.filterChipColors(
                                         containerColor = MaterialTheme.colorScheme.surfaceVariant.glass(),
@@ -194,16 +196,18 @@ fun ClipboardPanel(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 16.dp, start = 16.dp, end = 16.dp),
-                        shape = RoundedCornerShape(40.dp),
-                        tonalElevation = 6.dp,
-                        shadowElevation = 16.dp
+                            .padding(bottom = Spacing.lg, start = Spacing.lg, end = Spacing.lg)
+                            .glassSheen(translucentMode, CircleShape),
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh.glass(),
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        shadowElevation = if (translucentMode) 0.dp else Elevation.floating
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                .padding(horizontal = Spacing.sm, vertical = Spacing.sm),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             tabs.forEachIndexed { index, title ->
@@ -214,13 +218,13 @@ fun ClipboardPanel(
                                 ) {
                                     if (selected) {
                                         Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                                            shape = RoundedCornerShape(28.dp),
+                                            shape = CircleShape,
                                             color = MaterialTheme.colorScheme.primaryContainer
                                         ) {
                                             Row(
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                                                modifier = Modifier.padding(horizontal = Spacing.lg, vertical = 10.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                                horizontalArrangement = Arrangement.spacedBy(Spacing.sm)
                                             ) {
                                                 Icon(
                                                     tabIcons[index],
@@ -267,8 +271,8 @@ private fun ClipListTab(
     var editingClip by rememberSaveable { mutableStateOf<ClipItem?>(null) }
 
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.md),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         modifier = Modifier.fillMaxSize()
     ) {
         if (showShareHint) {
@@ -279,7 +283,7 @@ private fun ClipListTab(
                 Box(modifier = Modifier.fillParentMaxSize(), contentAlignment = Alignment.Center) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                     ) {
                         Icon(
                             Icons.Default.ContentPaste,
@@ -306,13 +310,13 @@ private fun ClipListTab(
 @Composable
 private fun ShareHintCard(onDismiss: () -> Unit) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.primaryContainer,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(Spacing.md),
+            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -360,7 +364,7 @@ private fun FavoritesTab(items: List<ClipItem>, viewModel: ClipboardViewModel, o
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm)
             ) {
                 Icon(
                     Icons.Default.Star,
@@ -379,8 +383,8 @@ private fun FavoritesTab(items: List<ClipItem>, viewModel: ClipboardViewModel, o
     }
     var editingClip by rememberSaveable { mutableStateOf<ClipItem?>(null) }
     LazyColumn(
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.md),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
         modifier = Modifier.fillMaxSize()
     ) {
         items(items, key = { it.id }) { item ->

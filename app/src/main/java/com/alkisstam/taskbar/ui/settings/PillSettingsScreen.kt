@@ -161,6 +161,8 @@ import com.alkisstam.taskbar.ui.taskbar.isGestureNavigation
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import com.alkisstam.taskbar.R
 import kotlin.math.roundToInt
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
 
 @Composable
 fun PillSettingsScreen(
@@ -177,8 +179,8 @@ fun PillSettingsScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         ExpandableSection(
             title = stringResource(R.string.pill_theme_section_title),
@@ -613,7 +615,7 @@ private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean)
         )
     }
     HorizontalDivider(
-        modifier = Modifier.padding(vertical = 12.dp),
+        modifier = Modifier.padding(vertical = Spacing.md),
         color = MaterialTheme.colorScheme.outlineVariant
     )
     Text(
@@ -939,7 +941,7 @@ internal fun ExpandableSection(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
@@ -949,7 +951,7 @@ internal fun ExpandableSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onToggle)
-                    .padding(16.dp),
+                    .padding(Spacing.lg),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -972,7 +974,7 @@ internal fun ExpandableSection(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                        .padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.lg)
                 ) {
                     content()
                 }
@@ -989,9 +991,9 @@ fun FilledPillSliderTrack(sliderState: SliderState) {
         modifier = Modifier
             .fillMaxWidth()
             .height(40.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
     ) {
         Box(
             modifier = Modifier
@@ -1165,7 +1167,7 @@ private fun SurfaceTintColorPicker(
         LIGHT_TINT_PRESETS.none { it.second == currentColor } &&
         DARK_TINT_PRESETS.none { it.second == currentColor }
 
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(stringResource(R.string.pill_surface_tint_color_label), style = MaterialTheme.typography.bodyMedium)
         Text(
             stringResource(R.string.pill_surface_tint_color_desc),
@@ -1184,9 +1186,9 @@ private fun SurfaceTintColorPicker(
         }
         Spacer(modifier = Modifier.height(4.dp))
         val cells: List<Pair<String, Long>?> = presets + null
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             cells.chunked(3).forEach { rowCells ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     rowCells.forEach { cell ->
                         if (cell == null) {
                             TintCell(
@@ -1238,11 +1240,11 @@ private fun PillColorPicker(
     var showCustomPicker by rememberSaveable { mutableStateOf(false) }
     val isCustomSelected = PILL_COLOR_PRESETS.none { it.second == currentColor }
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Text(stringResource(R.string.pill_color_label), style = MaterialTheme.typography.bodyMedium)
         val cells: List<Pair<String, Long>?> = PILL_COLOR_PRESETS + null
         cells.chunked(4).forEach { rowCells ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 rowCells.forEach { cell ->
                     if (cell == null) {
                         TintCell(
@@ -1290,11 +1292,11 @@ private fun RowScope.TintCell(
     Surface(
         onClick = onClick,
         modifier = Modifier.weight(1f),
-        shape = RoundedCornerShape(16.dp),
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceVariant
     ) {
     Column(
-        modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
+        modifier = Modifier.padding(vertical = Spacing.md, horizontal = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -1407,16 +1409,16 @@ internal fun <T> GradientDropdownField(
             properties = PopupProperties(focusable = true)
         ) {
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                shadowElevation = 8.dp
+                shadowElevation = Elevation.panel
             ) {
                 Column(
                     Modifier
                         .width(IntrinsicSize.Max)
                         .heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.7f).dp)
                         .verticalScroll(rememberScrollState())
-                        .padding(vertical = 12.dp)
+                        .padding(vertical = Spacing.md)
                 ) {
                     options.forEach { (label, value) ->
                         val selected = isSelected(value)
@@ -1429,7 +1431,7 @@ internal fun <T> GradientDropdownField(
                                 onSelect(value)
                                 expanded = false
                             },
-                            modifier = Modifier.padding(horizontal = 8.dp)
+                            modifier = Modifier.padding(horizontal = Spacing.sm)
                         )
                     }
                 }
@@ -1458,7 +1460,7 @@ private fun <T> ConnectedOptionGroup(
                     options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                     else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                 },
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
+                contentPadding = PaddingValues(horizontal = Spacing.sm, vertical = 10.dp),
                 modifier = Modifier.weight(1f).semantics { role = Role.RadioButton }
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {

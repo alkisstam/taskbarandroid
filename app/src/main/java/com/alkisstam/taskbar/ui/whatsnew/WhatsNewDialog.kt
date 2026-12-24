@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.R
+import com.alkisstam.taskbar.ui.theme.Spacing
 
 data class WhatsNewRelease(
     val versionName: String,
@@ -232,9 +233,9 @@ fun WhatsNewDialog(releases: List<WhatsNewRelease>, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
                 releases.sortedByDescending { it.versionCode }.forEach { release ->
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                         if (releases.size > 1) {
                             Text(release.versionName, style = MaterialTheme.typography.titleSmall)
                         }

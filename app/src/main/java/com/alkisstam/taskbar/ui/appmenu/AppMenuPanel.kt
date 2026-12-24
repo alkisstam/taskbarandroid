@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.HorizontalDivider
@@ -53,6 +52,11 @@ import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.AppMenuViewModel
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.GlassContainerAlpha
+import androidx.compose.material3.ripple
 
 @Composable
 fun AppMenuPanel(
@@ -84,7 +88,7 @@ fun AppMenuPanel(
     val appSortOrder by taskbarViewModel.appSortOrder.collectAsState()
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
-    val panelShape = RoundedCornerShape(32.dp)
+    val panelShape = MaterialTheme.shapes.extraLargeIncreased
     // Phone landscape leaves too little height for the grid once the recent row takes its share.
     val configuration = LocalConfiguration.current
     val shortLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE &&
@@ -111,19 +115,19 @@ fun AppMenuPanel(
                 else -> panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha))
             },
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 4.dp,
-            shadowElevation = if (translucentMode) 0.dp else 8.dp
+            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+            shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
             // Samsung's blur ignores Compose alpha, so drop it as soon as the fade-out starts.
-            GlassBackdrop(enabled = translucentMode && menuVisible, cornerRadius = 32.dp, tint = panelColor.copy(alpha = translucentAlpha), windowBlur = true) {
-            Column(modifier = Modifier.fillMaxSize().padding(top = 16.dp, start = 8.dp, end = 8.dp)) {
+            GlassBackdrop(enabled = translucentMode && menuVisible, cornerRadius = Radius.extraLargeIncreased, tint = panelColor.copy(alpha = translucentAlpha), windowBlur = true) {
+            Column(modifier = Modifier.fillMaxSize().padding(top = Spacing.lg, start = Spacing.sm, end = Spacing.sm)) {
                 if (showRecentAppsRow && recentApps.isNotEmpty() && !shortLandscape) {
                     // Same contentPadding + horizontalArrangement as AppGrid's LazyVerticalGrid
                     // below, so each icon's column center lines up with the grid's columns.
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 4.dp, vertical = 4.dp),
+                            .padding(horizontal = Spacing.xs, vertical = Spacing.xs),
                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         repeat(appGridColumns) { index ->
@@ -143,9 +147,9 @@ fun AppMenuPanel(
                         }
                     }
                     HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),
                         thickness = 1.dp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+                        color = MaterialTheme.colorScheme.outlineVariant
                     )
                 }
 
@@ -166,18 +170,18 @@ fun AppMenuPanel(
                         .weight(1f)
                 )
 
-                val pillColor = if (translucentMode) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f) else MaterialTheme.colorScheme.surface
+                val pillColor = if (translucentMode) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = GlassContainerAlpha) else MaterialTheme.colorScheme.surface
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 32.dp, end = 32.dp, top = 8.dp, bottom = 20.dp),
+                        .padding(start = 32.dp, end = 32.dp, top = Spacing.sm, bottom = 20.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Surface(
-                        modifier = Modifier.weight(1f).height(52.dp),
+                        modifier = Modifier.weight(1f).height(52.dp).glassSheen(translucentMode, CircleShape),
                         shape = CircleShape,
                         color = pillColor,
-                        tonalElevation = if (translucentMode) 0.dp else 2.dp,
+                        tonalElevation = if (translucentMode) 0.dp else Elevation.raised,
                         onClick = { viewModel.openSearch() }
                     ) {
                         Row(
@@ -199,10 +203,10 @@ fun AppMenuPanel(
                     }
                     Spacer(Modifier.width(8.dp))
                     Surface(
-                        modifier = Modifier.size(52.dp),
+                        modifier = Modifier.size(52.dp).glassSheen(translucentMode, CircleShape),
                         shape = CircleShape,
                         color = pillColor,
-                        tonalElevation = if (translucentMode) 0.dp else 2.dp
+                        tonalElevation = if (translucentMode) 0.dp else Elevation.raised
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             AppSortMenuButton(
@@ -228,6 +232,6 @@ private fun RecentAppIcon(app: AppInfo, iconShape: IconShape, iconSize: Dp, onLa
             .widthIn(max = iconSize)
             .fillMaxWidth()
             .aspectRatio(1f)
-            .clickable(onClick = onLaunch)
+            .clickable(interactionSource = null, indication = ripple(focusRingShape = iconShape.toComposeShape()), onClick = onLaunch)
     )
 }

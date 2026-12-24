@@ -1,7 +1,6 @@
 package com.alkisstam.taskbar.ui.taskbar
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -10,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.Dp
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,8 +36,14 @@ import com.alkisstam.taskbar.ui.common.AboveAnchorPopupPosition
 import com.alkisstam.taskbar.ui.common.AppIconImage
 import com.alkisstam.taskbar.ui.common.LocalHapticEnabled
 import com.alkisstam.taskbar.ui.common.rememberPressMorphShape
+import com.alkisstam.taskbar.ui.common.toComposeShape
 import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
+import com.alkisstam.taskbar.ui.theme.glassSheen
+import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -72,7 +76,7 @@ fun PinnedAppItem(
                 .size(iconSize)
                 .combinedClickable(
                     interactionSource = interactionSource,
-                    indication = LocalIndication.current,
+                    indication = ripple(focusRingShape = iconShape.toComposeShape()),
                     onClick = onLaunch,
                     onLongClick = {
                         if (hapticEnabled) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -100,12 +104,13 @@ fun PinnedAppItem(
                 properties = PopupProperties(focusable = true)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    tonalElevation = 8.dp,
-                    shadowElevation = 8.dp
+                    modifier = Modifier.glassSheen(LocalGlassSurface.current, MaterialTheme.shapes.medium),
+                    shape = MaterialTheme.shapes.medium,
+                    tonalElevation = Elevation.raised,
+                    shadowElevation = Elevation.panel
                 ) {
                     // Popups inherit the panel's glass state, so the menu frosts like the panel it opens from.
-                    GlassBackdrop(enabled = LocalGlassSurface.current, cornerRadius = 12.dp, tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)) {
+                    GlassBackdrop(enabled = LocalGlassSurface.current, cornerRadius = Radius.medium, tint = MaterialTheme.colorScheme.surface.copy(alpha = GlassTintAlpha)) {
                         Column(Modifier.width(IntrinsicSize.Max)) {
                             AppMenuAction(stringResource(R.string.pinned_app_menu_open)) { onLaunch(); showMenu = false }
                             altLaunchLabel?.let { AppMenuAction(it) { onAltLaunch(); showMenu = false } }

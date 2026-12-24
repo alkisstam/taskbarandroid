@@ -3,6 +3,21 @@ package com.alkisstam.taskbar.ui.theme
 import android.content.Context
 import android.content.res.Resources
 import android.os.Build
+import android.graphics.RuntimeShader
+import android.graphics.Shader
+import androidx.compose.material3.LocalRippleThemeConfiguration
+import androidx.compose.material3.RippleDefaults
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.RenderEffect
+import androidx.compose.ui.graphics.asComposeRenderEffect
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.layout.positionInRoot
+import android.graphics.RenderEffect as PlatformRenderEffect
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -44,6 +59,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
@@ -53,13 +69,13 @@ import com.alkisstam.taskbar.service.semSetBlur
 import kotlinx.coroutines.delay
 import com.alkisstam.taskbar.data.ThemeMode
 
-private val DarkColorScheme = darkColorScheme(
+internal val DarkColorScheme = darkColorScheme(
     primary = Purple80,
     secondary = PurpleGrey80,
     tertiary = Pink80
 )
 
-private val LightColorScheme = lightColorScheme(
+internal val LightColorScheme = lightColorScheme(
     primary = Purple40,
     secondary = PurpleGrey40,
     tertiary = Pink40
@@ -91,45 +107,37 @@ fun TaskBarTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+        shapes = Shapes,
+        typography = Typography
+    ) {
+        CompositionLocalProvider(
+            LocalGlassColors provides if (darkTheme) DarkGlassColors else LightGlassColors,
+            // The default 10% focus overlay is invisible on glass.
+            LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+            content = content
+        )
+    }
 }
 
 // Full-screen panels stop growing past this so tablets don't get edge-to-edge sheets.
 val PanelMaxWidth = 720.dp
 
+// The specular rim. The wash that goes with it is drawn by GlassBackdrop, under the content.
+@Composable
 fun Modifier.glassSheen(enabled: Boolean, shape: Shape): Modifier {
     if (!enabled) return this
+    val glass = LocalGlassColors.current
     return drawWithContent {
         drawContent()
-        val w = size.width
-        val h = size.height
-        drawRect(
-            brush = Brush.verticalGradient(
-                0f to Color.White.copy(alpha = 0.16f),
-                1f to Color.Transparent,
-                startY = 0f,
-                endY = h * 0.4f
-            )
-        )
-        drawRect(
-            brush = Brush.verticalGradient(
-                0f to Color.Transparent,
-                1f to Color.Black.copy(alpha = 0.10f),
-                startY = h * 0.8f,
-                endY = h
-            )
-        )
         // Stroke straddles the clip edge, so 2dp width leaves a 1dp inner rim.
         drawOutline(
             outline = shape.createOutline(size, layoutDirection, this),
             brush = Brush.linearGradient(
-                0f to Color.White.copy(alpha = 0.55f),
-                0.5f to Color.White.copy(alpha = 0.08f),
-                1f to Color.White.copy(alpha = 0.25f),
+                0f to glass.rimBright,
+                0.5f to glass.rimDim,
+                1f to glass.rimSoft,
                 start = Offset.Zero,
-                end = Offset(w, h)
+                end = Offset(size.width, size.height)
             ),
             style = Stroke(width = 2.dp.toPx())
         )
@@ -165,8 +173,8 @@ fun Modifier.grain(enabled: Boolean = true, alpha: Float = 0.10f): Modifier {
 object GlassBlur {
     var available by mutableStateOf(false)
     var radiusPx by mutableIntStateOf(0)
-    var tintOverBlur by mutableStateOf(false)
-    var tintAlpha by mutableFloatStateOf(0.80f)
+    var tintOverBlur by mutableStateOf(true)
+    var tintAlpha by mutableFloatStateOf(GlassTintAlpha)
     // Stock Android: cross-window blur on and the a11y service running, so per-panel blur
     // windows stack below the panels.
     var windowBlur by mutableStateOf(false)
@@ -188,7 +196,7 @@ val LocalGlassSurface = compositionLocalOf { false }
 
 // Neutral container backgrounds at half opacity on glass (matches the notification cards).
 @Composable
-fun Color.glass(): Color = if (LocalGlassSurface.current) copy(alpha = alpha * 0.5f) else this
+fun Color.glass(): Color = if (LocalGlassSurface.current) copy(alpha = alpha * GlassContainerAlpha) else this
 
 // Frosts what's behind this panel via Samsung's per-view blur, which draws opaquely over the
 // panel's own surface colour; [tint] is re-drawn on top only when the user asks for it.
@@ -217,6 +225,19 @@ fun GlassBackdrop(
             if (GlassBlur.tintOverBlur) Box(Modifier.matchParentSize().background(tint.copy(alpha = GlassBlur.tintAlpha)))
         } else if (windowBlur && GlassBlur.windowActiveFor(enabled) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             PanelBlurWindow(cornerPx, Modifier.matchParentSize())
+        }
+        if (enabled) {
+            val glass = LocalGlassColors.current
+            Box(
+                Modifier.matchParentSize().background(
+                    Brush.verticalGradient(
+                        0f to glass.sheen,
+                        0.4f to glass.sheen.copy(alpha = 0f),
+                        0.8f to glass.shade.copy(alpha = 0f),
+                        1f to glass.shade
+                    )
+                )
+            )
         }
         CompositionLocalProvider(LocalGlassSurface provides enabled) { content() }
     }
@@ -270,3 +291,77 @@ private class VisibilityProbe(context: Context, private val onChange: (Boolean) 
         onChange(visibility == VISIBLE && isShown)
     }
 }
+
+// Glass over this app's own content (the settings tab bar). No window blur is involved: the
+// content is recorded as it draws, and GlassLens redraws it blurred and bent at the rim.
+class GlassSource(internal val layer: GraphicsLayer) {
+    internal var origin by mutableStateOf(Offset.Zero)
+}
+
+@Composable
+fun rememberGlassSource(): GlassSource {
+    val layer = rememberGraphicsLayer()
+    return remember(layer) { GlassSource(layer) }
+}
+
+fun Modifier.glassSource(source: GlassSource): Modifier =
+    onGloballyPositioned { source.origin = it.positionInRoot() }
+        .drawWithContent {
+            source.layer.record { this@drawWithContent.drawContent() }
+            drawLayer(source.layer)
+        }
+
+@get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+val glassLensSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+@RequiresApi(Build.VERSION_CODES.S)
+@Composable
+fun GlassLens(source: GlassSource, modifier: Modifier = Modifier) {
+    val lens = rememberGraphicsLayer()
+    val backdrop = MaterialTheme.colorScheme.background
+    val tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = GlassLensTintAlpha)
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    Box(
+        modifier
+            .onGloballyPositioned { origin = it.positionInRoot() }
+            .drawWithCache {
+                lens.renderEffect = lensEffect(size, blurPx = 6.dp.toPx(), bendPx = 18.dp.toPx())
+                onDrawBehind {
+                    lens.record {
+                        drawRect(backdrop)
+                        translate(source.origin.x - origin.x, source.origin.y - origin.y) { drawLayer(source.layer) }
+                    }
+                    drawLayer(lens)
+                    drawRect(tint)
+                }
+            }
+    )
+}
+
+@RequiresApi(Build.VERSION_CODES.S)
+private fun lensEffect(size: Size, blurPx: Float, bendPx: Float): RenderEffect {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return BlurEffect(blurPx, blurPx, TileMode.Clamp)
+    val shader = RuntimeShader(PILL_LENS).apply {
+        setFloatUniform("size", size.width, size.height)
+        setFloatUniform("bend", bendPx)
+    }
+    return PlatformRenderEffect.createChainEffect(
+        PlatformRenderEffect.createRuntimeShaderEffect(shader, "content"),
+        PlatformRenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP)
+    ).asComposeRenderEffect()
+}
+
+// Within [bend] of a pill's edge, samples from further inside, like the rim of a thick lens.
+private const val PILL_LENS = """
+uniform shader content;
+uniform float2 size;
+uniform float bend;
+half4 main(float2 p) {
+    float2 c = size * 0.5;
+    float r = min(c.x, c.y);
+    float2 q = max(abs(p - c) - c + r, 0.0);
+    float edge = clamp(1.0 - (r - length(q)) / bend, 0.0, 1.0);
+    float2 outward = sign(p - c) * q / max(length(q), 0.001);
+    return content.eval(p - outward * edge * edge * bend);
+}
+"""

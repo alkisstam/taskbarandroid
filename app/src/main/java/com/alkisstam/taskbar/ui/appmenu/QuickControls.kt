@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BrightnessMedium
@@ -68,6 +67,8 @@ import com.alkisstam.taskbar.viewmodel.QuickControlItemData
 import com.alkisstam.taskbar.viewmodel.QuickControlsState
 import com.alkisstam.taskbar.data.PreferencesRepository
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.TileBadgeTextStyle
 
 @Composable
 fun QuickControls(
@@ -86,9 +87,9 @@ fun QuickControls(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
-            .padding(vertical = 8.dp),
+            .padding(vertical = Spacing.sm),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         if (showMusicIcon) {
             QuickControlTile(
@@ -249,12 +250,11 @@ private fun QuickControlTile(
                 Surface(
                     modifier = Modifier.align(Alignment.BottomEnd),
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(4.dp)
+                    shape = MaterialTheme.shapes.extraSmall
                 ) {
                     Text(
                         text = badge,
-                        fontSize = 8.sp,
-                        lineHeight = 9.sp,
+                        style = TileBadgeTextStyle,
                         color = MaterialTheme.colorScheme.onPrimary,
                         maxLines = 1,
                         modifier = Modifier.padding(horizontal = 2.dp)

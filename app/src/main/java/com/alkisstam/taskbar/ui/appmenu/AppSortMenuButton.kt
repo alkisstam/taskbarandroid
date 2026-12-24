@@ -24,11 +24,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.alkisstam.taskbar.ui.common.AboveAnchorPopupPosition
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
+import com.alkisstam.taskbar.ui.theme.glassSheen
 
 @Composable
 fun AppSortMenuButton(
@@ -46,12 +49,17 @@ fun AppSortMenuButton(
             onDismissRequest = { expanded = false },
             properties = PopupProperties(focusable = true)
         ) {
-            Surface(shape = RoundedCornerShape(12.dp), tonalElevation = 3.dp, shadowElevation = 8.dp) {
+            Surface(
+                modifier = Modifier.glassSheen(LocalGlassSurface.current, MaterialTheme.shapes.medium),
+                shape = MaterialTheme.shapes.medium,
+                tonalElevation = Elevation.raised,
+                shadowElevation = Elevation.panel
+            ) {
                 // Popups inherit the panel's glass state, so the menu frosts like the panel it opens from.
                 GlassBackdrop(
                     enabled = LocalGlassSurface.current,
-                    cornerRadius = 12.dp,
-                    tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.8f)
+                    cornerRadius = Radius.medium,
+                    tint = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = GlassTintAlpha)
                 ) {
                     Column(Modifier.width(IntrinsicSize.Max)) {
                         val options = listOf(

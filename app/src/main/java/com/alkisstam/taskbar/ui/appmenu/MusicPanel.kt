@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
@@ -47,6 +46,8 @@ import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.material3.ripple
 
 @Composable
 fun MusicPanel(
@@ -64,15 +65,15 @@ fun MusicPanel(
     modifier: Modifier = Modifier
 ) {
     val surfaceColor = MaterialTheme.colorScheme.surface
-    val cornerShape = RoundedCornerShape(percent = 50)
+    val cornerShape = CircleShape
     val height = heightDp.dp
     val artSize = (height - 16.dp).coerceAtMost(44.dp)
     Surface(
         shape = cornerShape,
         color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else surfaceColor,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = if (translucentMode) 0.dp else 3.dp,
-        shadowElevation = if (translucentMode) 0.dp else 8.dp,
+        tonalElevation = if (translucentMode) 0.dp else Elevation.raised,
+        shadowElevation = if (translucentMode) 0.dp else Elevation.panel,
         modifier = modifier
             .fillMaxWidth(dockWidthFraction)
             .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, cornerShape) else Modifier)
@@ -149,7 +150,7 @@ private fun AlbumArt(bitmap: Bitmap?, size: Dp, onClick: (() -> Unit)? = null) {
             .size(size)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceVariant.glass())
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (onClick != null) Modifier.clickable(interactionSource = null, indication = ripple(focusRingShape = CircleShape), onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center
     ) {
         if (bitmap != null) {

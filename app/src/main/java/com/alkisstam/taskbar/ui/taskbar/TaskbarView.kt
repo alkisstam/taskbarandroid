@@ -95,6 +95,8 @@ import com.alkisstam.taskbar.util.Constants
 import com.alkisstam.taskbar.viewmodel.AppMenuViewModel
 import com.alkisstam.taskbar.viewmodel.QuickControlItemData
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
 
 
 internal val QuickControlsButtonGap = 4.dp
@@ -264,8 +266,8 @@ fun TaskbarView(
                         Row(
                             modifier = Modifier
                                 .height(pillHeight)
-                                .padding(horizontal = if (fittedTileSize < tileSize) 8.dp else ((pillHeight - tileSize) / 2).coerceAtLeast(8.dp)),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                .padding(horizontal = if (fittedTileSize < tileSize) Spacing.sm else ((pillHeight - tileSize) / 2).coerceAtLeast(8.dp)),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             tiles.forEach { (data, onToggle) ->
@@ -312,7 +314,7 @@ fun TaskbarView(
                     modifier = Modifier
                         .height(taskbarSettings.dockHeightDp.dp)
                         .onGloballyPositioned { dockRowWidthPx = it.size.width }
-                        .padding(vertical = 8.dp),
+                        .padding(vertical = Spacing.sm),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Start
                 ) {
@@ -321,7 +323,7 @@ fun TaskbarView(
                             menuOpen = menuVisible,
                             onClick = { appMenuViewModel.toggleMenu() },
                             size = iconSize,
-                            modifier = Modifier.padding(start = 8.dp),
+                            modifier = Modifier.padding(start = Spacing.sm),
                             iconShape = taskbarSettings.iconShape
                         )
                     }
@@ -330,10 +332,10 @@ fun TaskbarView(
                         state = pinnedListState,
                         modifier = Modifier
                             .weight(1f, fill = false)
-                            .then(if (taskbarSettings.hideAppMenuButton) Modifier.padding(horizontal = 8.dp) else Modifier),
+                            .then(if (taskbarSettings.hideAppMenuButton) Modifier.padding(horizontal = Spacing.sm) else Modifier),
                         horizontalArrangement = Arrangement.spacedBy(taskbarSettings.pinnedIconPaddingDp.dp, Alignment.CenterHorizontally),
                         verticalAlignment = Alignment.CenterVertically,
-                        contentPadding = PaddingValues(horizontal = 4.dp)
+                        contentPadding = PaddingValues(horizontal = Spacing.xs)
                     ) {
                             items(pinnedApps, key = { it.packageName }) { app ->
                                 PinnedAppItem(
@@ -360,7 +362,7 @@ fun TaskbarView(
                             menuOpen = menuVisible,
                             onClick = { appMenuViewModel.toggleMenu() },
                             size = iconSize,
-                            modifier = Modifier.padding(end = 8.dp),
+                            modifier = Modifier.padding(end = Spacing.sm),
                             iconShape = taskbarSettings.iconShape
                         )
                     }
@@ -409,8 +411,8 @@ private fun DockSurface(
             .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = shape),
         shape = shape,
         color = if (translucentMode) surfaceColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else surfaceColor,
-        tonalElevation = if (translucentMode) 0.dp else 3.dp,
-        shadowElevation = if (translucentMode) 0.dp else 8.dp
+        tonalElevation = if (translucentMode) 0.dp else Elevation.raised,
+        shadowElevation = if (translucentMode) 0.dp else Elevation.panel
     ) {
         // In-window, so it tracks the surface every frame (reveal, panel open) instead of
         // waiting for a separate blur window to catch up.
@@ -470,8 +472,8 @@ private fun QuickControlsPanel(
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .fillMaxHeight(),
-                contentPadding = PaddingValues(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                contentPadding = PaddingValues(horizontal = Spacing.md),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items(extraTiles) { (data, onToggle) ->
@@ -532,9 +534,9 @@ private fun PanelRow(
                 iconShape = taskbarSettings.iconShape
             )
         }
-        if (buttonOnLeft && !hideIcon) button(Modifier.padding(start = 8.dp))
+        if (buttonOnLeft && !hideIcon) button(Modifier.padding(start = Spacing.sm))
         content()
-        if (!buttonOnLeft && !hideIcon) button(Modifier.padding(end = 8.dp))
+        if (!buttonOnLeft && !hideIcon) button(Modifier.padding(end = Spacing.sm))
     }
 }
 
@@ -600,7 +602,7 @@ private fun AppGroupPanel(
                     modifier = Modifier
                         .weight(1f, fill = false)
                         .fillMaxHeight()
-                        .padding(horizontal = 12.dp),
+                        .padding(horizontal = Spacing.md),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -614,7 +616,7 @@ private fun AppGroupPanel(
                     modifier = Modifier
                         .weight(1f, fill = false)
                         .fillMaxHeight(),
-                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    contentPadding = PaddingValues(horizontal = Spacing.md),
                     horizontalArrangement = Arrangement.spacedBy(taskbarSettings.pinnedIconPaddingDp.dp, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -666,21 +668,20 @@ private fun StatusBarRow(batteryLevel: Int, isCharging: Boolean, modifier: Modif
         batteryLevel > 20 -> Icons.Filled.Battery2Bar
         else              -> Icons.Filled.Battery0Bar
     }
-    val contentAlpha = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f)
+    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
-        modifier = modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+        modifier = modifier.padding(horizontal = 14.dp, vertical = Spacing.xs),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
-            modifier = Modifier.padding(end = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(end = Spacing.md),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(timeStr, style = MaterialTheme.typography.labelSmall, color = contentAlpha)
-            Text("·", style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f))
-            Text(dateStr, style = MaterialTheme.typography.labelSmall, color = contentAlpha)
+            Text(timeStr, style = MaterialTheme.typography.labelSmall, color = contentColor)
+            Text("·", style = MaterialTheme.typography.labelSmall, color = contentColor)
+            Text(dateStr, style = MaterialTheme.typography.labelSmall, color = contentColor)
         }
         Row(
             horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -688,8 +689,8 @@ private fun StatusBarRow(batteryLevel: Int, isCharging: Boolean, modifier: Modif
         ) {
             Icon(batteryIcon, contentDescription = null,
                 modifier = Modifier.width(14.dp).height(14.dp),
-                tint = contentAlpha)
-            Text(stringResource(R.string.taskbar_battery_percent, batteryLevel), style = MaterialTheme.typography.labelSmall, color = contentAlpha)
+                tint = contentColor)
+            Text(stringResource(R.string.taskbar_battery_percent, batteryLevel), style = MaterialTheme.typography.labelSmall, color = contentColor)
         }
     }
 }

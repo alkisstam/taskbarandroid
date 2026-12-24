@@ -914,7 +914,7 @@ class PreferencesRepository @Inject constructor(
     val panelOutlineEnabled: Flow<Boolean> = pref(PANEL_OUTLINE_KEY, false)
     suspend fun setPanelOutlineEnabled(enabled: Boolean) = set(PANEL_OUTLINE_KEY, enabled)
 
-    val translucentMode: Flow<Boolean> = pref(TRANSLUCENT_MODE_KEY, false)
+    val translucentMode: Flow<Boolean> = pref(TRANSLUCENT_MODE_KEY, true)
     suspend fun setTranslucentMode(enabled: Boolean) = set(TRANSLUCENT_MODE_KEY, enabled)
 
     val translucentAlpha: Flow<Float> = pref(TRANSLUCENT_ALPHA_KEY, 0.90f)
@@ -926,7 +926,7 @@ class PreferencesRepository @Inject constructor(
     val blurRadiusDp: Flow<Float> = pref(BLUR_RADIUS_KEY, 24f)
     suspend fun setBlurRadiusDp(value: Float) = set(BLUR_RADIUS_KEY, value)
 
-    val blurTint: Flow<Boolean> = pref(BLUR_TINT_KEY, false)
+    val blurTint: Flow<Boolean> = pref(BLUR_TINT_KEY, true)
     suspend fun setBlurTint(enabled: Boolean) = set(BLUR_TINT_KEY, enabled)
 
     val blurTintAlpha: Flow<Float> = pref(BLUR_TINT_ALPHA_KEY, 0.80f)

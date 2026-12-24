@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.BrightnessMedium
@@ -91,6 +90,11 @@ import com.alkisstam.taskbar.viewmodel.LevelIndicator
 import com.alkisstam.taskbar.viewmodel.NotificationHistoryViewModel
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import kotlin.math.roundToInt
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import androidx.compose.foundation.shape.CircleShape
+import com.alkisstam.taskbar.ui.theme.GlassTintAlpha
+import com.alkisstam.taskbar.ui.theme.glassSheen
 
 // Measured dock stack (pill row + dock), so sheets sit the same gap above it as the pill does above the dock.
 @Composable
@@ -339,6 +343,7 @@ internal fun TriggerPillContent(taskbarViewModel: TaskbarViewModel, appMenuViewM
 internal fun LevelIndicatorContent(taskbarViewModel: TaskbarViewModel, appMenuViewModel: AppMenuViewModel) {
     val themeMode by taskbarViewModel.themeMode.collectAsState()
     val indicator by appMenuViewModel.levelIndicator.collectAsState()
+    val translucentMode by taskbarViewModel.translucentMode.collectAsState()
     var shown by remember { mutableStateOf<LevelIndicator?>(null) }
     if (indicator != null) shown = indicator
     TaskBarTheme(themeMode = themeMode) {
@@ -346,12 +351,13 @@ internal fun LevelIndicatorContent(taskbarViewModel: TaskbarViewModel, appMenuVi
             shown?.let { level ->
                 val fraction = if (level.max > 0) level.level.toFloat() / level.max else 0f
                 Surface(
-                    shape = RoundedCornerShape(percent = 50),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                    shadowElevation = 6.dp
+                    modifier = Modifier.glassSheen(translucentMode, CircleShape),
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = if (translucentMode) GlassTintAlpha else 1f),
+                    shadowElevation = if (translucentMode) 0.dp else Elevation.panel
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        modifier = Modifier.padding(horizontal = Spacing.lg, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -362,8 +368,8 @@ internal fun LevelIndicatorContent(taskbarViewModel: TaskbarViewModel, appMenuVi
                         )
                         LinearProgressIndicator(
                             progress = { fraction },
-                            modifier = Modifier.padding(horizontal = 12.dp).width(140.dp),
-                            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.15f)
+                            modifier = Modifier.padding(horizontal = Spacing.md).width(140.dp),
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant
                         )
                         Text(
                             text = "${(fraction * 100).roundToInt()}%",

@@ -35,7 +35,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -103,6 +102,12 @@ import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
 import com.alkisstam.taskbar.viewmodel.NotificationHistoryViewModel
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -146,7 +151,7 @@ fun NotificationHistoryPanel(
     var bottomGapPx by remember { mutableIntStateOf(0) }
     val imeLift = with(density) { (WindowInsets.ime.getBottom(density) - bottomGapPx).coerceAtLeast(0).toDp() }
 
-    val panelShape = RoundedCornerShape(24.dp)
+    val panelShape = MaterialTheme.shapes.extraLarge
     val panelColor = if (surfaceTintColor != 0L) Color(surfaceTintColor) else MaterialTheme.colorScheme.surface
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -165,7 +170,7 @@ fun NotificationHistoryPanel(
                 .padding(systemInsets)
                 .widthIn(max = PanelMaxWidth)
                 .fillMaxSize()
-                .padding(top = 4.dp, start = 2.dp, end = 2.dp)
+                .padding(top = Spacing.xs, start = 2.dp, end = 2.dp)
                 .padding(bottom = dockBottomPadding)
                 .then(if (panelOutlineEnabled) Modifier.border(1.dp, TaskbarOutlineGreen, panelShape) else Modifier)
                 .clip(panelShape)
@@ -174,15 +179,15 @@ fun NotificationHistoryPanel(
             shape = panelShape,
             color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else panelColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else 2.dp,
-            shadowElevation = if (translucentMode) 0.dp else 8.dp
+            tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
+            shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
-            GlassBackdrop(enabled = translucentMode, cornerRadius = 24.dp, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 16.dp, end = 4.dp, top = 8.dp),
+                            .padding(start = Spacing.lg, end = Spacing.xs, top = Spacing.sm),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -224,7 +229,7 @@ fun NotificationHistoryPanel(
                                     top = if (showPill) 8.dp + PillHeight + 8.dp else 8.dp,
                                     bottom = 8.dp + imeLift
                                 ),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                verticalArrangement = Arrangement.spacedBy(Spacing.sm)
                             ) {
                                 grouped.forEach { (packageName, entries) ->
                                     if (entries.size == 1 || selected != null) {
@@ -254,7 +259,7 @@ fun NotificationHistoryPanel(
 
                             androidx.compose.animation.AnimatedVisibility(
                                 visible = showPill && pillVisible,
-                                modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp, start = 12.dp, end = 12.dp),
+                                modifier = Modifier.align(Alignment.TopCenter).padding(top = Spacing.sm, start = Spacing.md, end = Spacing.md),
                                 enter = slideInVertically { -it } + fadeIn(),
                                 exit = slideOutVertically { -it } + fadeOut()
                             ) {
@@ -289,12 +294,12 @@ private fun AppFilterPill(
     Surface(
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 4.dp,
-        modifier = Modifier.height(PillHeight)
+        shadowElevation = Elevation.panel,
+        modifier = Modifier.height(PillHeight).glassSheen(LocalGlassSurface.current, CircleShape)
     ) {
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            contentPadding = PaddingValues(horizontal = Spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
             verticalAlignment = Alignment.CenterVertically
         ) {
             items(packages, key = { it }) { pkg ->
@@ -304,7 +309,7 @@ private fun AppFilterPill(
                         .size(40.dp)
                         .clip(CircleShape)
                         .background(if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                        .clickable { onSelect(pkg) },
+                        .clickable(interactionSource = null, indication = ripple(focusRingShape = CircleShape)) { onSelect(pkg) },
                     contentAlignment = Alignment.Center
                 ) {
                     AppIconImage(
@@ -368,17 +373,17 @@ private fun SwipeableNotificationCard(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(MaterialTheme.shapes.medium)
                     .background(
-                        if (direction != null) MaterialTheme.colorScheme.errorContainer else Color.Transparent
+                        if (direction != SwipeToDismissBoxValue.Settled) MaterialTheme.colorScheme.errorContainer else Color.Transparent
                     )
             )
         }
     ) {
         Surface(
             onClick = onClick,
-            shape = RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.surfaceVariant.glass(),
             contentColor = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -398,13 +403,13 @@ private fun NotificationGroupHeader(
 ) {
     Surface(
         onClick = onToggle,
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
         contentColor = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+            modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIconImage(
@@ -450,7 +455,7 @@ private fun NotificationEntryContent(
 ) {
     var replying by rememberSaveable(entry.id) { mutableStateOf(false) }
     Row(
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+        modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (showAppRow) {
@@ -508,7 +513,7 @@ private fun NotificationEntryContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
                 ) {
                     if (canReply) {
                         TextButton(onClick = { replying = !replying }) {
@@ -551,13 +556,13 @@ private fun ReplyField(onSend: (String) -> Boolean) {
         }
     }
     val send = { if (text.isNotBlank() && onSend(text.trim())) text = "" }
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = Spacing.xs)) {
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
             placeholder = { Text(stringResource(R.string.notification_history_reply_hint)) },
             maxLines = 4,
-            shape = RoundedCornerShape(20.dp),
+            shape = MaterialTheme.shapes.largeIncreased,
             textStyle = MaterialTheme.typography.bodyMedium,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
             keyboardActions = KeyboardActions(onSend = { send() }),
@@ -580,7 +585,7 @@ private fun Conversation(messages: List<NotificationMessage>) {
                 else stringResource(R.string.notification_history_earlier_messages, hidden),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clickable { showAll = !showAll }.padding(vertical = 4.dp)
+                modifier = Modifier.clickable { showAll = !showAll }.padding(vertical = Spacing.xs)
             )
         }
         (if (showAll) messages else messages.takeLast(CollapsedMessages)).forEach { m ->
