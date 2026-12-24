@@ -281,7 +281,11 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                     if (this@OverlayService::appMenuViewModel.isInitialized) dismissAll()
                 }
                 ACTION_ACCESSIBILITY_CHANGED -> {
-                    handler.post { refreshAllViews() }
+                    handler.post {
+                        refreshAllViews()
+                        // Screenshot, power and lock tiles are hidden while the a11y service is off.
+                        appMenuViewModel.refreshQuickControls()
+                    }
                 }
                 ACTION_CLIPBOARD_PANEL_SHOW -> {
                     if (this@OverlayService::appMenuViewModel.isInitialized)
