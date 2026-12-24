@@ -53,6 +53,13 @@ android {
         }
     }
 
+    // The in-app language picker needs every language installed, not just the phone's own.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
