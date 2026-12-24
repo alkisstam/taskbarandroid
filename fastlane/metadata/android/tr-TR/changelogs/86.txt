@@ -1,0 +1,6 @@
+Değişenler
+• Dock, paneller ve ayarlar için yeni cam görünüm. Opak görünüm için: Tasarım → Tema Stili → Düz
+Düzeltilenler
+• Ekran Görüntüsü, Güç ve Kilit düğmeleri uygulama güncellemesinden sonra artık kaybolmuyor
+• Listedeki tüm diller artık uygulamayla birlikte geliyor
+• Samsung: panellerin arkasındaki bulanıklık yuvarlak şekillerini izliyor

@@ -1,0 +1,6 @@
+Geändert
+• Neuer Glas-Look für Dock, Panels und Einstellungen. Lieber deckend? Design → Design-Stil → Deckend
+Behoben
+• Die Tasten für Screenshot, Ein/Aus und Sperren verschwinden nach einem App-Update nicht mehr
+• Alle Sprachen der Liste sind jetzt in der App enthalten
+• Samsung: Die Unschärfe hinter Panels folgt deren runder Form

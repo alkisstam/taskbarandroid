@@ -1,0 +1,6 @@
+Alterado
+• Novo visual de vidro para o dock, os painéis e as configurações. Para um visual sólido: Design → Estilo do Tema → Sólido
+Corrigido
+• Os botões Captura, Energia e Bloqueio não somem mais após uma atualização do app
+• Todos os idiomas da lista agora vêm incluídos no app
+• Samsung: o desfoque atrás dos painéis segue o formato arredondado deles

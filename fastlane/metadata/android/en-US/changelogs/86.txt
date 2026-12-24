@@ -1,0 +1,6 @@
+Changed
+• New glass look for the dock, panels and settings. For a solid look: Design → Theme Style → Solid
+Fixed
+• Screenshot, Power and Lock buttons no longer disappear after an app update
+• Every language in the list now comes with the app
+• Samsung: the blur behind panels follows their rounded shape

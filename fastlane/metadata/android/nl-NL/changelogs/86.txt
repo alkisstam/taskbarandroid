@@ -1,0 +1,6 @@
+Gewijzigd
+• Nieuwe glaslook voor het dock, de panelen en instellingen. Liever ondoorzichtig? Ontwerp → Themastijl → Effen
+Opgelost
+• De knoppen Schermafbeelding, Aan/uit en Vergrendelen verdwijnen niet meer na een app-update
+• Alle talen in de lijst zitten nu in de app
+• Samsung: de vervaging achter panelen volgt hun ronde vorm

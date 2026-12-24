@@ -1,0 +1,6 @@
+Modifié
+• Nouveau style verre pour le dock, les panneaux et les réglages. Pour un style opaque : Design → Style du thème → Uni
+Corrigé
+• Les boutons Capture, Alimentation et Verrouiller ne disparaissent plus après une mise à jour de l'appli
+• Toutes les langues de la liste sont désormais incluses dans l'appli
+• Samsung : le flou des panneaux suit leur forme arrondie

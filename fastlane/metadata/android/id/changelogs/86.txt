@@ -1,0 +1,6 @@
+Diubah
+• Tampilan kaca baru untuk dock, panel, dan setelan. Untuk tampilan solid: Desain → Gaya Tema → Solid
+Diperbaiki
+• Tombol Tangkapan Layar, Daya, dan Kunci tidak lagi hilang setelah pembaruan aplikasi
+• Semua bahasa dalam daftar kini disertakan di aplikasi
+• Samsung: blur di belakang panel mengikuti bentuk membulatnya

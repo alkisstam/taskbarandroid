@@ -1,0 +1,6 @@
+Modificato
+• Nuovo aspetto vetro per dock, pannelli e impostazioni. Per un aspetto pieno: Design → Stile del tema → Solido
+Corretto
+• I pulsanti Screenshot, Alimentazione e Blocca non spariscono più dopo un aggiornamento dell'app
+• Tutte le lingue dell'elenco sono ora incluse nell'app
+• Samsung: la sfocatura dei pannelli segue la loro forma arrotondata

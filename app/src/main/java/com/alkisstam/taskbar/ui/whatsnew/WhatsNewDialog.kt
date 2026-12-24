@@ -219,6 +219,16 @@ val whatsNewReleases = listOf(
         highlights = listOf(
             "The dock no longer slips down over the navigation buttons"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.31",
+        versionCode = 86,
+        highlights = listOf(
+            "A new glass look for the dock, panels and settings. Prefer it solid? Choose Settings → Design → Theme Style → Solid",
+            "The Screenshot, Power and Lock buttons no longer disappear after an app update",
+            "Every language in the language list now comes with the app",
+            "On Samsung phones, the blur behind panels follows their rounded shape"
+        )
     )
 )
 

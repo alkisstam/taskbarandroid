@@ -4,6 +4,24 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.31] - 2026-12-24
+
+A new glass look for the dock, panels and settings.
+
+### Changed
+- **New glass look** — the dock, app menu, panels and tab bars now look like frosted glass, with light edges, softer corners and matching spacing throughout, in light and dark mode.
+- **Transparent style on by default** — Theme Style is now Transparent, with Tint over blur on, unless you already chose these yourself. To go back to a solid look, choose Settings → Design → Theme Style → Solid.
+- **Easier to read and navigate** — the dock's time, date and battery line has stronger contrast, and buttons show a clearer outline when you use a keyboard.
+
+### Fixed
+- **Missing Screenshot, Power and Lock buttons** — these quick controls could disappear from the dock after an app update even though they were turned on. They now come back as soon as the accessibility service connects.
+- **App language** — every language in the language list now comes with the app, so your choice works even if your phone doesn't use that language.
+- **Blur edge on Samsung phones** — the blur behind Quick Settings, Notes, Clipboard and Notification History now follows the panel's rounded shape instead of ending in a hard line below the status bar.
+- **Notification History cards** — cards no longer show a red background unless you are swiping them away.
+- **Quick Settings tabs** — the name of the selected tab is no longer cut off.
+
+---
+
 ## [1.5.30] - 2026-12-21
 
 The dock no longer slips down over the navigation buttons.

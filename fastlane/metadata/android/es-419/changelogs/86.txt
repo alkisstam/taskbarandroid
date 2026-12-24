@@ -1,0 +1,6 @@
+Cambios
+• Nuevo aspecto de cristal para el dock, los paneles y los ajustes. Para un aspecto sólido: Diseño → Estilo del tema → Sólido
+Correcciones
+• Los botones Captura, Energía y Bloqueo ya no desaparecen tras actualizar la app
+• Todos los idiomas de la lista ahora vienen incluidos en la app
+• Samsung: el desenfoque de los paneles sigue su forma redondeada
