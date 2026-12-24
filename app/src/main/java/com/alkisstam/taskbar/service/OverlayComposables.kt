@@ -316,7 +316,7 @@ internal fun TriggerPillContent(taskbarViewModel: TaskbarViewModel, appMenuViewM
                 fun withA11y(run: (TaskBarAccessibilityService) -> Unit) {
                     val svc = TaskBarAccessibilityService.instance
                     if (svc != null) run(svc)
-                    else Toast.makeText(context, context.getString(R.string.pill_action_requires_accessibility), Toast.LENGTH_SHORT).show()
+                    else Toast.makeText(context, R.string.pill_action_requires_accessibility, Toast.LENGTH_SHORT).show()
                 }
                 when (action) {
                     GestureAction.SHOW_DOCK -> taskbarViewModel.showTaskbar()

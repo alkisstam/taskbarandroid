@@ -176,7 +176,7 @@ fun ClipItemCard(
                             }
                             context.startActivity(intent)
                         } catch (e: Exception) {
-                            Toast.makeText(context, context.getString(R.string.clip_item_no_app_for_link), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, R.string.clip_item_no_app_for_link, Toast.LENGTH_SHORT).show()
                         }
                     }) {
                         Text(

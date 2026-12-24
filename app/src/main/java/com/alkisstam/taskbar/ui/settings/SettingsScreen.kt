@@ -677,7 +677,7 @@ private fun ContactCard() {
                         val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:alkisstam@icloud.com"))
                         context.startActivity(intent)
                     } catch (e: Exception) {
-                        Toast.makeText(context, context.getString(R.string.settings_no_email_app_toast), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, R.string.settings_no_email_app_toast, Toast.LENGTH_SHORT).show()
                     }
                 },
                 modifier = Modifier

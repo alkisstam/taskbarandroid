@@ -102,10 +102,11 @@ fun OnboardingScreen(
     val pagerState = rememberPagerState(pageCount = { 6 })
     val scope = rememberCoroutineScope()
 
-    Scaffold(contentWindowInsets = WindowInsets(0)) { _ ->
+    Scaffold(contentWindowInsets = WindowInsets(0)) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(padding)
                 .statusBarsPadding()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         ) {
