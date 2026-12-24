@@ -136,12 +136,12 @@ fun ClipboardPanel(
                 .grain(enabled = translucentMode && grainAlpha > 0f, alpha = grainAlpha)
                 .glassSheen(enabled = translucentMode && !panelOutlineEnabled, shape = panelShape),
             shape = panelShape,
-            color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha, screenBlurred = true)) else panelColor,
+            color = if (translucentMode) panelColor.copy(alpha = GlassBlur.surfaceAlpha(translucentAlpha)) else panelColor,
             contentColor = MaterialTheme.colorScheme.onSurface,
             tonalElevation = if (translucentMode || surfaceTintColor != 0L) 0.dp else Elevation.raised,
             shadowElevation = if (translucentMode) 0.dp else Elevation.panel
         ) {
-            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha), screenBlurred = true) {
+            GlassBackdrop(enabled = translucentMode, cornerRadius = Radius.extraLarge, tint = panelColor.copy(alpha = translucentAlpha)) {
                 Column(modifier = Modifier.fillMaxSize()) {
                     if (pagerState.currentPage == 0) {
                         Row(

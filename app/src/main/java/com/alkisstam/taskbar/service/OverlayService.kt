@@ -1514,6 +1514,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     // Transparent, non-touchable window kept below the dock in z-order. FLAG_BLUR_BEHIND frosts
     // everything behind (wallpaper/apps) but not windows above it, so the dock and pill stay crisp
     // while the clipboard panel's translucent surface still samples the frosted backdrop.
+    // Does nothing on One UI, where GlassBackdrop frosts within the panel's own shape.
     private fun addClipboardBlurView() {
         if (clipboardBlurView?.isAttachedToWindow == true) return
         clipboardBlurView?.let { removeViewFromAnyWM(it) }
@@ -1524,7 +1525,6 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             view.visibility = if (active) View.VISIBLE else View.GONE
             clipboardBlurView = view
             windowManager.addView(view, clipboardBlurLayoutParams(blurBehind = active, blurRadiusDp = blurRadiusDp))
-            semBlurFallback(view, active)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to add clipboard blur view", e)
             clipboardBlurView = null
@@ -1723,7 +1723,6 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             blur.visibility = if (active) View.VISIBLE else View.GONE
             try { windowManager.updateViewLayoutKeepingType(blur, clipboardBlurLayoutParams(blurBehind = active, blurRadiusDp = blurRadiusDp)) }
             catch (e: Exception) { Log.w(TAG, "Failed to update clipboard blur", e) }
-            semBlurFallback(blur, active)
         }
     }
 
