@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T17:22:54+00:00",
+  "title": "Design System: Floating Dock",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Wallpaper Accent",
+        "canonical": "#6650A4",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Wallpaper Accent",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "primary-container": {
+        "role": "primary",
+        "displayName": "Soft Accent",
+        "canonical": "#EADDFF",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "on-primary-container": {
+        "role": "primary",
+        "displayName": "On Soft Accent",
+        "canonical": "#21005D",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "secondary-container": {
+        "role": "secondary",
+        "displayName": "Muted Accent",
+        "canonical": "#E8DEF8",
+        "tonalRamp": [
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8",
+          "#F6EDFF"
+        ]
+      },
+      "on-secondary-container": {
+        "role": "secondary",
+        "displayName": "On Muted Accent",
+        "canonical": "#1D192B",
+        "tonalRamp": [
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8",
+          "#F6EDFF"
+        ]
+      },
+      "tertiary-container": {
+        "role": "tertiary",
+        "displayName": "Companion Accent",
+        "canonical": "#FFD8E4",
+        "tonalRamp": [
+          "#492532",
+          "#633B48",
+          "#7D5260",
+          "#986977",
+          "#B58392",
+          "#EFB8C8",
+          "#FFD8E4",
+          "#FFECF1"
+        ]
+      },
+      "on-tertiary-container": {
+        "role": "tertiary",
+        "displayName": "On Companion Accent",
+        "canonical": "#31111D",
+        "tonalRamp": [
+          "#492532",
+          "#633B48",
+          "#7D5260",
+          "#986977",
+          "#B58392",
+          "#EFB8C8",
+          "#FFD8E4",
+          "#FFECF1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Pane",
+        "canonical": "#FEF7FF",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1D1B20",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "surface-variant": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#E7E0EC",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "#49454F",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "surface-container": {
+        "role": "neutral",
+        "displayName": "Lens Tint",
+        "canonical": "#F3EDF7",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Raised Neutral",
+        "canonical": "#ECE6F0",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#79747E",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "outline-variant": {
+        "role": "neutral",
+        "displayName": "Outline Variant",
+        "canonical": "#CAC4D0",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC",
+          "#FCEEEE"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Wallpaper Accent (dark)",
+        "canonical": "#D0BCFF",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "on-primary-dark": {
+        "role": "primary",
+        "displayName": "On Wallpaper Accent (dark)",
+        "canonical": "#381E72",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "primary-container-dark": {
+        "role": "primary",
+        "displayName": "Soft Accent (dark)",
+        "canonical": "#4F378B",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "on-primary-container-dark": {
+        "role": "primary",
+        "displayName": "On Soft Accent (dark)",
+        "canonical": "#EADDFF",
+        "tonalRamp": [
+          "#381E72",
+          "#4F378B",
+          "#6750A4",
+          "#7F67BE",
+          "#9A82DB",
+          "#D0BCFF",
+          "#EADDFF",
+          "#F6EDFF"
+        ]
+      },
+      "secondary-container-dark": {
+        "role": "secondary",
+        "displayName": "Muted Accent (dark)",
+        "canonical": "#4A4458",
+        "tonalRamp": [
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8",
+          "#F6EDFF"
+        ]
+      },
+      "on-secondary-container-dark": {
+        "role": "secondary",
+        "displayName": "On Muted Accent (dark)",
+        "canonical": "#E8DEF8",
+        "tonalRamp": [
+          "#332D41",
+          "#4A4458",
+          "#625B71",
+          "#7A7289",
+          "#958DA5",
+          "#CCC2DC",
+          "#E8DEF8",
+          "#F6EDFF"
+        ]
+      },
+      "tertiary-container-dark": {
+        "role": "tertiary",
+        "displayName": "Companion Accent (dark)",
+        "canonical": "#633B48",
+        "tonalRamp": [
+          "#492532",
+          "#633B48",
+          "#7D5260",
+          "#986977",
+          "#B58392",
+          "#EFB8C8",
+          "#FFD8E4",
+          "#FFECF1"
+        ]
+      },
+      "on-tertiary-container-dark": {
+        "role": "tertiary",
+        "displayName": "On Companion Accent (dark)",
+        "canonical": "#FFD8E4",
+        "tonalRamp": [
+          "#492532",
+          "#633B48",
+          "#7D5260",
+          "#986977",
+          "#B58392",
+          "#EFB8C8",
+          "#FFD8E4",
+          "#FFECF1"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Pane (dark)",
+        "canonical": "#141218",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "on-surface-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#E6E0E9",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "surface-variant-dark": {
+        "role": "neutral",
+        "displayName": "Card (dark)",
+        "canonical": "#49454F",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "on-surface-variant-dark": {
+        "role": "neutral",
+        "displayName": "Quiet Ink (dark)",
+        "canonical": "#CAC4D0",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "surface-container-dark": {
+        "role": "neutral",
+        "displayName": "Lens Tint (dark)",
+        "canonical": "#211F26",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "surface-container-high-dark": {
+        "role": "neutral",
+        "displayName": "Raised Neutral (dark)",
+        "canonical": "#2B2930",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "outline-dark": {
+        "role": "neutral",
+        "displayName": "Outline (dark)",
+        "canonical": "#938F99",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "outline-variant-dark": {
+        "role": "neutral",
+        "displayName": "Outline Variant (dark)",
+        "canonical": "#49454F",
+        "tonalRamp": [
+          "#322F37",
+          "#49454F",
+          "#605D66",
+          "#79747E",
+          "#938F99",
+          "#CAC4D0",
+          "#E7E0EC",
+          "#F5EEFA"
+        ]
+      },
+      "error-dark": {
+        "role": "error",
+        "displayName": "Error (dark)",
+        "canonical": "#F2B8B5",
+        "tonalRamp": [
+          "#601410",
+          "#8C1D18",
+          "#B3261E",
+          "#DC362E",
+          "#E46962",
+          "#F2B8B5",
+          "#F9DEDC",
+          "#FCEEEE"
+        ]
+      },
+      "glass-control": {
+        "role": "neutral",
+        "displayName": "Clear Control",
+        "canonical": "rgba(255, 255, 255, 0.70)",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      },
+      "glass-control-dark": {
+        "role": "neutral",
+        "displayName": "Clear Control (dark)",
+        "canonical": "rgba(0, 0, 0, 0.25)",
+        "tonalRamp": [
+          "#322F35",
+          "#48464C",
+          "#605D64",
+          "#79767D",
+          "#938F96",
+          "#CAC5CD",
+          "#E6E0E9",
+          "#F5EFF7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The calculator's running total only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Onboarding page titles."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "The settings top bar, onboarding dialog titles and calculator keys."
+      },
+      "title-medium": {
+        "displayName": "Title Medium",
+        "purpose": "Settings card titles, in the accent color."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Sub-headings inside cards, permission names, and the track name in the music panel."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Row labels, search text and dropdown values."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Slider labels and values, and standard text."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Descriptions and supporting text."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Button text."
+      },
+      "label-medium": {
+        "displayName": "Label Medium",
+        "purpose": "The selected tab and connected option labels."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "The dock's time, date and battery line, tile labels and timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "none",
+        "purpose": "Elevation.raised, 3dp tonal elevation: Solid docks, panels and search surfaces."
+      },
+      {
+        "name": "panel",
+        "value": "0 4px 8px rgba(0,0,0,0.15)",
+        "purpose": "Elevation.panel, 8dp. CSS value approximates the Android shadow."
+      },
+      {
+        "name": "floating",
+        "value": "0 8px 16px rgba(0,0,0,0.18)",
+        "purpose": "Elevation.floating, 16dp: Solid tab bars. CSS value approximates the Android shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dock-reveal",
+        "value": "spring(dampingRatio = 0.5, stiffness = 1500)",
+        "purpose": "Dock arrival, app menu button and press morphs (MediumBouncy, Medium)."
+      },
+      {
+        "name": "music-reveal",
+        "value": "spring(stiffness = 400)",
+        "purpose": "Music panel, once the dock has risen (MediumLow)."
+      },
+      {
+        "name": "dismiss",
+        "value": "220ms",
+        "purpose": "Dock and music panel exit."
+      },
+      {
+        "name": "dismiss-to-menu",
+        "value": "150ms",
+        "purpose": "Dock exit when the app menu opens."
+      },
+      {
+        "name": "drag-return",
+        "value": "180ms",
+        "purpose": "A dragged panel returning to place."
+      },
+      {
+        "name": "blur-settle",
+        "value": "120ms",
+        "purpose": "Wait before a separate blur window appears behind a panel that moved."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-width",
+        "value": "360dp"
+      },
+      {
+        "name": "short-landscape-height",
+        "value": "600dp"
+      },
+      {
+        "name": "panel-max-width",
+        "value": "720dp"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on a card, dialog or onboarding page.",
+      "html": "<button class=\"ds-btn-primary\">Get Started</button>",
+      "css": ".ds-btn-primary{font-family:Roboto,system-ui,sans-serif;min-height:48px;padding:8px 24px;border:0;border-radius:9999px;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.1px;color:#fff;background:linear-gradient(rgba(255,255,255,.1),transparent 50%),#6650A4;cursor:pointer}.ds-btn-primary:hover{filter:brightness(.96)}.ds-btn-primary:active{filter:brightness(.9)}.ds-btn-primary:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-btn-primary{position:relative}.ds-btn-primary::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Clear Button",
+      "kind": "button",
+      "refersTo": "button-clear",
+      "description": "Secondary action on glass. An outlined or text button in Solid.",
+      "html": "<button class=\"ds-btn-clear\">Grant</button>",
+      "css": ".ds-btn-clear{font-family:Roboto,system-ui,sans-serif;min-height:48px;padding:8px 24px;border:0;border-radius:9999px;font-size:14px;font-weight:500;line-height:20px;letter-spacing:.1px;color:#6650A4;background:linear-gradient(rgba(255,255,255,.1),transparent 50%),rgba(255,255,255,.7);cursor:pointer}.ds-btn-clear:hover{filter:brightness(.96)}.ds-btn-clear:active{filter:brightness(.9)}.ds-btn-clear:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-btn-clear{position:relative}.ds-btn-clear::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Switch, on",
+      "kind": "input",
+      "refersTo": "switch-on",
+      "description": "Capsule switch in its on state; the thumb stretches while pressed.",
+      "html": "<button class=\"ds-switch-on\" role=\"switch\" aria-checked=\"true\" aria-label=\"Haptic feedback\"><span></span></button>",
+      "css": ".ds-switch-on{width:56px;height:32px;padding:0;border:0;border-radius:9999px;background:#6650A4;cursor:pointer;}.ds-switch-on span{position:absolute;top:4px;right:4px;width:30px;height:24px;border-radius:9999px;background:#fff;transition:width .2s}.ds-switch-on:hover{filter:brightness(.97)}.ds-switch-on:active span{width:34px}.ds-switch-on:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-switch-on{position:relative}.ds-switch-on::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Switch, off",
+      "kind": "input",
+      "refersTo": "switch-off",
+      "description": "Capsule switch in its off state, with an outline.",
+      "html": "<button class=\"ds-switch-off\" role=\"switch\" aria-checked=\"false\" aria-label=\"Haptic feedback\"><span></span></button>",
+      "css": ".ds-switch-off{width:56px;height:32px;padding:0;border:0;border-radius:9999px;background:rgba(255,255,255,.7);cursor:pointer;box-shadow:inset 0 0 0 1px #79747E;}.ds-switch-off span{position:absolute;top:4px;left:4px;width:30px;height:24px;border-radius:9999px;background:#49454F;transition:width .2s}.ds-switch-off:hover{filter:brightness(.97)}.ds-switch-off:active span{width:34px}.ds-switch-off:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-switch-off{position:relative}.ds-switch-off::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Settings Slider",
+      "kind": "input",
+      "refersTo": "slider",
+      "description": "Filled capsule track without a thumb; a small bar marks the end of the fill.",
+      "html": "<div class=\"ds-slider\" role=\"slider\" tabindex=\"0\" aria-label=\"Dock height\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"60\"><span></span></div>",
+      "css": ".ds-slider{width:280px;height:40px;border-radius:9999px;background:rgba(255,255,255,.7);overflow:hidden;cursor:pointer}.ds-slider span{position:relative;display:block;width:60%;height:100%;border-radius:0 16px 16px 0;background:#6650A4}.ds-slider span::after{content:'';position:absolute;right:8px;top:10px;width:4px;height:20px;border-radius:9999px;background:#fff}.ds-slider:hover{filter:brightness(.98)}.ds-slider:active{filter:brightness(.95)}.ds-slider:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-slider{position:relative}.ds-slider::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Quick Control Tiles",
+      "kind": "custom",
+      "refersTo": "quick-control",
+      "description": "Quick control in its off and on states. Pressing morphs the circle into a cookie in the app; the snippet approximates it.",
+      "html": "<div class=\"ds-tiles\"><button class=\"ds-tile\" aria-pressed=\"false\" aria-label=\"Flashlight\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 2v11h3v9l7-12h-4l4-8z\"/></svg></button><button class=\"ds-tile ds-tile-on\" aria-pressed=\"true\" aria-label=\"Flashlight\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 2v11h3v9l7-12h-4l4-8z\"/></svg></button></div>",
+      "css": ".ds-tiles{display:flex;gap:8px}.ds-tile{width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(231,224,236,.5);color:#49454F;cursor:pointer;transition:border-radius .2s}.ds-tile-on{background:#EADDFF;color:#21005D}.ds-tile:hover{filter:brightness(.96)}.ds-tile:active{border-radius:36%}.ds-tile:focus-visible{outline:3px solid #625B71;outline-offset:-3px}"
+    },
+    {
+      "name": "Settings Card",
+      "kind": "card",
+      "refersTo": "settings-card",
+      "description": "Titled group of settings.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Behaviour</h3><p class=\"ds-card-text\">Hide the dock in fullscreen apps</p></section>",
+      "css": ".ds-card{font-family:Roboto,system-ui,sans-serif;width:320px;box-sizing:border-box;padding:16px;border-radius:22px;background:#E7E0EC}.ds-card-title{margin:0 0 8px;font-size:16px;font-weight:600;line-height:24px;letter-spacing:.2px;color:#6650A4}.ds-card-text{margin:0;font-size:14px;line-height:20px;letter-spacing:.2px;color:#49454F}.ds-card{position:relative}.ds-card::after{content:'';position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Settings Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Floating capsule bar; only the selected tab shows its label.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Settings\"><button class=\"ds-tab ds-tab-on\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z\"/></svg>General</button><button class=\"ds-tab\" aria-label=\"Apps\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 9V4h1V2H7v2h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z\"/></svg></button><button class=\"ds-tab\" aria-label=\"Controls\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z\"/></svg></button></nav>",
+      "css": ".ds-tabs{font-family:Roboto,system-ui,sans-serif;display:inline-flex;gap:4px;padding:8px;border-radius:9999px;background:rgba(243,237,247,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 8px rgba(0,0,0,.15)}.ds-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;border:0;border-radius:9999px;background:transparent;color:#49454F;font:600 12px/16px Roboto,system-ui,sans-serif;letter-spacing:.5px;cursor:pointer}.ds-tab-on{padding:10px 16px;background:#EADDFF;color:#21005D}.ds-tab:hover{background-color:rgba(73,69,79,.08)}.ds-tab-on:hover{background-color:#E0D0FC}.ds-tab:active{filter:brightness(.92)}.ds-tab:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-tabs{position:relative}.ds-tabs::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "App Menu Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Search capsule at the bottom of the app menu; opens the full search field.",
+      "html": "<button class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z\"/></svg>Search apps</button>",
+      "css": ".ds-search{font-family:Roboto,system-ui,sans-serif;display:flex;align-items:center;gap:10px;width:280px;height:52px;padding:0 18px;border:0;border-radius:9999px;background:rgba(231,224,236,.5);color:#49454F;font-size:16px;line-height:24px;letter-spacing:.5px;cursor:pointer}.ds-search:hover{filter:brightness(.97)}.ds-search:active{filter:brightness(.92)}.ds-search:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-search{position:relative}.ds-search::after{content:'';position:absolute;inset:0;border-radius:9999px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    },
+    {
+      "name": "Dock",
+      "kind": "custom",
+      "refersTo": "dock",
+      "description": "The dock: app menu button, pinned apps, and the time, date and battery line.",
+      "html": "<div class=\"ds-dock\"><div class=\"ds-dock-row\"><button class=\"ds-dock-menu\" aria-label=\"App menu\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z\"/></svg></button><i></i><i></i><i></i><i></i></div><div class=\"ds-dock-info\"><span>18:16 · Fri 25 Dec</span><span>82%</span></div></div>",
+      "css": ".ds-dock{font-family:Roboto,system-ui,sans-serif;display:inline-block;border-radius:22px;background:linear-gradient(rgba(255,255,255,.4),transparent 40%,transparent 80%,rgba(0,0,0,.04)),rgba(254,247,255,.8);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);}.ds-dock-row{display:flex;align-items:center;gap:8px;height:60px;padding:8px;box-sizing:border-box}.ds-dock-row i{width:42px;height:42px;border-radius:12px;background:#CAC4D0}.ds-dock-menu{width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(231,224,236,.5);color:#49454F;cursor:pointer}.ds-dock-menu:hover{filter:brightness(.96)}.ds-dock-menu:active{background:#EADDFF;color:#21005D}.ds-dock-menu:focus-visible{outline:3px solid #625B71;outline-offset:-3px}.ds-dock-info{display:flex;justify-content:space-between;padding:4px 14px;font-size:11px;font-weight:500;line-height:16px;letter-spacing:.5px;color:#49454F}.ds-dock{position:relative}.ds-dock::after{content:'';position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(0,0,0,.08) 50%,rgba(0,0,0,.16));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pane of Glass",
+    "overview": "Floating Dock is a clear sheet laid over whatever app is open. You see what is underneath, use what is on the glass, and lift it away. Every surface follows from that: panels are frosted, not opaque, their edges are drawn by light, and nothing on them competes with the app behind.\n\nThe structure is Material 3 throughout: color roles, type roles, shapes and components. Glass is a finish on top of Material, not a replacement for it. Color comes from the user's wallpaper, so the dock looks like part of their phone.\n\nThere are two theme styles, and both are first-class. **Transparent** (the default) uses blur, tint and a bright rim. **Solid** uses plain Material surfaces separated by tone and shadow. Every component is designed and checked in both, in light and dark.\n\nThe system rejects three things: decorative glass, dense utility-app layouts, and a loud brand color.\n\nValues below are in Android units. In the frontmatter, 1px means 1dp, or 1sp for type.",
+    "keyCharacteristics": [
+      "Frosted panels with a one-dp light rim, floating over unknown content",
+      "Wallpaper-derived color, corrected until it is readable",
+      "Capsule-shaped controls inside softly rounded panels",
+      "One leading accent, used for state and action",
+      "A springy arrival and a quick, plain exit"
+    ],
+    "rules": [
+      {
+        "name": "The Borrowed Color Rule",
+        "body": "The accent comes from the user's wallpaper. If a screen needs a fixed hue to look right, the design is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Accent Rule",
+        "body": "Accent and error text reach at least 4.5:1 on cards. `withReadableAccents()` shifts them toward black or white until they reach 4.8:1. Never bypass it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Accents Rule",
+        "body": "Solid accent marks an action, an amount, or the chosen segment of a setting. Soft accent marks what is on or current: tiles, tabs, chips and menu items. Never swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Firm Title Rule",
+        "body": "Title Large, Title Medium and Label Medium stay SemiBold. Never lighten them; they sit on glass.",
+        "section": "typography"
+      },
+      {
+        "name": "The Role, Not Size Rule",
+        "body": "Pick a type role; never set a size on a screen. The only exception is `TileBadgeTextStyle` (8sp), the small badge on a tile.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Draws the Edge Rule",
+        "body": "A glass dock or panel is separated by rim and blur, never by shadow. Only menus and bars that float over the app's own content cast one.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 80 Percent Rule",
+        "body": "The default tint stays at 80%. It keeps secondary text at 4.5:1 over pure black or pure white. `GlassContrastTest` checks it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Blur Rule",
+        "body": "Never blur a surface that already sits on a blurred screen. Items inside a panel use 50% fills, not their own blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Press Morph Rule",
+        "body": "Shaped icons and tiles change shape while pressed: a circle becomes a cookie, a cookie becomes a circle. That is their press feedback, along with the ripple. Unmasked app icons keep the ripple only.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do design and check every new component in both Transparent and Solid, in light and dark.",
+      "Do use color roles, type roles, and the `Spacing`, `Radius` and `Elevation` tokens.",
+      "Do keep text at 4.5:1 and icons at 3:1 or better over any backdrop, and add new pairings to `GlassContrastTest`.",
+      "Do use `.glass()` for neutral fills inside a panel, so they turn half transparent in Transparent only.",
+      "Do give every dialog an edge with `dialogEdge()`.",
+      "Do keep a visible focus ring that follows the component's shape.",
+      "Do bring surfaces in with a spring or fade and take them out quickly (150 to 220ms)."
+    ],
+    "donts": [
+      "Don't add decorative glass: no glows, extra gradients or stacked blur that add no legibility or depth.",
+      "Don't drift into a dense utility app: no crowded rows, tiny controls or several accent colors at once.",
+      "Don't introduce a loud brand color that overrides the user's wallpaper colors.",
+      "Don't put a shadow under a glass dock or panel; the rim and blur separate it.",
+      "Don't use green (#00FF00) or Telegram blue (#26A5E4) outside their single uses.",
+      "Don't hard-code a new corner radius or text size when a token fits.",
+      "Don't treat Solid as a fallback. If it only works on glass, it isn't finished."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3fafd88ca601bfe03dc438ca7b3f60be938ee66481b69dc6ba7876079537845b"
+  }
+}
