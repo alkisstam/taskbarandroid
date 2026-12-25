@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T17:36:02+00:00",
+  "generatedAt": "2026-12-25T17:51:45+00:00",
   "title": "Design System: Floating Dock",
   "extensions": {
     "colorMeta": {
@@ -826,6 +826,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "95c8f847a37d434fc251037088fee34a525550b50edec9050e73da8d583b21d7"
+    "digest": "d651897ed8fabe594dcb1407ece47545bd7c4f84068c7d6204af20b02a83cc67"
   }
 }

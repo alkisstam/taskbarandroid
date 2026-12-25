@@ -94,7 +94,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.MaterialTheme
@@ -187,10 +186,11 @@ fun PillSettingsScreen(
     modifier: Modifier = Modifier,
     bottomPadding: Dp = 0.dp
 ) {
-    var pillExpanded by rememberSaveable { mutableStateOf(false) }
-    var dockExpanded by rememberSaveable { mutableStateOf(false) }
     var themeExpanded by rememberSaveable { mutableStateOf(false) }
-    var extrasExpanded by rememberSaveable { mutableStateOf(false) }
+    var dockExpanded by rememberSaveable { mutableStateOf(false) }
+    var iconsExpanded by rememberSaveable { mutableStateOf(false) }
+    var pillExpanded by rememberSaveable { mutableStateOf(false) }
+    var gesturesExpanded by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = modifier
@@ -201,6 +201,7 @@ fun PillSettingsScreen(
     ) {
         ExpandableSection(
             title = stringResource(R.string.pill_theme_section_title),
+            summary = sectionSummary(R.string.pill_theme_style_label, R.string.pill_surface_tint_color_label),
             expanded = themeExpanded,
             onToggle = { themeExpanded = !themeExpanded }
         ) {
@@ -208,15 +209,8 @@ fun PillSettingsScreen(
         }
 
         ExpandableSection(
-            title = stringResource(R.string.pill_size_appearance_section_title),
-            expanded = pillExpanded,
-            onToggle = { pillExpanded = !pillExpanded }
-        ) {
-            PillSectionContent(viewModel)
-        }
-
-        ExpandableSection(
             title = stringResource(R.string.pill_dock_size_appearance_section_title),
+            summary = sectionSummary(R.string.dock_height_label, R.string.dock_corner_radius_label, R.string.dock_edge_padding_label, R.string.dock_all_apps_button_label),
             expanded = dockExpanded,
             onToggle = { dockExpanded = !dockExpanded }
         ) {
@@ -224,14 +218,38 @@ fun PillSettingsScreen(
         }
 
         ExpandableSection(
-            title = stringResource(R.string.design_extras_section_title),
-            expanded = extrasExpanded,
-            onToggle = { extrasExpanded = !extrasExpanded }
+            title = stringResource(R.string.design_app_icons_section_title),
+            summary = sectionSummary(R.string.settings_app_grid_icon_size_label, R.string.dock_icon_shape_label, R.string.dock_icon_pack_label),
+            expanded = iconsExpanded,
+            onToggle = { iconsExpanded = !iconsExpanded }
         ) {
-            ExtrasSectionContent(viewModel, extrasExpanded)
+            IconsSectionContent(viewModel, iconsExpanded)
+        }
+
+        ExpandableSection(
+            title = stringResource(R.string.pill_size_appearance_section_title),
+            summary = sectionSummary(R.string.pill_position_label, R.string.pill_width_label, R.string.pill_height_label, R.string.pill_color_label),
+            expanded = pillExpanded,
+            onToggle = { pillExpanded = !pillExpanded }
+        ) {
+            PillSectionContent(viewModel)
+        }
+
+        ExpandableSection(
+            title = stringResource(R.string.design_pill_gestures_header),
+            summary = sectionSummary(R.string.pill_swipe_up_action_label, R.string.pill_double_tap_action_label, R.string.pill_trigger_area_label),
+            expanded = gesturesExpanded,
+            onToggle = { gesturesExpanded = !gesturesExpanded }
+        ) {
+            PillGesturesSectionContent(viewModel)
         }
     }
 }
+
+// No-break spaces keep each setting name on one line.
+@Composable
+private fun sectionSummary(vararg labels: Int): String =
+    labels.map { stringResource(it).replace(' ', '\u00A0') }.joinToString(" · ")
 
 @Composable
 private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
@@ -281,15 +299,9 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             )
         }
     }
-    Spacer(modifier = Modifier.height(12.dp))
-    SurfaceTintColorPicker(
-        currentColor = surfaceTintColor,
-        themeMode = themeMode,
-        onColorSelected = { viewModel.setSurfaceTintColor(it) }
-    )
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(Spacing.lg))
     Text(stringResource(R.string.pill_theme_style_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(Spacing.xs))
     val solidLabel = stringResource(R.string.pill_theme_style_solid)
     val transparentLabel = stringResource(R.string.pill_theme_style_transparent)
     GradientDropdownField(
@@ -301,7 +313,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
         onSelect = { viewModel.setTranslucentMode(it) }
     )
     if (!translucentMode) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(Spacing.md))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -314,7 +326,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             )
         }
     } else {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(Spacing.md))
         SettingsSlider(
             label = stringResource(R.string.pill_theme_transparency_label),
             value = translucentAlpha,
@@ -326,7 +338,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             parseEditValue = { it.toFloatOrNull()?.div(100f) },
             onValueChange = { viewModel.setTranslucentAlpha(it) }
         )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(Spacing.md))
         SettingsSlider(
             label = stringResource(R.string.pill_grain_label),
             value = grainAlpha,
@@ -338,322 +350,72 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             parseEditValue = { it.toFloatOrNull()?.div(100f) },
             onValueChange = { viewModel.setGrainAlpha(it) }
         )
-        if (!blurSupported) return
-        Spacer(modifier = Modifier.height(10.dp))
-        SettingsSlider(
-            label = stringResource(R.string.pill_blur_label),
-            value = blurRadiusDp,
-            valueRange = 0f..48f,
-            unit = "dp",
-            step = 1f,
-            onValueChange = { viewModel.setBlurRadiusDp(it) }
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.pill_blur_tint_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            GlassSwitch(
-                checked = blurTint,
-                onCheckedChange = { viewModel.setBlurTint(it) }
-            )
-        }
-        if (blurTint) {
+        if (blurSupported) {
+            Spacer(modifier = Modifier.height(Spacing.md))
             SettingsSlider(
-                label = stringResource(R.string.pill_blur_tint_alpha_label),
-                value = blurTintAlpha,
-                valueRange = 0f..1f,
-                unit = "%",
-                step = 0.01f,
-                displayTransform = { "${(it * 100).toInt()}%" },
-                editValueTransform = { (it * 100).roundToInt().toString() },
-                parseEditValue = { it.toFloatOrNull()?.div(100f) },
-                onValueChange = { viewModel.setBlurTintAlpha(it) }
+                label = stringResource(R.string.pill_blur_label),
+                value = blurRadiusDp,
+                valueRange = 0f..48f,
+                unit = "dp",
+                step = 1f,
+                onValueChange = { viewModel.setBlurRadiusDp(it) }
             )
-        }
-    }
-}
-
-@Composable
-private fun PillSectionContent(viewModel: TaskbarViewModel) {
-    val pillSettings by viewModel.pillSettings.collectAsState()
-    val configuration = LocalConfiguration.current
-    val context = LocalContext.current
-    // The pill spans the whole display, not this window (which may be split-screen or freeform).
-    val (widthMax, heightMax) = remember(configuration) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val bounds = context.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
-            val density = context.resources.displayMetrics.density
-            bounds.width() / density to bounds.height() / density / 2
-        } else configuration.screenWidthDp.toFloat() to configuration.screenHeightDp / 2f
-    }
-    // Android honours at most 200dp of back-gesture exclusion per edge.
-    val pillHeightMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) heightMax else minOf(heightMax, 200f)
-    // On side edges width is the pill's thickness; on the bottom edge it is its length.
-    val pillWidthMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) widthMax else PILL_SIDE_MAX_WIDTH_DP
-
-    SettingsSlider(
-        label = stringResource(R.string.pill_width_label),
-        value = pillSettings.widthDp.coerceAtMost(pillWidthMax),
-        valueRange = 2f..pillWidthMax,
-        unit = "dp",
-        step = 1f,
-        onValueChange = { viewModel.savePillSettings(pillSettings.copy(widthDp = it)) }
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-    SettingsSlider(
-        label = stringResource(R.string.pill_height_label),
-        value = pillSettings.heightDp.coerceAtMost(pillHeightMax),
-        valueRange = 2f..pillHeightMax,
-        unit = "dp",
-        step = 1f,
-        onValueChange = { viewModel.savePillSettings(pillSettings.copy(heightDp = it)) }
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-    SettingsSlider(
-        label = stringResource(R.string.pill_alpha_transparency_label),
-        value = pillSettings.alpha,
-        valueRange = 0f..1f,
-        unit = "%",
-        step = 0.01f,
-        displayTransform = { "${(it * 100).toInt()}%" },
-        editValueTransform = { (it * 100).roundToInt().toString() },
-        parseEditValue = { it.toFloatOrNull()?.div(100f) },
-        onValueChange = { viewModel.savePillSettings(pillSettings.copy(alpha = it)) }
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-    PillColorPicker(
-        currentColor = pillSettings.color,
-        onColorSelected = { viewModel.savePillSettings(pillSettings.copy(color = it)) }
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-    SettingsSlider(
-        label = stringResource(R.string.pill_trigger_area_label),
-        value = pillSettings.triggerAreaDp,
-        valueRange = 8f..40f,
-        unit = "dp",
-        step = 1f,
-        onValueChange = { viewModel.savePillSettings(pillSettings.copy(triggerAreaDp = it)) }
-    )
-    Text(
-        stringResource(R.string.pill_trigger_area_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(10.dp))
-    SettingsSlider(
-        label = stringResource(R.string.pill_swipe_sensitivity_label),
-        value = pillSettings.swipeThresholdDp,
-        valueRange = 4f..40f,
-        unit = "dp",
-        step = 1f,
-        onValueChange = { viewModel.savePillSettings(pillSettings.copy(swipeThresholdDp = it)) }
-    )
-    Text(
-        stringResource(R.string.pill_swipe_sensitivity_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(8.dp))
-    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeInAction == GestureAction.DISABLED) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.pill_restrict_trigger_title), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    stringResource(R.string.pill_restrict_trigger_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(stringResource(R.string.pill_blur_tint_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                GlassSwitch(
+                    checked = blurTint,
+                    onCheckedChange = { viewModel.setBlurTint(it) }
                 )
             }
-            GlassSwitch(
-                checked = pillSettings.restrictTriggerToPill,
-                onCheckedChange = { viewModel.savePillSettings(pillSettings.copy(restrictTriggerToPill = it)) }
-            )
+            if (blurTint) {
+                SettingsSlider(
+                    label = stringResource(R.string.pill_blur_tint_alpha_label),
+                    value = blurTintAlpha,
+                    valueRange = 0f..1f,
+                    unit = "%",
+                    step = 0.01f,
+                    displayTransform = { "${(it * 100).toInt()}%" },
+                    editValueTransform = { (it * 100).roundToInt().toString() },
+                    parseEditValue = { it.toFloatOrNull()?.div(100f) },
+                    onValueChange = { viewModel.setBlurTintAlpha(it) }
+                )
+            }
         }
-        Spacer(modifier = Modifier.height(8.dp))
     }
-    Text(stringResource(R.string.pill_position_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(4.dp))
-    val edgeBottomLabel = stringResource(R.string.pill_edge_bottom)
-    val edgeLeftLabel = stringResource(R.string.pill_edge_left)
-    val edgeRightLabel = stringResource(R.string.pill_edge_right)
-    val edgeBothLabel = stringResource(R.string.pill_edge_both)
-    GradientDropdownField(
-        icon = Icons.Filled.DragIndicator,
-        selectedLabel = when (pillSettings.edgePosition) {
-            PillEdgePosition.BOTTOM -> edgeBottomLabel
-            PillEdgePosition.LEFT   -> edgeLeftLabel
-            PillEdgePosition.RIGHT  -> edgeRightLabel
-            PillEdgePosition.BOTH   -> edgeBothLabel
-        },
-        options = listOf(
-            edgeBottomLabel to PillEdgePosition.BOTTOM,
-            edgeLeftLabel to PillEdgePosition.LEFT,
-            edgeRightLabel to PillEdgePosition.RIGHT,
-            edgeBothLabel to PillEdgePosition.BOTH
-        ),
-        optionIcon = { Icon(when (it) {
-            PillEdgePosition.BOTTOM -> Icons.Filled.South
-            PillEdgePosition.LEFT -> Icons.Filled.West
-            PillEdgePosition.RIGHT -> Icons.Filled.East
-            PillEdgePosition.BOTH -> Icons.Filled.SwapHoriz
-        }, contentDescription = null) },
-        isSelected = { it == pillSettings.edgePosition },
-        onSelect = { pos ->
-            val (w, h) = if (pos == PillEdgePosition.BOTTOM) 140f to 12f else 4f to 90f
-            viewModel.savePillSettings(pillSettings.copy(
-                edgePosition = pos, widthDp = w, heightDp = h,
-                positionYDp = if (pos == PillEdgePosition.BOTTOM) 2f else pillSettings.positionYDp
-            ))
-        }
+    Spacer(modifier = Modifier.height(Spacing.lg))
+    SurfaceTintColorPicker(
+        currentColor = surfaceTintColor,
+        themeMode = themeMode,
+        onColorSelected = { viewModel.setSurfaceTintColor(it) }
     )
-    if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) {
-        Spacer(modifier = Modifier.height(8.dp))
-        SettingsSlider(
-            label = stringResource(R.string.pill_position_from_bottom_label),
-            value = pillSettings.positionYDp,
-            valueRange = 0f..heightMax,
-            unit = "dp",
-            step = 1f,
-            onValueChange = { viewModel.savePillSettings(pillSettings.copy(positionYDp = it)) }
-        )
-        Spacer(modifier = Modifier.height(10.dp))
-        SettingsSlider(
-            label = stringResource(R.string.pill_position_along_edge_label),
-            value = pillSettings.positionXPct,
-            valueRange = 0f..100f,
-            unit = "%",
-            step = 1f,
-            displayTransform = { "${it.toInt()}%" },
-            onValueChange = { viewModel.savePillSettings(pillSettings.copy(positionXPct = it)) }
-        )
-    }
-    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM) {
-        Spacer(modifier = Modifier.height(8.dp))
-        SettingsSlider(
-            label = stringResource(R.string.pill_position_along_edge_label),
-            value = pillSettings.sidePositionPct,
-            valueRange = 0f..100f,
-            unit = "%",
-            step = 1f,
-            displayTransform = { "${it.toInt()}%" },
-            onValueChange = { viewModel.savePillSettings(pillSettings.copy(sidePositionPct = it)) }
-        )
-    }
-    Spacer(modifier = Modifier.height(12.dp))
-    PillPositionPreview(pillSettings.edgePosition, pillSettings.widthDp, pillSettings.heightDp, pillSettings.alpha, pillSettings.sidePositionPct, pillSettings.positionXPct, pillSettings.triggerOnWholeEdge, pillSettings.color)
-    Spacer(modifier = Modifier.height(8.dp))
-    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeUpAction == GestureAction.SHOW_DOCK) {
-        Text(
-            text = stringResource(R.string.pill_swipe_up_activate_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-    }
 }
 
 @Composable
-private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) {
-    val pillSettings by viewModel.pillSettings.collectAsState()
+private fun DockSectionContent(viewModel: TaskbarViewModel) {
     val taskbarSettings by viewModel.taskbarSettings.collectAsState()
 
-    Text(
-        stringResource(R.string.design_pill_gestures_header),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+    SettingsSlider(
+        label = stringResource(R.string.dock_height_label),
+        value = taskbarSettings.heightDp,
+        valueRange = 40f..120f,
+        unit = "dp",
+        step = 1f,
+        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(heightDp = it)) }
     )
-    if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) {
-        GestureActionDropdown(stringResource(R.string.pill_double_tap_action_label), Icons.Filled.TouchApp, pillSettings.doubleTapAction) {
-            viewModel.savePillSettings(pillSettings.copy(doubleTapAction = it))
-        }
-        GestureActionDropdown(stringResource(R.string.pill_swipe_up_action_label), Icons.Filled.SwipeUp, pillSettings.swipeUpAction) {
-            viewModel.savePillSettings(pillSettings.copy(swipeUpAction = it))
-        }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.pill_swipe_up_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    } else {
-        GestureActionDropdown(stringResource(R.string.pill_swipe_in_action_label), Icons.Filled.SwapHoriz, pillSettings.swipeInAction) {
-            viewModel.savePillSettings(pillSettings.copy(swipeInAction = it))
-        }
-        GestureActionDropdown(stringResource(R.string.pill_swipe_up_action_label), Icons.Filled.SwipeUp, pillSettings.swipeUpAction) {
-            viewModel.savePillSettings(pillSettings.copy(swipeUpAction = it))
-        }
-        GestureActionDropdown(stringResource(R.string.pill_swipe_down_action_label), Icons.Filled.Notifications, pillSettings.swipeDownAction) {
-            viewModel.savePillSettings(pillSettings.copy(swipeDownAction = it))
-        }
-        GestureActionDropdown(stringResource(R.string.pill_double_tap_action_label), Icons.Filled.TouchApp, pillSettings.doubleTapAction) {
-            viewModel.savePillSettings(pillSettings.copy(doubleTapAction = it))
-        }
-    }
-    // Hold-and-drag on a bottom pill collides with the system home/recents gesture.
-    val context = LocalContext.current
-    if (!(pillSettings.edgePosition == PillEdgePosition.BOTTOM && context.isGestureNavigation())) {
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(stringResource(R.string.pill_hold_drag_label), style = MaterialTheme.typography.bodyMedium)
-        Spacer(modifier = Modifier.height(4.dp))
-        val holdDragDisabledLabel = stringResource(R.string.pill_swipe_down_action_disabled)
-        val holdDragBrightnessLabel = stringResource(R.string.pill_hold_drag_brightness)
-        val holdDragVolumeLabel = stringResource(R.string.pill_hold_drag_volume)
-        GradientDropdownField(
-            icon = Icons.Filled.BrightnessMedium,
-            selectedLabel = when (pillSettings.holdDragAction) {
-                PillHoldDragAction.BRIGHTNESS -> holdDragBrightnessLabel
-                PillHoldDragAction.VOLUME     -> holdDragVolumeLabel
-                PillHoldDragAction.DISABLED   -> holdDragDisabledLabel
-            },
-            options = listOf(
-                holdDragDisabledLabel to PillHoldDragAction.DISABLED,
-                holdDragBrightnessLabel to PillHoldDragAction.BRIGHTNESS,
-                holdDragVolumeLabel to PillHoldDragAction.VOLUME
-            ),
-            optionIcon = { Icon(when (it) {
-                PillHoldDragAction.DISABLED -> Icons.Filled.Block
-                PillHoldDragAction.BRIGHTNESS -> Icons.Filled.BrightnessMedium
-                PillHoldDragAction.VOLUME -> Icons.AutoMirrored.Filled.VolumeUp
-            }, contentDescription = null) },
-            isSelected = { it == pillSettings.holdDragAction },
-            onSelect = { action ->
-                viewModel.savePillSettings(pillSettings.copy(holdDragAction = action))
-            }
-        )
-        Text(
-            text = stringResource(R.string.pill_hold_drag_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-    HorizontalDivider(
-        modifier = Modifier.padding(vertical = Spacing.md),
-        color = MaterialTheme.colorScheme.outlineVariant
+    Spacer(modifier = Modifier.height(Spacing.md))
+    SettingsSlider(
+        label = stringResource(R.string.dock_corner_radius_label),
+        value = taskbarSettings.cornerRadiusDp,
+        valueRange = 0f..32f,
+        unit = "dp",
+        step = 1f,
+        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(cornerRadiusDp = it)) }
     )
-    Text(
-        stringResource(R.string.design_dock_appearance_header),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.dock_hide_info_line_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        GlassSwitch(
-            checked = taskbarSettings.hideInfoLine,
-            onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideInfoLine = it)) }
-        )
-    }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(Spacing.md))
     Text(stringResource(R.string.dock_edge_padding_label), style = MaterialTheme.typography.bodyMedium)
     Text(
         stringResource(R.string.dock_edge_padding_desc),
@@ -679,7 +441,16 @@ private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean)
         isSelected = { it == taskbarSettings.dockPadding },
         onSelect = { viewModel.saveTaskbarSettings(taskbarSettings.copy(dockPadding = it)) }
     )
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(Spacing.xl))
+    SettingsSlider(
+        label = stringResource(R.string.dock_quick_controls_size_label),
+        value = taskbarSettings.quickControlSizeDp,
+        valueRange = 32f..120f,
+        unit = "dp",
+        step = 1f,
+        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(quickControlSizeDp = it)) }
+    )
+    Spacer(modifier = Modifier.height(Spacing.md))
     Text(stringResource(R.string.dock_all_apps_button_label), style = MaterialTheme.typography.bodyMedium)
     Spacer(modifier = Modifier.height(4.dp))
     val appMenuSideLeftLabel = stringResource(R.string.dock_app_menu_side_left)
@@ -701,31 +472,42 @@ private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean)
         isSelected = { it == taskbarSettings.appMenuButtonSide },
         onSelect = { viewModel.saveTaskbarSettings(taskbarSettings.copy(appMenuButtonSide = it)) }
     )
-    Spacer(modifier = Modifier.height(8.dp))
-    Text(stringResource(R.string.dock_icon_pack_label), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        stringResource(R.string.dock_icon_pack_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(4.dp))
-    val iconPackPackage by viewModel.iconPackPackage.collectAsState()
-    val availableIconPacks by viewModel.availableIconPacks.collectAsState()
-    LaunchedEffect(expanded) {
-        if (expanded) viewModel.loadIconPacks()
+    Spacer(modifier = Modifier.height(Spacing.md))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(stringResource(R.string.dock_hide_info_line_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        GlassSwitch(
+            checked = taskbarSettings.hideInfoLine,
+            onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideInfoLine = it)) }
+        )
     }
-    val iconPackSystemDefaultLabel = stringResource(R.string.dock_icon_pack_system_default)
-    GradientDropdownField(
-        icon = Icons.Filled.Palette,
-        selectedLabel = availableIconPacks.firstOrNull { it.packageName == iconPackPackage }?.label
-            ?: iconPackSystemDefaultLabel,
-        options = listOf(iconPackSystemDefaultLabel to "") +
-            availableIconPacks.map { it.label to it.packageName },
-        isSelected = { it == iconPackPackage },
-        onSelect = { viewModel.setIconPack(it) },
-        alwaysMenu = true
+}
+
+@Composable
+private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) {
+    val taskbarSettings by viewModel.taskbarSettings.collectAsState()
+
+    SettingsSlider(
+        label = stringResource(R.string.dock_pinned_icon_size_label),
+        value = taskbarSettings.pinnedIconSizeDp,
+        valueRange = 32f..120f,
+        unit = "dp",
+        step = 1f,
+        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(pinnedIconSizeDp = it)) }
     )
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(Spacing.md))
+    SettingsSlider(
+        label = stringResource(R.string.dock_pinned_icon_padding_label),
+        value = taskbarSettings.pinnedIconPaddingDp,
+        valueRange = 2f..12f,
+        unit = "dp",
+        step = 1f,
+        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(pinnedIconPaddingDp = it)) }
+    )
+    Spacer(modifier = Modifier.height(Spacing.xl))
     Text(stringResource(R.string.dock_icon_shape_label), style = MaterialTheme.typography.bodyMedium)
     Spacer(modifier = Modifier.height(4.dp))
     val iconShapeDefaultLabel = stringResource(R.string.pill_icon_shape_default)
@@ -771,56 +553,278 @@ private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean)
         isSelected = { it == taskbarSettings.iconShape },
         onSelect = { viewModel.saveTaskbarSettings(taskbarSettings.copy(iconShape = it)) }
     )
+    Spacer(modifier = Modifier.height(Spacing.md))
+    Text(stringResource(R.string.dock_icon_pack_label), style = MaterialTheme.typography.bodyMedium)
+    Text(
+        stringResource(R.string.dock_icon_pack_desc),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    val iconPackPackage by viewModel.iconPackPackage.collectAsState()
+    val availableIconPacks by viewModel.availableIconPacks.collectAsState()
+    LaunchedEffect(expanded) {
+        if (expanded) viewModel.loadIconPacks()
+    }
+    val iconPackSystemDefaultLabel = stringResource(R.string.dock_icon_pack_system_default)
+    GradientDropdownField(
+        icon = Icons.Filled.Palette,
+        selectedLabel = availableIconPacks.firstOrNull { it.packageName == iconPackPackage }?.label
+            ?: iconPackSystemDefaultLabel,
+        options = listOf(iconPackSystemDefaultLabel to "") +
+            availableIconPacks.map { it.label to it.packageName },
+        isSelected = { it == iconPackPackage },
+        onSelect = { viewModel.setIconPack(it) },
+        alwaysMenu = true
+    )
 }
 
 @Composable
-private fun DockSectionContent(viewModel: TaskbarViewModel) {
-    val taskbarSettings by viewModel.taskbarSettings.collectAsState()
+private fun PillSectionContent(viewModel: TaskbarViewModel) {
+    val pillSettings by viewModel.pillSettings.collectAsState()
+    val configuration = LocalConfiguration.current
+    val context = LocalContext.current
+    // The pill spans the whole display, not this window (which may be split-screen or freeform).
+    val (widthMax, heightMax) = remember(configuration) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = context.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+            val density = context.resources.displayMetrics.density
+            bounds.width() / density to bounds.height() / density / 2
+        } else configuration.screenWidthDp.toFloat() to configuration.screenHeightDp / 2f
+    }
+    // Android honours at most 200dp of back-gesture exclusion per edge.
+    val pillHeightMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) heightMax else minOf(heightMax, 200f)
+    // On side edges width is the pill's thickness; on the bottom edge it is its length.
+    val pillWidthMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) widthMax else PILL_SIDE_MAX_WIDTH_DP
 
+    Text(stringResource(R.string.pill_position_label), style = MaterialTheme.typography.bodyMedium)
+    Spacer(modifier = Modifier.height(4.dp))
+    val edgeBottomLabel = stringResource(R.string.pill_edge_bottom)
+    val edgeLeftLabel = stringResource(R.string.pill_edge_left)
+    val edgeRightLabel = stringResource(R.string.pill_edge_right)
+    val edgeBothLabel = stringResource(R.string.pill_edge_both)
+    GradientDropdownField(
+        icon = Icons.Filled.DragIndicator,
+        selectedLabel = when (pillSettings.edgePosition) {
+            PillEdgePosition.BOTTOM -> edgeBottomLabel
+            PillEdgePosition.LEFT   -> edgeLeftLabel
+            PillEdgePosition.RIGHT  -> edgeRightLabel
+            PillEdgePosition.BOTH   -> edgeBothLabel
+        },
+        options = listOf(
+            edgeBottomLabel to PillEdgePosition.BOTTOM,
+            edgeLeftLabel to PillEdgePosition.LEFT,
+            edgeRightLabel to PillEdgePosition.RIGHT,
+            edgeBothLabel to PillEdgePosition.BOTH
+        ),
+        optionIcon = { Icon(when (it) {
+            PillEdgePosition.BOTTOM -> Icons.Filled.South
+            PillEdgePosition.LEFT -> Icons.Filled.West
+            PillEdgePosition.RIGHT -> Icons.Filled.East
+            PillEdgePosition.BOTH -> Icons.Filled.SwapHoriz
+        }, contentDescription = null) },
+        isSelected = { it == pillSettings.edgePosition },
+        onSelect = { pos ->
+            val (w, h) = if (pos == PillEdgePosition.BOTTOM) 140f to 12f else 4f to 90f
+            viewModel.savePillSettings(pillSettings.copy(
+                edgePosition = pos, widthDp = w, heightDp = h,
+                positionYDp = if (pos == PillEdgePosition.BOTTOM) 2f else pillSettings.positionYDp
+            ))
+        }
+    )
+    if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) {
+        Spacer(modifier = Modifier.height(Spacing.md))
+        SettingsSlider(
+            label = stringResource(R.string.pill_position_from_bottom_label),
+            value = pillSettings.positionYDp,
+            valueRange = 0f..heightMax,
+            unit = "dp",
+            step = 1f,
+            onValueChange = { viewModel.savePillSettings(pillSettings.copy(positionYDp = it)) }
+        )
+        Spacer(modifier = Modifier.height(Spacing.md))
+        SettingsSlider(
+            label = stringResource(R.string.pill_position_along_edge_label),
+            value = pillSettings.positionXPct,
+            valueRange = 0f..100f,
+            unit = "%",
+            step = 1f,
+            displayTransform = { "${it.toInt()}%" },
+            onValueChange = { viewModel.savePillSettings(pillSettings.copy(positionXPct = it)) }
+        )
+    }
+    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM) {
+        Spacer(modifier = Modifier.height(Spacing.md))
+        SettingsSlider(
+            label = stringResource(R.string.pill_position_along_edge_label),
+            value = pillSettings.sidePositionPct,
+            valueRange = 0f..100f,
+            unit = "%",
+            step = 1f,
+            displayTransform = { "${it.toInt()}%" },
+            onValueChange = { viewModel.savePillSettings(pillSettings.copy(sidePositionPct = it)) }
+        )
+    }
+    Spacer(modifier = Modifier.height(Spacing.md))
+    PillPositionPreview(pillSettings.edgePosition, pillSettings.widthDp, pillSettings.heightDp, pillSettings.alpha, pillSettings.sidePositionPct, pillSettings.positionXPct, pillSettings.triggerOnWholeEdge, pillSettings.color)
+    Spacer(modifier = Modifier.height(Spacing.md))
+    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeUpAction == GestureAction.SHOW_DOCK) {
+        Text(
+            text = stringResource(R.string.pill_swipe_up_activate_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
+    }
+    Spacer(modifier = Modifier.height(Spacing.xl))
     SettingsSlider(
-        label = stringResource(R.string.dock_height_label),
-        value = taskbarSettings.heightDp,
-        valueRange = 40f..120f,
+        label = stringResource(R.string.pill_width_label),
+        value = pillSettings.widthDp.coerceAtMost(pillWidthMax),
+        valueRange = 2f..pillWidthMax,
         unit = "dp",
         step = 1f,
-        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(heightDp = it)) }
+        onValueChange = { viewModel.savePillSettings(pillSettings.copy(widthDp = it)) }
     )
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(Spacing.md))
     SettingsSlider(
-        label = stringResource(R.string.dock_pinned_icon_size_label),
-        value = taskbarSettings.pinnedIconSizeDp,
-        valueRange = 32f..120f,
+        label = stringResource(R.string.pill_height_label),
+        value = pillSettings.heightDp.coerceAtMost(pillHeightMax),
+        valueRange = 2f..pillHeightMax,
         unit = "dp",
         step = 1f,
-        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(pinnedIconSizeDp = it)) }
+        onValueChange = { viewModel.savePillSettings(pillSettings.copy(heightDp = it)) }
     )
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(Spacing.xl))
     SettingsSlider(
-        label = stringResource(R.string.dock_pinned_icon_padding_label),
-        value = taskbarSettings.pinnedIconPaddingDp,
-        valueRange = 2f..12f,
+        label = stringResource(R.string.pill_alpha_transparency_label),
+        value = pillSettings.alpha,
+        valueRange = 0f..1f,
+        unit = "%",
+        step = 0.01f,
+        displayTransform = { "${(it * 100).toInt()}%" },
+        editValueTransform = { (it * 100).roundToInt().toString() },
+        parseEditValue = { it.toFloatOrNull()?.div(100f) },
+        onValueChange = { viewModel.savePillSettings(pillSettings.copy(alpha = it)) }
+    )
+    Spacer(modifier = Modifier.height(Spacing.md))
+    PillColorPicker(
+        currentColor = pillSettings.color,
+        onColorSelected = { viewModel.savePillSettings(pillSettings.copy(color = it)) }
+    )
+}
+
+@Composable
+private fun PillGesturesSectionContent(viewModel: TaskbarViewModel) {
+    val pillSettings by viewModel.pillSettings.collectAsState()
+
+    if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) {
+        GestureActionDropdown(stringResource(R.string.pill_double_tap_action_label), Icons.Filled.TouchApp, pillSettings.doubleTapAction) {
+            viewModel.savePillSettings(pillSettings.copy(doubleTapAction = it))
+        }
+        GestureActionDropdown(stringResource(R.string.pill_swipe_up_action_label), Icons.Filled.SwipeUp, pillSettings.swipeUpAction, stringResource(R.string.pill_swipe_up_hint)) {
+            viewModel.savePillSettings(pillSettings.copy(swipeUpAction = it))
+        }
+    } else {
+        GestureActionDropdown(stringResource(R.string.pill_swipe_in_action_label), Icons.Filled.SwapHoriz, pillSettings.swipeInAction) {
+            viewModel.savePillSettings(pillSettings.copy(swipeInAction = it))
+        }
+        GestureActionDropdown(stringResource(R.string.pill_swipe_up_action_label), Icons.Filled.SwipeUp, pillSettings.swipeUpAction) {
+            viewModel.savePillSettings(pillSettings.copy(swipeUpAction = it))
+        }
+        GestureActionDropdown(stringResource(R.string.pill_swipe_down_action_label), Icons.Filled.Notifications, pillSettings.swipeDownAction) {
+            viewModel.savePillSettings(pillSettings.copy(swipeDownAction = it))
+        }
+        GestureActionDropdown(stringResource(R.string.pill_double_tap_action_label), Icons.Filled.TouchApp, pillSettings.doubleTapAction) {
+            viewModel.savePillSettings(pillSettings.copy(doubleTapAction = it))
+        }
+    }
+    // Hold-and-drag on a bottom pill collides with the system home/recents gesture.
+    val context = LocalContext.current
+    if (!(pillSettings.edgePosition == PillEdgePosition.BOTTOM && context.isGestureNavigation())) {
+        Text(stringResource(R.string.pill_hold_drag_label), style = MaterialTheme.typography.bodyMedium)
+        Spacer(modifier = Modifier.height(4.dp))
+        val holdDragDisabledLabel = stringResource(R.string.pill_swipe_down_action_disabled)
+        val holdDragBrightnessLabel = stringResource(R.string.pill_hold_drag_brightness)
+        val holdDragVolumeLabel = stringResource(R.string.pill_hold_drag_volume)
+        GradientDropdownField(
+            icon = Icons.Filled.BrightnessMedium,
+            selectedLabel = when (pillSettings.holdDragAction) {
+                PillHoldDragAction.BRIGHTNESS -> holdDragBrightnessLabel
+                PillHoldDragAction.VOLUME     -> holdDragVolumeLabel
+                PillHoldDragAction.DISABLED   -> holdDragDisabledLabel
+            },
+            options = listOf(
+                holdDragDisabledLabel to PillHoldDragAction.DISABLED,
+                holdDragBrightnessLabel to PillHoldDragAction.BRIGHTNESS,
+                holdDragVolumeLabel to PillHoldDragAction.VOLUME
+            ),
+            optionIcon = { Icon(when (it) {
+                PillHoldDragAction.DISABLED -> Icons.Filled.Block
+                PillHoldDragAction.BRIGHTNESS -> Icons.Filled.BrightnessMedium
+                PillHoldDragAction.VOLUME -> Icons.AutoMirrored.Filled.VolumeUp
+            }, contentDescription = null) },
+            isSelected = { it == pillSettings.holdDragAction },
+            onSelect = { action ->
+                viewModel.savePillSettings(pillSettings.copy(holdDragAction = action))
+            }
+        )
+        Text(
+            text = stringResource(R.string.pill_hold_drag_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(Spacing.md))
+    }
+    Spacer(modifier = Modifier.height(Spacing.md))
+    SettingsSlider(
+        label = stringResource(R.string.pill_trigger_area_label),
+        value = pillSettings.triggerAreaDp,
+        valueRange = 8f..40f,
         unit = "dp",
         step = 1f,
-        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(pinnedIconPaddingDp = it)) }
+        onValueChange = { viewModel.savePillSettings(pillSettings.copy(triggerAreaDp = it)) }
     )
-    Spacer(modifier = Modifier.height(10.dp))
+    Text(
+        stringResource(R.string.pill_trigger_area_desc),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    Spacer(modifier = Modifier.height(Spacing.md))
     SettingsSlider(
-        label = stringResource(R.string.dock_quick_controls_size_label),
-        value = taskbarSettings.quickControlSizeDp,
-        valueRange = 32f..120f,
+        label = stringResource(R.string.pill_swipe_sensitivity_label),
+        value = pillSettings.swipeThresholdDp,
+        valueRange = 4f..40f,
         unit = "dp",
         step = 1f,
-        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(quickControlSizeDp = it)) }
+        onValueChange = { viewModel.savePillSettings(pillSettings.copy(swipeThresholdDp = it)) }
     )
-    Spacer(modifier = Modifier.height(10.dp))
-    SettingsSlider(
-        label = stringResource(R.string.dock_corner_radius_label),
-        value = taskbarSettings.cornerRadiusDp,
-        valueRange = 0f..32f,
-        unit = "dp",
-        step = 1f,
-        onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(cornerRadiusDp = it)) }
+    Text(
+        stringResource(R.string.pill_swipe_sensitivity_desc),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
     )
+    if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeInAction == GestureAction.DISABLED) {
+        Spacer(modifier = Modifier.height(Spacing.md))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
+                Text(stringResource(R.string.pill_restrict_trigger_title), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    stringResource(R.string.pill_restrict_trigger_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            GlassSwitch(
+                checked = pillSettings.restrictTriggerToPill,
+                onCheckedChange = { viewModel.savePillSettings(pillSettings.copy(restrictTriggerToPill = it)) }
+            )
+        }
+    }
 }
 
 @Composable
@@ -828,6 +832,7 @@ private fun GestureActionDropdown(
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     selected: GestureAction,
+    hint: String? = null,
     onSelect: (GestureAction) -> Unit
 ) {
     val options = listOf(
@@ -842,7 +847,6 @@ private fun GestureActionDropdown(
         stringResource(R.string.pill_swipe_down_action_lock_screen) to GestureAction.LOCK_SCREEN,
         stringResource(R.string.pill_swipe_down_action_disabled) to GestureAction.DISABLED
     )
-    Spacer(modifier = Modifier.height(8.dp))
     Text(label, style = MaterialTheme.typography.bodyMedium)
     Spacer(modifier = Modifier.height(4.dp))
     GradientDropdownField(
@@ -864,6 +868,10 @@ private fun GestureActionDropdown(
             GestureAction.DISABLED -> Icons.Filled.Block
         }, contentDescription = null) }
     )
+    if (hint != null) {
+        Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    Spacer(modifier = Modifier.height(Spacing.md))
 }
 
 @Composable
@@ -956,6 +964,7 @@ internal fun ExpandableSection(
     title: String,
     expanded: Boolean,
     onToggle: () -> Unit,
+    summary: String? = null,
     content: @Composable () -> Unit
 ) {
     Card(
@@ -976,11 +985,20 @@ internal fun ExpandableSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    if (summary != null) {
+                        Text(
+                            text = summary,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
                 Icon(
                     imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                     contentDescription = if (expanded) stringResource(R.string.pill_section_collapse_content_description) else stringResource(R.string.pill_section_expand_content_description),

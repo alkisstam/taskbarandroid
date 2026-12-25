@@ -379,7 +379,7 @@ Smooth glass capsules with a lit top edge.
 ### Cards
 - **Settings card:** Card fill, 22dp corners, 16dp padding, 12dp between items, and an accent title at the top. It gets a rim in Transparent and no border in Solid.
 - **Setting row:** the text column takes the free width and keeps 8dp from the switch, so long labels wrap instead of pushing it off screen.
-- **Expandable card:** the same card with a chevron, opening vertically.
+- **Expandable card:** the same card with a chevron, opening vertically. On the Design tab a line under the title names the main settings inside, so people can find one without opening every card. Inside, settings sit 12dp apart and groups 24dp apart, and a setting that changes others comes before them.
 - **Clip card:** 16dp corners and 12dp padding. The Card fill drops to 50% on glass.
 
 ### Dialogs
