@@ -1,5 +1,8 @@
 Modifié
+• L'onglet Design est réorganisé pour trouver plus vite les réglages
+• Les petits textes sont un peu plus grands et plus lisibles
 • Les boutons, interrupteurs, curseurs et menus des réglages adoptent le style verre
 • Les fenêtres de dialogue ont des bords plus nets et ressortent mieux en mode sombre
 Corrigé
 • Le texte dans la couleur d'accent du fond d'écran est plus lisible en mode clair et sombre
+• Les interrupteurs ne sortent plus de l'écran avec un texte agrandi

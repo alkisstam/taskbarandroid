@@ -1,5 +1,8 @@
 Değişenler
+• Tasarım sekmesi yeniden düzenlendi, ayarları bulmak daha kolay
+• Küçük metinler biraz daha büyük ve daha okunaklı
 • Ayarlardaki düğmeler, anahtarlar, kaydırıcılar ve menüler artık cam görünüme uyuyor
 • İletişim kutularının kenarları daha belirgin ve koyu modda daha iyi seçiliyor
 Düzeltilenler
 • Duvar kağıdının vurgu rengindeki metinler açık ve koyu modda daha kolay okunuyor
+• Büyük metinde anahtarlar artık ekranın dışına taşmıyor

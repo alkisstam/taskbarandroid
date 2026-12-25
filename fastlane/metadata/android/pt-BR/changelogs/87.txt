@@ -1,5 +1,8 @@
 Alterado
+• A aba Design foi reorganizada para facilitar encontrar as configurações
+• Textos pequenos estão um pouco maiores e mais legíveis
 • Botões, chaves, controles deslizantes e menus das configurações agora seguem o visual de vidro
 • As caixas de diálogo têm bordas mais nítidas e se destacam melhor no modo escuro
 Corrigido
 • O texto na cor de destaque do papel de parede está mais legível nos modos claro e escuro
+• As chaves não saem mais da tela com texto grande

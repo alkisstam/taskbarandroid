@@ -1,5 +1,8 @@
 Modificato
+• La scheda Design è riorganizzata per trovare prima le impostazioni
+• I testi piccoli sono un po' più grandi e leggibili
 • Pulsanti, interruttori, cursori e menu delle impostazioni ora seguono l'aspetto vetro
 • Le finestre di dialogo hanno bordi più netti e risaltano meglio in modalità scura
 Corretto
 • Il testo nel colore principale dello sfondo è più leggibile in modalità chiara e scura
+• Gli interruttori non escono più dallo schermo con il testo grande

@@ -1,5 +1,8 @@
 Cambios
+• La pestaña Diseño está reorganizada para encontrar los ajustes más fácil
+• El texto pequeño es un poco más grande y se lee mejor
 • Los botones, interruptores, controles deslizantes y menús de los ajustes ahora siguen el aspecto de cristal
 • Los diálogos tienen bordes más definidos y destacan mejor en modo oscuro
 Correcciones
 • El texto con el color de acento del fondo de pantalla se lee mejor en modo claro y oscuro
+• Los interruptores ya no quedan fuera de la pantalla con texto grande

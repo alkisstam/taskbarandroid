@@ -1,5 +1,8 @@
 Diubah
+• Tab Desain ditata ulang sehingga setelan lebih mudah ditemukan
+• Teks kecil sedikit lebih besar dan lebih mudah dibaca
 • Tombol, sakelar, penggeser, dan menu di setelan kini mengikuti tampilan kaca
 • Tepi dialog lebih jelas sehingga lebih menonjol dalam mode gelap
 Diperbaiki
 • Teks dengan warna aksen wallpaper lebih mudah dibaca dalam mode terang dan gelap
+• Sakelar tidak lagi keluar dari layar saat teks besar

@@ -236,9 +236,12 @@ val whatsNewReleases = listOf(
         versionName = "1.5.32",
         versionCode = 87,
         highlights = listOf(
+            "The Design tab is regrouped, and each section lists its main settings, so they are easier to find",
+            "Small text is slightly larger and easier to read",
             "Buttons, switches, sliders and menus in settings now match the glass look",
             "Dialogs have clearer edges, so they stand out in dark mode",
-            "Text in your wallpaper's accent color is easier to read in light and dark mode"
+            "Text in your wallpaper's accent color is easier to read in light and dark mode",
+            "Switches no longer slip off screen with large text or longer languages"
         )
     )
 )
