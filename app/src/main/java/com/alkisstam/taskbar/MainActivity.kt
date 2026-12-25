@@ -25,11 +25,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Text
 import com.alkisstam.taskbar.ui.common.GlassTextButton
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
-import com.alkisstam.taskbar.ui.theme.glassSheen
 import androidx.compose.ui.res.stringResource
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.pm.PackageInfoCompat
@@ -43,6 +41,7 @@ import com.alkisstam.taskbar.ui.onboarding.OnboardingScreen
 import com.alkisstam.taskbar.ui.settings.SettingsScreen
 import com.alkisstam.taskbar.ui.common.LocalHapticEnabled
 import com.alkisstam.taskbar.ui.theme.TaskBarTheme
+import com.alkisstam.taskbar.ui.theme.dialogEdge
 import com.alkisstam.taskbar.ui.whatsnew.WhatsNewDialog
 import com.alkisstam.taskbar.ui.whatsnew.whatsNewReleases
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
@@ -210,7 +209,7 @@ class MainActivity : AppCompatActivity() {
                 if (showUpdatePrompt) {
                     AlertDialog(
                         onDismissRequest = { showUpdatePrompt = false },
-                        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+                        modifier = Modifier.dialogEdge(),
                         text = { Text(stringResource(R.string.update_downloaded_message)) },
                         confirmButton = {
                             GlassTextButton(onClick = {

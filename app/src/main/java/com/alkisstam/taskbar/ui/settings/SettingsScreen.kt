@@ -101,7 +101,6 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -189,6 +188,7 @@ import com.alkisstam.taskbar.ui.common.GlassTextButton
 import com.alkisstam.taskbar.ui.theme.TelegramBlue
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.dialogEdge
 import androidx.compose.material3.ripple
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -660,7 +660,7 @@ private fun GeneralTab(
         if (showResetDialog) {
             AlertDialog(
                 onDismissRequest = { showResetDialog = false },
-                modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+                modifier = Modifier.dialogEdge(),
                 title = { Text(stringResource(R.string.settings_reset_dialog_title)) },
                 text = { Text(stringResource(R.string.settings_reset_dialog_message)) },
                 confirmButton = {
@@ -1493,7 +1493,7 @@ private fun AppGroupDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+        modifier = Modifier.dialogEdge(),
         title = {
             Text(stringResource(if (isNew) R.string.app_group_dialog_new_title else R.string.app_group_dialog_edit_title))
         },
@@ -1847,7 +1847,7 @@ private fun AppPickerDialog(
     if (!lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) return
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+        modifier = Modifier.dialogEdge(),
         title = { Text(title) },
         text = { AppPickerGrid(apps = apps, selected = selected, iconShape = iconShape, showSearch = true, onToggle = onToggle) },
         confirmButton = { GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_hide_apps_done_button)) } }

@@ -44,7 +44,6 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -75,10 +74,9 @@ import kotlinx.coroutines.launch
 import com.alkisstam.taskbar.ui.common.GlassButton
 import com.alkisstam.taskbar.ui.common.GlassOutlinedButton
 import com.alkisstam.taskbar.ui.common.GlassTextButton
-import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.glassRim
-import com.alkisstam.taskbar.ui.theme.glassSheen
+import com.alkisstam.taskbar.ui.theme.dialogEdge
 
 @Composable
 fun OnboardingScreen(
@@ -332,7 +330,7 @@ private fun HandlePositionPage(
     if (showBottomPositionDialog) {
         AlertDialog(
             onDismissRequest = { showBottomPositionDialog = false },
-            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+            modifier = Modifier.dialogEdge(),
             title = {
                 Text(
                     stringResource(R.string.onboarding_bottom_position_title),
@@ -620,7 +618,7 @@ private fun OptionalPermissionsPage(
     if (showAccessibilityDialog) {
         AlertDialog(
             onDismissRequest = { showAccessibilityDialog = false },
-            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+            modifier = Modifier.dialogEdge(),
             title = {
                 Text(
                     stringResource(R.string.onboarding_accessibility_dialog_title),
@@ -653,7 +651,7 @@ private fun OptionalPermissionsPage(
     if (showBatteryDialog) {
         AlertDialog(
             onDismissRequest = { showBatteryDialog = false },
-            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+            modifier = Modifier.dialogEdge(),
             title = {
                 Text(
                     stringResource(R.string.onboarding_battery_optimization_title),

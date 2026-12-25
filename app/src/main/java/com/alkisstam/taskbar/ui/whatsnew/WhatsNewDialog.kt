@@ -4,12 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import com.alkisstam.taskbar.ui.common.GlassTextButton
-import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
-import com.alkisstam.taskbar.ui.theme.glassSheen
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -17,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.R
 import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.dialogEdge
 
 data class WhatsNewRelease(
     val versionName: String,
@@ -245,7 +243,7 @@ fun WhatsNewDialog(releases: List<WhatsNewRelease>, onDismiss: () -> Unit) {
     }
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
+        modifier = Modifier.dialogEdge(),
         title = { Text(title) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {

@@ -24,6 +24,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -158,6 +159,15 @@ fun Modifier.glassSheen(enabled: Boolean, shape: Shape): Modifier {
             style = Stroke(width = 2.dp.toPx())
         )
     }
+}
+
+// In dark mode a dialog is nearly the same color as the dimmed cards behind it, so it always
+// needs an edge: the glass rim, or a plain outline in solid mode.
+@Composable
+fun Modifier.dialogEdge(): Modifier {
+    val shape = AlertDialogDefaults.shape
+    return if (LocalGlassSurface.current) glassSheen(true, shape)
+    else border(1.dp, MaterialTheme.colorScheme.outline, shape)
 }
 
 private fun GlassColors.rimBrush() = Brush.linearGradient(0f to rimBright, 0.5f to rimDim, 1f to rimSoft)
