@@ -801,7 +801,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_pill_auto_hide_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_pill_auto_hide_desc),
@@ -819,7 +819,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_pill_centered_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_pill_centered_desc),
@@ -837,7 +837,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_autohide_fullscreen_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_autohide_fullscreen_desc),
@@ -855,7 +855,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_autohide_landscape_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_autohide_landscape_desc),
@@ -873,7 +873,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_disable_lockscreen_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_disable_lockscreen_desc),
@@ -891,7 +891,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_vibrate_feedback_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_vibrate_feedback_desc),
@@ -919,7 +919,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_floating_windows_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_floating_windows_desc),
@@ -937,7 +937,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_floating_on_tap_dock_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_floating_on_tap_dock_desc),
@@ -956,7 +956,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_floating_on_tap_drawer_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_floating_on_tap_drawer_desc),
@@ -994,7 +994,7 @@ internal fun MusicPanelSettingsCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_show_music_panel_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_show_music_panel_desc),
@@ -1013,7 +1013,7 @@ internal fun MusicPanelSettingsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                     Text(stringResource(R.string.settings_always_show_panel_title), style = MaterialTheme.typography.bodyLarge)
                     Text(
                         stringResource(R.string.settings_always_show_panel_desc),
@@ -1031,7 +1031,7 @@ internal fun MusicPanelSettingsCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                     Text(stringResource(R.string.settings_hide_music_icon_title), style = MaterialTheme.typography.bodyLarge)
                     Text(
                         stringResource(R.string.settings_hide_music_icon_desc),
@@ -1082,7 +1082,7 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_fuzzy_search_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_fuzzy_search_desc),
@@ -1100,7 +1100,7 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                 Text(stringResource(R.string.settings_show_recent_apps_title), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     stringResource(R.string.settings_show_recent_apps_desc),
@@ -1262,7 +1262,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                         Text(stringResource(R.string.settings_show_recent_apps_panel_title), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.settings_show_recent_apps_panel_desc),
@@ -1290,7 +1290,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
                         Text(stringResource(R.string.settings_hide_app_menu_title), style = MaterialTheme.typography.bodyLarge)
                         Text(
                             stringResource(R.string.settings_hide_app_menu_desc),
@@ -1587,7 +1587,7 @@ private fun AppGroupDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(stringResource(R.string.app_group_enabled_label), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.app_group_enabled_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     GlassSwitch(
                         checked = draft.enabled,
                         onCheckedChange = { draft = draft.copy(enabled = it) }
@@ -1967,7 +1967,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(stringResource(R.string.settings_show_control_labels_title), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.settings_show_control_labels_title), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
             GlassSwitch(
                 checked = taskbarSettings.showControlLabels,
                 onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(showControlLabels = it)) },
@@ -2376,7 +2376,7 @@ private fun PermissionStatusRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
             Text(name, style = MaterialTheme.typography.bodyLarge)
             Text(
                 description,
@@ -2419,13 +2419,14 @@ internal fun SettingsCard(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         border = glassRim()
     ) {
         Column(
             modifier = Modifier.padding(Spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm)
+            verticalArrangement = Arrangement.spacedBy(Spacing.md)
         ) {
             Text(
                 text = title,

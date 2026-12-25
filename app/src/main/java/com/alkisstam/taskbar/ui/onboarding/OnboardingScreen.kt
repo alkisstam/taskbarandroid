@@ -399,14 +399,14 @@ private fun HandlePositionPage(
                         onClick = onClick,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(label.uppercase(), style = MaterialTheme.typography.labelLarge)
+                        Text(label)
                     }
                 } else {
                     GlassOutlinedButton(
                         onClick = onClick,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(label.uppercase(), style = MaterialTheme.typography.labelLarge)
+                        Text(label)
                     }
                 }
             }
@@ -809,7 +809,8 @@ private fun PermissionCard(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         border = glassRim()
     ) {

@@ -66,7 +66,7 @@ typography:
   title-small:
     fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "14px"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: "20px"
     letterSpacing: "0.1px"
   body-large:
@@ -74,7 +74,7 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: "24px"
-    letterSpacing: "0.5px"
+    letterSpacing: "0.15px"
   body-medium:
     fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "14px"
@@ -83,10 +83,10 @@ typography:
     letterSpacing: "0.2px"
   body-small:
     fontFamily: "Roboto, system-ui, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 400
-    lineHeight: "16px"
-    letterSpacing: "0.4px"
+    lineHeight: "18px"
+    letterSpacing: "0.2px"
   label-large:
     fontFamily: "Roboto, system-ui, sans-serif"
     fontSize: "14px"
@@ -95,16 +95,16 @@ typography:
     letterSpacing: "0.1px"
   label-medium:
     fontFamily: "Roboto, system-ui, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 600
-    lineHeight: "16px"
-    letterSpacing: "0.5px"
+    lineHeight: "18px"
+    letterSpacing: "0.2px"
   label-small:
     fontFamily: "Roboto, system-ui, sans-serif"
-    fontSize: "11px"
+    fontSize: "12px"
     fontWeight: 500
     lineHeight: "16px"
-    letterSpacing: "0.5px"
+    letterSpacing: "0.1px"
 rounded:
   extra-small: "8px"
   small: "12px"
@@ -160,7 +160,7 @@ components:
     height: "40px"
   settings-card:
     backgroundColor: "{colors.surface-variant}"
-    textColor: "{colors.on-surface-variant}"
+    textColor: "{colors.on-surface}"
     rounded: "{rounded.large}"
     padding: "16px"
   dialog:
@@ -262,25 +262,29 @@ Users can tint the dock and panels with a preset (Cream, Sand, Blush, Sky, Mint,
 
 **Display, Body and Label Font:** the system font (Roboto on most phones, or the manufacturer's own).
 
-Text uses the Material 3 type scale with one change: large and medium titles and medium labels are SemiBold, because regular weights wash out on glass.
+Text uses the Material 3 type scale with two changes. Titles and medium labels are SemiBold, because regular weights wash out on glass. Small text runs a step larger than Material's (13 and 12sp instead of 12 and 11), with tighter tracking so labels in narrow tiles stay about as wide.
 
 ### Hierarchy
 - **Display** (400, 36sp, 44sp line): the calculator's running total only.
 - **Headline** (400, 28sp, 36sp line): onboarding page titles.
 - **Title Large** (600, 22sp, 28sp line): the settings top bar, onboarding dialog titles and calculator keys.
 - **Title Medium** (600, 16sp, 24sp line): settings card titles, in the accent color.
-- **Title Small** (500, 14sp, 20sp line): sub-headings inside cards, permission names, and the track name in the music panel.
+- **Title Small** (600, 14sp, 20sp line): sub-headings inside cards, permission names, and the track name in the music panel.
 - **Body Large** (400, 16sp, 24sp line): row labels, search text and dropdown values.
 - **Body Medium** (400, 14sp, 20sp line): slider labels and values, and standard text.
-- **Body Small** (400, 12sp, 16sp line): descriptions and supporting text.
+- **Body Small** (400, 13sp, 18sp line): descriptions and supporting text, in Quiet Ink. Breaks lines by paragraph, not greedily.
 - **Label Large** (500, 14sp, 20sp line): button text.
-- **Label Medium** (600, 12sp, 16sp line): the selected tab and connected option labels.
-- **Label Small** (500, 11sp, 16sp line): the dock's time, date and battery line, tile labels and timestamps.
+- **Label Medium** (600, 13sp, 18sp line): the selected tab and connected option labels.
+- **Label Small** (500, 12sp, 16sp line): the dock's time, date and battery line, tile labels and timestamps.
 
 ### Named Rules
-**The Firm Title Rule.** Title Large, Title Medium and Label Medium stay SemiBold. Never lighten them; they sit on glass.
+**The Firm Title Rule.** Title Large, Title Medium, Title Small and Label Medium stay SemiBold. Never lighten them; they sit on glass.
 
-**The Role, Not Size Rule.** Pick a type role; never set a size on a screen. The only exception is `TileBadgeTextStyle` (8sp), the small badge on a tile.
+**The Role, Not Size Rule.** Pick a type role; never set a size on a screen. The only exception is `TileBadgeTextStyle` (10sp), the small badge on a tile.
+
+**The Ink Then Quiet Ink Rule.** A setting's name is Ink and its description is Quiet Ink. Never give both the same color.
+
+**The Sentence Case Rule.** Button and option labels use sentence or title case. Never transform text to capitals in code.
 
 ## Layout
 
@@ -373,7 +377,8 @@ Smooth glass capsules with a lit top edge.
 - **Filter chips:** 22dp corners, no border. Resting chips use the Card fill at 50% on glass; selected chips use Soft Accent.
 
 ### Cards
-- **Settings card:** Card fill, 22dp corners, 16dp padding, 8dp between items, and an accent title at the top. It gets a rim in Transparent and no border in Solid.
+- **Settings card:** Card fill, 22dp corners, 16dp padding, 12dp between items, and an accent title at the top. It gets a rim in Transparent and no border in Solid.
+- **Setting row:** the text column takes the free width and keeps 8dp from the switch, so long labels wrap instead of pushing it off screen.
 - **Expandable card:** the same card with a chevron, opening vertically.
 - **Clip card:** 16dp corners and 12dp padding. The Card fill drops to 50% on glass.
 
