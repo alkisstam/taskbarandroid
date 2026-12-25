@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -99,9 +101,9 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -118,11 +120,10 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -176,7 +177,15 @@ import com.alkisstam.taskbar.ui.theme.glassLensSupported
 import com.alkisstam.taskbar.ui.theme.rememberGlassSource
 import com.alkisstam.taskbar.ui.theme.glassSource
 import com.alkisstam.taskbar.ui.theme.glassSheen
+import com.alkisstam.taskbar.ui.theme.glassFill
+import com.alkisstam.taskbar.ui.theme.glassGloss
+import com.alkisstam.taskbar.ui.theme.glassRim
 import com.alkisstam.taskbar.ui.theme.GlassLens
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.common.GlassButton
+import com.alkisstam.taskbar.ui.common.GlassOutlinedButton
+import com.alkisstam.taskbar.ui.common.GlassSwitch
+import com.alkisstam.taskbar.ui.common.GlassTextButton
 import com.alkisstam.taskbar.ui.theme.TelegramBlue
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.Elevation
@@ -299,11 +308,17 @@ fun SettingsScreen(
                     tabs.forEachIndexed { index, title ->
                         val selected = pagerState.currentPage == index
                         if (selected && compact) {
-                            FilledTonalIconButton(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } }) {
+                            OutlinedIconButton(
+                                onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                shape = CircleShape,
+                                colors = IconButtonDefaults.filledTonalIconButtonColors(),
+                                border = glassRim()
+                            ) {
                                 Icon(imageVector = tabIcons[index], contentDescription = title, modifier = Modifier.size(22.dp))
                             }
                         } else if (selected) {
                             androidx.compose.material3.Surface(onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
+                                modifier = if (glassBar) Modifier.heightIn(min = 48.dp).glassGloss(CircleShape) else Modifier,
                                 shape = CircleShape,
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
@@ -398,7 +413,7 @@ private fun GeneralTab(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Button(onClick = onRequestOverlayPermission) {
+                GlassButton(onClick = onRequestOverlayPermission) {
                     Text(stringResource(R.string.settings_grant_permission_button))
                 }
             } else {
@@ -419,18 +434,16 @@ private fun GeneralTab(
                 }
                 val toggleButton: @Composable () -> Unit = {
                     if (overlayEnabled) {
-                        OutlinedButton(
+                        GlassOutlinedButton(
                             onClick = viewModel::stopOverlay,
-                            colors = ButtonDefaults.outlinedButtonColors(
-                                contentColor = MaterialTheme.colorScheme.error
-                            )
+                            contentColor = MaterialTheme.colorScheme.error
                         ) {
                             Icon(Icons.Filled.PowerSettingsNew, contentDescription = null)
                             Spacer(modifier = Modifier.padding(horizontal = Spacing.xs))
                             Text(stringResource(R.string.settings_stop_button))
                         }
                     } else {
-                        Button(onClick = viewModel::startOverlay) {
+                        GlassButton(onClick = viewModel::startOverlay) {
                             Icon(Icons.Filled.PowerSettingsNew, contentDescription = null)
                             Spacer(modifier = Modifier.padding(horizontal = Spacing.xs))
                             Text(stringResource(R.string.settings_start_button))
@@ -464,19 +477,25 @@ private fun GeneralTab(
                                 text = stringResource(R.string.settings_a11y_notice_text),
                                 style = MaterialTheme.typography.bodyMedium
                             )
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.End
+                            val buttonGap = if (LocalGlassSurface.current) Spacing.sm else 0.dp
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = buttonGap),
+                                verticalArrangement = Arrangement.spacedBy(buttonGap),
+                                horizontalArrangement = Arrangement.spacedBy(buttonGap, Alignment.End)
                             ) {
-                                TextButton(
+                                GlassTextButton(
                                     onClick = viewModel::hideA11yNoticeForever,
-                                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    // The control fill is made for neutral cards; this one is tinted.
+                                    fill = Color.Transparent
                                 ) {
                                     Text(stringResource(R.string.settings_a11y_notice_dont_show))
                                 }
-                                TextButton(
+                                GlassTextButton(
                                     onClick = viewModel::dismissA11yNotice,
-                                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onTertiaryContainer)
+                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    // The control fill is made for neutral cards; this one is tinted.
+                                    fill = Color.Transparent
                                 ) {
                                     Text(stringResource(R.string.settings_a11y_notice_understand))
                                 }
@@ -519,7 +538,7 @@ private fun GeneralTab(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Button(
+                GlassButton(
                     onClick = onRequestAccessibilityPermission,
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -607,7 +626,7 @@ private fun GeneralTab(
         }
 
         SettingsCard(title = stringResource(R.string.settings_backup_restore_title)) {
-            OutlinedButton(
+            GlassOutlinedButton(
                 onClick = { backupLauncher.launch("taskbar_backup.json") },
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -616,7 +635,7 @@ private fun GeneralTab(
                 Text(stringResource(R.string.settings_backup_button))
             }
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedButton(
+            GlassOutlinedButton(
                 onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -628,12 +647,10 @@ private fun GeneralTab(
 
         var showResetDialog by rememberSaveable { mutableStateOf(false) }
         SettingsCard(title = stringResource(R.string.settings_reset_card_title)) {
-            OutlinedButton(
+            GlassOutlinedButton(
                 onClick = { showResetDialog = true },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
-                )
+                contentColor = MaterialTheme.colorScheme.error
             ) {
                 Icon(Icons.Filled.Refresh, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -643,10 +660,11 @@ private fun GeneralTab(
         if (showResetDialog) {
             AlertDialog(
                 onDismissRequest = { showResetDialog = false },
+                modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
                 title = { Text(stringResource(R.string.settings_reset_dialog_title)) },
                 text = { Text(stringResource(R.string.settings_reset_dialog_message)) },
                 confirmButton = {
-                    TextButton(onClick = {
+                    GlassTextButton(onClick = {
                         viewModel.resetAllSettings()
                         showResetDialog = false
                     }) {
@@ -654,7 +672,7 @@ private fun GeneralTab(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { showResetDialog = false }) {
+                    GlassTextButton(onClick = { showResetDialog = false }) {
                         Text(stringResource(R.string.settings_reset_dialog_cancel_button))
                     }
                 }
@@ -687,7 +705,8 @@ private fun ContactCard() {
                             listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary)
                         ),
                         CircleShape
-                    ),
+                    )
+                    .glassGloss(CircleShape),
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onPrimary),
                 contentPadding = PaddingValues(vertical = 14.dp)
@@ -702,7 +721,7 @@ private fun ContactCard() {
             Spacer(modifier = Modifier.width(8.dp))
             FilledIconButton(
                 onClick = { openUrl(context, "https://t.me/floatingdock") },
-                modifier = Modifier.size(56.dp),
+                modifier = Modifier.size(56.dp).glassGloss(CircleShape),
                 shape = CircleShape,
                 colors = IconButtonDefaults.filledIconButtonColors(containerColor = TelegramBlue, contentColor = Color.White)
             ) {
@@ -738,13 +757,13 @@ private fun AboutCard() {
             style = MaterialTheme.typography.bodyLarge
         )
         Spacer(modifier = Modifier.height(12.dp))
-        OutlinedButton(onClick = { showAboutWhatsNew = true }, modifier = Modifier.fillMaxWidth()) {
+        GlassOutlinedButton(onClick = { showAboutWhatsNew = true }, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.NewReleases, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.whats_new_dialog_title))
         }
         Spacer(modifier = Modifier.height(8.dp))
-        OutlinedButton(
+        GlassOutlinedButton(
             onClick = { openLink("https://alkisstam.github.io/taskbarandroid/privacy-policy.html") },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -753,7 +772,7 @@ private fun AboutCard() {
             Text(stringResource(R.string.settings_about_privacy))
         }
         Spacer(modifier = Modifier.height(8.dp))
-        OutlinedButton(
+        GlassOutlinedButton(
             onClick = { openLink("https://alkisstam.github.io/taskbarandroid/terms.html") },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -790,7 +809,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = iconsPillAutoHide,
                 onCheckedChange = { viewModel.setIconsPillAutoHide(it) }
             )
@@ -808,7 +827,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = iconsPillCentered,
                 onCheckedChange = { viewModel.setIconsPillCentered(it) }
             )
@@ -826,7 +845,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = autoHideInFullscreen,
                 onCheckedChange = { viewModel.setAutoHideInFullscreen(it) }
             )
@@ -844,7 +863,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = autoHideInLandscape,
                 onCheckedChange = { viewModel.setAutoHideInLandscape(it) }
             )
@@ -862,7 +881,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = disableOnLockscreen,
                 onCheckedChange = { viewModel.setDisableOnLockscreen(it) }
             )
@@ -880,7 +899,7 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = hapticFeedbackEnabled,
                 onCheckedChange = { viewModel.setHapticFeedbackEnabled(it) }
             )
@@ -908,7 +927,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = floatingWindowsEnabled,
                 onCheckedChange = { viewModel.setFloatingWindowsEnabled(it) }
             )
@@ -926,7 +945,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = floatingOnTapDock,
                 enabled = floatingWindowsEnabled,
                 onCheckedChange = { viewModel.setFloatingOnTapDock(it) }
@@ -945,7 +964,7 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = floatingOnTapDrawer,
                 enabled = floatingWindowsEnabled,
                 onCheckedChange = { viewModel.setFloatingOnTapDrawer(it) }
@@ -983,7 +1002,7 @@ internal fun MusicPanelSettingsCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = musicPanelEnabled,
                 onCheckedChange = { viewModel.setMusicPanelEnabled(it) }
             )
@@ -1002,7 +1021,7 @@ internal fun MusicPanelSettingsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Switch(
+                GlassSwitch(
                     checked = alwaysShowMusicPanel,
                     onCheckedChange = { viewModel.setAlwaysShowMusicPanel(it) }
                 )
@@ -1020,7 +1039,7 @@ internal fun MusicPanelSettingsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Switch(
+                GlassSwitch(
                     checked = musicIconHidden,
                     onCheckedChange = { viewModel.setMusicIconHidden(it) }
                 )
@@ -1034,7 +1053,7 @@ internal fun MusicPanelSettingsCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedButton(
+            GlassOutlinedButton(
                 onClick = {
                     try {
                         context.startActivity(
@@ -1071,7 +1090,7 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = fuzzySearchEnabled,
                 onCheckedChange = { viewModel.setFuzzySearchEnabled(it) }
             )
@@ -1089,7 +1108,7 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = showRecentApps,
                 onCheckedChange = { viewModel.setShowRecentApps(it) }
             )
@@ -1176,7 +1195,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         }
         if (appGroups.size < MAX_APP_GROUPS) {
             item(key = "add_panel") {
-                OutlinedButton(
+                GlassOutlinedButton(
                     onClick = {
                         editingGroupId = java.util.UUID.randomUUID().toString()
                     },
@@ -1211,7 +1230,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                                 )
                                 CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
                                     onClick = { viewModel.unhideApp(app.packageName) },
-                                    modifier = Modifier.align(Alignment.TopEnd).size(16.dp),
+                                    modifier = Modifier.align(Alignment.TopEnd).size(16.dp).glassGloss(CircleShape),
                                     shape = CircleShape,
                                     color = MaterialTheme.colorScheme.secondary
                                 ) { Box(contentAlignment = Alignment.Center) {
@@ -1251,7 +1270,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(
+                    GlassSwitch(
                         checked = showRecentAppsRow,
                         onCheckedChange = { viewModel.setShowRecentAppsRow(it) }
                     )
@@ -1279,7 +1298,7 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(
+                    GlassSwitch(
                         checked = taskbarSettings.hideAppMenuButton,
                         onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideAppMenuButton = it)) }
                     )
@@ -1297,7 +1316,7 @@ private fun AddAppTile(onClick: () -> Unit) {
     ) {
         FilledTonalIconButton(
             onClick = onClick,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(48.dp).glassGloss(CircleShape),
             shape = CircleShape
         ) {
             Icon(
@@ -1341,7 +1360,7 @@ internal fun PinnedAppsReorderCard(
             if (inlinePicker) {
                 AppPickerGrid(apps = allApps, selected = pinnedPackages, iconShape = iconShape, showSearch = false, onToggle = onToggle)
                 Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    TextButton(onClick = { showPicker = false }) {
+                    GlassTextButton(onClick = { showPicker = false }) {
                         Text(stringResource(R.string.settings_hide_apps_done_button))
                     }
                 }
@@ -1382,7 +1401,10 @@ private fun AppGroupPreview(
             onClick = onClick,
             shape = RoundedCornerShape(settings.cornerRadiusDp.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.fillMaxWidth().height(settings.dockHeightDp.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(settings.dockHeightDp.dp)
+                .glassGloss(RoundedCornerShape(settings.cornerRadiusDp.dp))
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (!group.hideIcon) Box(
@@ -1471,6 +1493,7 @@ private fun AppGroupDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
         title = {
             Text(stringResource(if (isNew) R.string.app_group_dialog_new_title else R.string.app_group_dialog_edit_title))
         },
@@ -1485,7 +1508,7 @@ private fun AppGroupDialog(
                 ) {
                     FilledTonalIconButton(
                         onClick = { showIcons = !showIcons },
-                        modifier = Modifier.size(48.dp),
+                        modifier = Modifier.size(48.dp).glassGloss(CircleShape),
                         shape = CircleShape
                     ) {
                         Icon(
@@ -1538,8 +1561,9 @@ private fun AppGroupDialog(
                                             .clip(CircleShape)
                                             .background(
                                                 if (selected) MaterialTheme.colorScheme.primary
-                                                else MaterialTheme.colorScheme.surfaceVariant
+                                                else glassFill(MaterialTheme.colorScheme.surfaceVariant)
                                             )
+                                            .glassGloss(CircleShape)
                                             .clickable(interactionSource = null, indication = ripple(focusRingShape = CircleShape)) {
                                                 draft = draft.copy(iconKey = key)
                                                 showIcons = false
@@ -1564,7 +1588,7 @@ private fun AppGroupDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(stringResource(R.string.app_group_enabled_label), style = MaterialTheme.typography.bodyLarge)
-                    Switch(
+                    GlassSwitch(
                         checked = draft.enabled,
                         onCheckedChange = { draft = draft.copy(enabled = it) }
                     )
@@ -1582,7 +1606,7 @@ private fun AppGroupDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(
+                    GlassSwitch(
                         checked = draft.hideIcon,
                         onCheckedChange = { draft = draft.copy(hideIcon = it) }
                     )
@@ -1595,7 +1619,7 @@ private fun AppGroupDialog(
                     onReorder = { draft = draft.copy(packages = it.distinct()) }
                 )
                 if (!isNew) {
-                    TextButton(onClick = onDelete) {
+                    GlassTextButton(onClick = onDelete) {
                         Icon(
                             Icons.Filled.Delete,
                             contentDescription = null,
@@ -1609,10 +1633,10 @@ private fun AppGroupDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(draft) }) { Text(stringResource(R.string.app_group_dialog_save)) }
+            GlassTextButton(onClick = { onSave(draft) }) { Text(stringResource(R.string.app_group_dialog_save)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.app_group_dialog_cancel)) }
+            GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.app_group_dialog_cancel)) }
         }
     )
 }
@@ -1678,7 +1702,7 @@ private fun ReorderableAppRow(
                         )
                         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
                             onClick = { onRemove(app.packageName) },
-                            modifier = Modifier.align(Alignment.TopEnd).size(16.dp),
+                            modifier = Modifier.align(Alignment.TopEnd).size(16.dp).glassGloss(CircleShape),
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.error
                         ) { Box(contentAlignment = Alignment.Center) {
@@ -1782,7 +1806,7 @@ internal fun AllAppGridItem(
             )
             CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
                 onClick = onTogglePin,
-                modifier = Modifier.align(Alignment.BottomEnd).size(20.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).size(20.dp).glassGloss(MaterialTheme.shapes.extraSmall),
                 shape = MaterialTheme.shapes.extraSmall,
                 color = if (isPinned) MaterialTheme.colorScheme.primary
                                 else MaterialTheme.colorScheme.surfaceVariant
@@ -1823,9 +1847,10 @@ private fun AppPickerDialog(
     if (!lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) return
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
         title = { Text(title) },
         text = { AppPickerGrid(apps = apps, selected = selected, iconShape = iconShape, showSearch = true, onToggle = onToggle) },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_hide_apps_done_button)) } }
+        confirmButton = { GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_hide_apps_done_button)) } }
     )
 }
 
@@ -1929,7 +1954,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = quickControlsEnabled,
                 onCheckedChange = { viewModel.setQuickControlsEnabled(it) }
             )
@@ -1943,7 +1968,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(R.string.settings_show_control_labels_title), style = MaterialTheme.typography.bodyLarge)
-            Switch(
+            GlassSwitch(
                 checked = taskbarSettings.showControlLabels,
                 onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(showControlLabels = it)) },
                 enabled = quickControlsEnabled
@@ -1965,7 +1990,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = taskbarSettings.keepDockExpanded,
                 onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(keepDockExpanded = it)) },
                 enabled = quickControlsEnabled
@@ -1988,7 +2013,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Switch(
+                GlassSwitch(
                     checked = quickControlsIconHidden,
                     onCheckedChange = { viewModel.setQuickControlsIconHidden(it) },
                     enabled = quickControlsEnabled
@@ -2011,7 +2036,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = quickControlsPanelIconHidden,
                 onCheckedChange = { viewModel.setQuickControlsPanelIconHidden(it) },
                 enabled = quickControlsEnabled
@@ -2033,7 +2058,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = quickSettingsPanelEnabled,
                 onCheckedChange = { viewModel.setQuickSettingsPanelEnabled(it) },
                 enabled = quickControlsEnabled
@@ -2053,7 +2078,7 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = pinDockControlEnabled,
                 onCheckedChange = { viewModel.setPinDockControlEnabled(it) }
             )
@@ -2280,7 +2305,7 @@ private fun ControlGridItem(
     ) {
         Box {
             val toggleColors = IconButtonDefaults.filledTonalIconToggleButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                containerColor = glassFill(MaterialTheme.colorScheme.surfaceVariant),
                 contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -2289,7 +2314,7 @@ private fun ControlGridItem(
                 checked = isEnabled,
                 onCheckedChange = { onToggle() },
                 enabled = isInteractive,
-                modifier = Modifier.size(52.dp),
+                modifier = Modifier.size(52.dp).glassGloss(CircleShape),
                 shape = CircleShape,
                 // Non-interactive tiles are a read-only preview, not a disabled control.
                 colors = toggleColors.copy(
@@ -2395,7 +2420,8 @@ internal fun SettingsCard(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+        ),
+        border = glassRim()
     ) {
         Column(
             modifier = Modifier.padding(Spacing.lg),

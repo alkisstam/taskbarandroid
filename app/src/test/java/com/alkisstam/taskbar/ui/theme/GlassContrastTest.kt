@@ -1,9 +1,12 @@
 package com.alkisstam.taskbar.ui.theme
 
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -11,8 +14,10 @@ class GlassContrastTest {
 
     private val modes = listOf(
         Triple("dark", DarkColorScheme, DarkGlassColors),
-        Triple("light", LightColorScheme, LightGlassColors)
-    )
+        Triple("light", LightColorScheme, LightGlassColors),
+        Triple("Galaxy S25+ dark", GalaxyDark, DarkGlassColors),
+        Triple("Galaxy S25+ light", GalaxyLight, LightGlassColors)
+    ).map { (name, scheme, glass) -> Triple(name, scheme.withReadableAccents(), glass) }
 
     private fun contrast(a: Color, b: Color): Float {
         val (hi, lo) = listOf(a.luminance(), b.luminance()).sortedDescending()
@@ -45,6 +50,84 @@ class GlassContrastTest {
         }
     }
 
+    @Test
+    fun `accent text on cards is readable`() = modes.forEach { (name, scheme, _) ->
+        for (card in scheme.cardColors()) {
+            assertContrast("$name primary on $card", scheme.primary, card, 4.5f)
+            assertContrast("$name error on $card", scheme.error, card, 4.5f)
+        }
+    }
+
+    @Test
+    fun `accents that are already readable stay as they are`() =
+        listOf(DarkColorScheme, LightColorScheme).forEach {
+            assertEquals(it.primary, it.withReadableAccents().primary)
+        }
+
+    @Test
+    fun `labels on glass controls are readable`() = modes.forEach { (name, scheme, glass) ->
+        for (card in scheme.cardColors()) for (sheen in listOf(Color.Transparent, glass.controlSheen)) {
+            fun check(what: String, label: Color, fill: Color) = assertContrast(
+                "$name $what",
+                sheen.compositeOver(label),
+                sheen.compositeOver(fill.compositeOver(card)),
+                4.5f
+            )
+            check("primary button", scheme.onPrimary, scheme.primary)
+            check("selected menu item", scheme.onPrimaryContainer, scheme.primaryContainer)
+            check("clear button", scheme.primary, glass.control)
+            check("clear destructive button", scheme.error, glass.control)
+            check("clear dropdown", scheme.onSurface, glass.control)
+            check("unselected segment", scheme.onSurfaceVariant, glass.control)
+        }
+    }
+
+    @Test
+    fun `switch and slider states are visible`() = modes.forEach { (name, scheme, glass) ->
+        for (card in scheme.cardColors()) {
+            val track = glass.control.compositeOver(card)
+            assertContrast("$name switch thumb off", scheme.onSurfaceVariant, track, 3f)
+            assertContrast("$name switch thumb on", scheme.onPrimary, scheme.primary, 3f)
+            assertContrast("$name switch track on", scheme.primary, card, 3f)
+            assertContrast("$name slider fill", scheme.primary, track, 3f)
+        }
+    }
+
+    // Settings cards, dialogs and menus, and the bare onboarding background.
+    private fun ColorScheme.cardColors() = listOf(surfaceVariant, surfaceContainerHigh, background)
+
     private fun ColorScheme.contentColors() =
         listOf(background, surfaceVariant, primary, primaryContainer, onSurface, onSurfaceVariant, TelegramBlue)
 }
+
+// Wallpaper palette read from a Galaxy S25+ (android:color/system_*). Its blue is too weak on
+// cards as it comes.
+private val GalaxyLight = lightColorScheme(
+    primary = Color(0xFF387AFF),
+    onPrimary = Color(0xFFFCFCFF),
+    primaryContainer = Color(0xFFD6E3FF),
+    onPrimaryContainer = Color(0xFF244EA3),
+    background = Color(0xFFF8F8FA),
+    surface = Color(0xFFF8F8FA),
+    surfaceVariant = Color(0xFFE4E4E7),
+    surfaceContainer = Color(0xFFEFEFF1),
+    surfaceContainerHigh = Color(0xFFE9E9EC),
+    onSurface = Color(0xFF252528),
+    onSurfaceVariant = Color(0xFF4D4D52),
+    error = Color(0xFFD93E36)
+)
+
+private val GalaxyDark = darkColorScheme(
+    primary = Color(0xFF94B8FF),
+    onPrimary = Color(0xFF1B3B7A),
+    primaryContainer = Color(0xFF244EA3),
+    onPrimaryContainer = Color(0xFFD6E3FF),
+    background = Color(0xFF1D1D20),
+    surface = Color(0xFF1D1D20),
+    surfaceVariant = Color(0xFF4D4D52),
+    surfaceContainer = Color(0xFF2A2A2D),
+    surfaceContainerHigh = Color(0xFF343437),
+    onSurface = Color(0xFFE4E4E7),
+    onSurfaceVariant = Color(0xFFCCCCCE),
+    error = Color(0xFFFFAAA6)
+)

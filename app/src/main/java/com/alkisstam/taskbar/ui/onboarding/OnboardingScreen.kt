@@ -44,15 +44,13 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -74,7 +72,13 @@ import com.alkisstam.taskbar.ui.settings.LANGUAGE_OPTIONS
 import com.alkisstam.taskbar.ui.settings.GradientDropdownField
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import kotlinx.coroutines.launch
+import com.alkisstam.taskbar.ui.common.GlassButton
+import com.alkisstam.taskbar.ui.common.GlassOutlinedButton
+import com.alkisstam.taskbar.ui.common.GlassTextButton
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.Spacing
+import com.alkisstam.taskbar.ui.theme.glassRim
+import com.alkisstam.taskbar.ui.theme.glassSheen
 
 @Composable
 fun OnboardingScreen(
@@ -157,17 +161,17 @@ fun OnboardingScreen(
                 PageDots(currentPage = pagerState.currentPage, totalPages = 6)
                 Spacer(modifier = Modifier.weight(1f))
                 if (pagerState.currentPage < 5) {
-                    Button(onClick = {
+                    GlassButton(onClick = {
                         scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                     }) {
                         Text(stringResource(R.string.onboarding_next))
                     }
                 } else {
-                    TextButton(onClick = onComplete) {
+                    GlassTextButton(onClick = onComplete) {
                         Text(stringResource(R.string.onboarding_skip))
                     }
                     Spacer(modifier = Modifier.width(8.dp))
-                    Button(onClick = onComplete) {
+                    GlassButton(onClick = onComplete) {
                         Text(stringResource(R.string.onboarding_get_started))
                     }
                 }
@@ -328,6 +332,7 @@ private fun HandlePositionPage(
     if (showBottomPositionDialog) {
         AlertDialog(
             onDismissRequest = { showBottomPositionDialog = false },
+            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
             title = {
                 Text(
                     stringResource(R.string.onboarding_bottom_position_title),
@@ -342,12 +347,12 @@ private fun HandlePositionPage(
                 )
             },
             dismissButton = {
-                TextButton(onClick = { showBottomPositionDialog = false }) {
+                GlassTextButton(onClick = { showBottomPositionDialog = false }) {
                     Text(stringResource(R.string.onboarding_back))
                 }
             },
             confirmButton = {
-                Button(onClick = {
+                GlassButton(onClick = {
                     showBottomPositionDialog = false
                     onPositionSelected(PillEdgePosition.BOTTOM)
                 }) {
@@ -392,14 +397,14 @@ private fun HandlePositionPage(
                     else onPositionSelected(pos)
                 }
                 if (isSelected) {
-                    Button(
+                    GlassButton(
                         onClick = onClick,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(label.uppercase(), style = MaterialTheme.typography.labelLarge)
                     }
                 } else {
-                    OutlinedButton(
+                    GlassOutlinedButton(
                         onClick = onClick,
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -615,6 +620,7 @@ private fun OptionalPermissionsPage(
     if (showAccessibilityDialog) {
         AlertDialog(
             onDismissRequest = { showAccessibilityDialog = false },
+            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
             title = {
                 Text(
                     stringResource(R.string.onboarding_accessibility_dialog_title),
@@ -629,12 +635,12 @@ private fun OptionalPermissionsPage(
                 )
             },
             dismissButton = {
-                TextButton(onClick = { showAccessibilityDialog = false }) {
+                GlassTextButton(onClick = { showAccessibilityDialog = false }) {
                     Text(stringResource(R.string.onboarding_cancel))
                 }
             },
             confirmButton = {
-                Button(onClick = {
+                GlassButton(onClick = {
                     showAccessibilityDialog = false
                     onRequestAccessibilityPermission()
                 }) {
@@ -647,6 +653,7 @@ private fun OptionalPermissionsPage(
     if (showBatteryDialog) {
         AlertDialog(
             onDismissRequest = { showBatteryDialog = false },
+            modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
             title = {
                 Text(
                     stringResource(R.string.onboarding_battery_optimization_title),
@@ -661,12 +668,12 @@ private fun OptionalPermissionsPage(
                 )
             },
             dismissButton = {
-                TextButton(onClick = { showBatteryDialog = false }) {
+                GlassTextButton(onClick = { showBatteryDialog = false }) {
                     Text(stringResource(R.string.onboarding_cancel))
                 }
             },
             confirmButton = {
-                Button(onClick = {
+                GlassButton(onClick = {
                     showBatteryDialog = false
                     onRequestBatteryOptimizationExclusion()
                 }) {
@@ -805,7 +812,8 @@ private fun PermissionCard(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+        ),
+        border = glassRim()
     ) {
         Row(
             modifier = Modifier.padding(Spacing.lg),
@@ -829,7 +837,7 @@ private fun PermissionCard(
                     modifier = Modifier.size(24.dp)
                 )
             } else {
-                OutlinedButton(onClick = onGrant) {
+                GlassOutlinedButton(onClick = onGrant) {
                     Text(stringResource(R.string.onboarding_grant))
                 }
             }

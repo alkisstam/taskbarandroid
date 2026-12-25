@@ -18,10 +18,13 @@ val TelegramBlue = Color(0xFF26A5E4)
 const val GlassTintAlpha = 0.80f
 
 // Bars over the app's own content only carry icons on the glass itself, which need 3:1.
-const val GlassLensTintAlpha = 0.60f
+const val GlassLensTintAlpha = 0.62f
 
 // Neutral containers sitting on glass.
 const val GlassContainerAlpha = 0.5f
+
+// Accent text on a card needs 4.5:1; the rest is headroom for the highlight across glass controls.
+const val AccentContrast = 4.8f
 
 @Immutable
 class GlassColors(
@@ -29,7 +32,10 @@ class GlassColors(
     val shade: Color,
     val rimBright: Color,
     val rimDim: Color,
-    val rimSoft: Color
+    val rimSoft: Color,
+    // Untinted buttons, tracks and menus, and the highlight across the top of every control.
+    val control: Color,
+    val controlSheen: Color
 )
 
 val DarkGlassColors = GlassColors(
@@ -37,7 +43,9 @@ val DarkGlassColors = GlassColors(
     shade = Color.Black.copy(alpha = 0.12f),
     rimBright = Color.White.copy(alpha = 0.50f),
     rimDim = Color.White.copy(alpha = 0.08f),
-    rimSoft = Color.White.copy(alpha = 0.24f)
+    rimSoft = Color.White.copy(alpha = 0.24f),
+    control = Color.Black.copy(alpha = 0.25f),
+    controlSheen = Color.White.copy(alpha = 0.12f)
 )
 
 // White alone vanishes on a light surface, so the far side of the rim is a dark hairline.
@@ -46,7 +54,9 @@ val LightGlassColors = GlassColors(
     shade = Color.Black.copy(alpha = 0.04f),
     rimBright = Color.White.copy(alpha = 0.90f),
     rimDim = Color.Black.copy(alpha = 0.08f),
-    rimSoft = Color.Black.copy(alpha = 0.16f)
+    rimSoft = Color.Black.copy(alpha = 0.16f),
+    control = Color.White.copy(alpha = 0.70f),
+    controlSheen = Color.White.copy(alpha = 0.10f)
 )
 
 val LocalGlassColors = staticCompositionLocalOf { DarkGlassColors }

@@ -91,21 +91,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
-import androidx.compose.material3.Switch
+import com.alkisstam.taskbar.ui.common.GlassSwitch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.alkisstam.taskbar.ui.common.GlassTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -163,6 +163,23 @@ import com.alkisstam.taskbar.R
 import kotlin.math.roundToInt
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.Elevation
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.theme.Radius
+import com.alkisstam.taskbar.ui.theme.glassFill
+import com.alkisstam.taskbar.ui.theme.glassGloss
+import com.alkisstam.taskbar.ui.theme.glassRim
+import com.alkisstam.taskbar.ui.theme.glassSheen
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SegmentedButtonColors
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ripple
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 
 @Composable
 fun PillSettingsScreen(
@@ -236,7 +253,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
                 context.getSystemService(android.os.PowerManager::class.java)?.isPowerSaveMode == true)
     }
 
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().glassSegmentTrack()) {
         val themeEntries = listOf(
             Triple(ThemeMode.LIGHT, stringResource(R.string.pill_theme_light), Icons.Filled.LightMode),
             Triple(ThemeMode.DARK, stringResource(R.string.pill_theme_dark), Icons.Filled.DarkMode),
@@ -256,7 +273,9 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
                         viewModel.setSurfaceTintColor(0L)
                     }
                 },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = themeEntries.size),
+                shape = segmentShape(index, themeEntries.size),
+                colors = segmentColors(),
+                border = segmentBorder(themeMode == mode),
                 icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
                 label = { Text(label) }
             )
@@ -289,7 +308,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(R.string.pill_panel_outline_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Switch(
+            GlassSwitch(
                 checked = panelOutlineEnabled,
                 onCheckedChange = { viewModel.setPanelOutlineEnabled(it) }
             )
@@ -335,7 +354,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(R.string.pill_blur_tint_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Switch(
+            GlassSwitch(
                 checked = blurTint,
                 onCheckedChange = { viewModel.setBlurTint(it) }
             )
@@ -451,7 +470,7 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Switch(
+            GlassSwitch(
                 checked = pillSettings.restrictTriggerToPill,
                 onCheckedChange = { viewModel.savePillSettings(pillSettings.copy(restrictTriggerToPill = it)) }
             )
@@ -629,7 +648,7 @@ private fun ExtrasSectionContent(viewModel: TaskbarViewModel, expanded: Boolean)
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(stringResource(R.string.dock_hide_info_line_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        Switch(
+        GlassSwitch(
             checked = taskbarSettings.hideInfoLine,
             onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideInfoLine = it)) }
         )
@@ -944,13 +963,14 @@ internal fun ExpandableSection(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+        ),
+        border = glassRim()
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onToggle)
+                    .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.large), onClick = onToggle)
                     .padding(Spacing.lg),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -984,23 +1004,43 @@ internal fun ExpandableSection(
 }
 
 @Composable
-fun FilledPillSliderTrack(sliderState: SliderState) {
+private fun FilledPillSliderTrack(sliderState: SliderState, interactionSource: MutableInteractionSource) {
     val range = sliderState.trackRange
     val fraction = ((sliderState.value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
+    val fillShape = if (LocalGlassSurface.current) RoundedCornerShape(topEnd = Radius.medium, bottomEnd = Radius.medium) else RectangleShape
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(40.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            .background(glassFill(MaterialTheme.colorScheme.surface))
+            .border(glassRim() ?: BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), CircleShape)
+            // The slider has no thumb, so the track carries the keyboard focus ring.
+            .indication(
+                interactionSource,
+                ripple(
+                    focusRingShape = CircleShape,
+                    enablePressIndication = false,
+                    enableHoverIndication = false,
+                    enableDragIndication = false
+                )
+            )
     ) {
         Box(
             modifier = Modifier
                 .fillMaxHeight()
                 .fillMaxWidth(fraction)
-                .background(MaterialTheme.colorScheme.primary)
-        )
+                .glassGloss(fillShape)
+                .background(MaterialTheme.colorScheme.primary, fillShape),
+            contentAlignment = Alignment.CenterEnd
+        ) {
+            if (LocalGlassSurface.current) Box(
+                Modifier
+                    .padding(end = Spacing.sm)
+                    .size(4.dp, 20.dp)
+                    .background(MaterialTheme.colorScheme.onPrimary, CircleShape)
+            )
+        }
     }
 }
 
@@ -1044,6 +1084,8 @@ fun SettingsSlider(
         if (isEditing && fieldPlaced) focusRequester.requestFocus()
     }
 
+    val stepperFill = glassFill(Color.Transparent)
+    val stepperColors = IconButtonDefaults.iconButtonColors(containerColor = stepperFill, disabledContainerColor = stepperFill)
     Column {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1052,13 +1094,16 @@ fun SettingsSlider(
         ) {
             Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(
+                OutlinedIconButton(
                     onClick = {
                         if (hapticEnabled) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         commit(localValue - step)
                     },
                     enabled = localValue > valueRange.start,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(32.dp),
+                    shape = CircleShape,
+                    colors = stepperColors,
+                    border = glassRim()
                 ) {
                     Icon(
                         Icons.Default.Remove,
@@ -1104,13 +1149,16 @@ fun SettingsSlider(
                         )
                     }
                 }
-                IconButton(
+                OutlinedIconButton(
                     onClick = {
                         if (hapticEnabled) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         commit(localValue + step)
                     },
                     enabled = localValue < valueRange.endInclusive,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(32.dp),
+                    shape = CircleShape,
+                    colors = stepperColors,
+                    border = glassRim()
                 ) {
                     Icon(
                         Icons.Default.Add,
@@ -1124,8 +1172,10 @@ fun SettingsSlider(
         Spacer(modifier = Modifier.height(4.dp))
         val sliderState = remember(sliderSteps, valueRange) { SliderState(localValue, sliderSteps, valueRange) }
         sliderState.value = localValue
+        val sliderInteraction = remember { MutableInteractionSource() }
         Slider(
             state = sliderState,
+            interactionSource = sliderInteraction,
             onValueChange = { newValue ->
                 val rangeSize = valueRange.endInclusive - valueRange.start
                 val stepCount = 24
@@ -1137,10 +1187,37 @@ fun SettingsSlider(
                 localValue = newValue
             },
             onValueChangeFinished = { commit(localValue) },
-            track = { FilledPillSliderTrack(it) },
+            track = { FilledPillSliderTrack(it, sliderInteraction) },
             thumb = {}
         )
     }
+}
+
+// On glass the row is one capsule track and only the selected segment is filled.
+@Composable
+private fun Modifier.glassSegmentTrack(): Modifier =
+    if (!LocalGlassSurface.current) this
+    else background(glassFill(Color.Transparent), CircleShape).glassGloss(CircleShape).padding(horizontal = Spacing.xs)
+
+@Composable
+private fun segmentShape(index: Int, count: Int): Shape =
+    if (LocalGlassSurface.current) CircleShape else SegmentedButtonDefaults.itemShape(index = index, count = count)
+
+@Composable
+private fun segmentColors(): SegmentedButtonColors =
+    if (!LocalGlassSurface.current) SegmentedButtonDefaults.colors()
+    else SegmentedButtonDefaults.colors(
+        activeContainerColor = MaterialTheme.colorScheme.primary,
+        activeContentColor = MaterialTheme.colorScheme.onPrimary,
+        inactiveContainerColor = Color.Transparent,
+        inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+
+@Composable
+private fun segmentBorder(selected: Boolean): BorderStroke = when {
+    !LocalGlassSurface.current -> SegmentedButtonDefaults.borderStroke(MaterialTheme.colorScheme.outline)
+    selected -> glassRim()!!
+    else -> BorderStroke(0.dp, Color.Transparent)
 }
 
 @Composable
@@ -1175,12 +1252,14 @@ private fun SurfaceTintColorPicker(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(modifier = Modifier.height(8.dp))
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().glassSegmentTrack()) {
             listOf(R.string.pill_tint_tab_light, R.string.pill_tint_tab_dark).forEachIndexed { index, labelRes ->
                 SegmentedButton(
                     selected = selectedTab == index,
                     onClick = { selectedTab = index },
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = 2)
+                    shape = segmentShape(index, 2),
+                    colors = segmentColors(),
+                    border = segmentBorder(selectedTab == index)
                 ) { Text(stringResource(labelRes)) }
             }
         }
@@ -1291,9 +1370,9 @@ private fun RowScope.TintCell(
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.weight(1f),
+        modifier = Modifier.weight(1f).glassGloss(MaterialTheme.shapes.large),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceVariant
+        color = glassFill(MaterialTheme.colorScheme.surfaceVariant)
     ) {
     Column(
         modifier = Modifier.padding(vertical = Spacing.md, horizontal = Spacing.xs),
@@ -1362,12 +1441,18 @@ internal fun <T> GradientDropdownField(
     var expanded by remember { mutableStateOf(false) }
     Box {
         val height = SplitButtonDefaults.MediumContainerHeight
+        val colors = if (LocalGlassSurface.current) ButtonDefaults.buttonColors(
+            containerColor = glassFill(Color.Transparent),
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ) else ButtonDefaults.buttonColors()
         SplitButtonLayout(
             modifier = Modifier.fillMaxWidth().height(height),
             leadingButton = {
                 SplitButtonDefaults.LeadingButton(
                     onClick = { expanded = true },
                     shapes = SplitButtonDefaults.leadingButtonShapesFor(height),
+                    colors = colors,
+                    border = glassRim(),
                     contentPadding = SplitButtonDefaults.leadingButtonContentPaddingFor(height),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -1390,6 +1475,8 @@ internal fun <T> GradientDropdownField(
                     checked = expanded,
                     onCheckedChange = { expanded = it },
                     shapes = SplitButtonDefaults.trailingButtonShapesFor(height),
+                    colors = colors,
+                    border = glassRim(),
                     contentPadding = SplitButtonDefaults.trailingButtonContentPaddingFor(height)
                 ) {
                     val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "splitChevron")
@@ -1409,6 +1496,7 @@ internal fun <T> GradientDropdownField(
             properties = PopupProperties(focusable = true)
         ) {
             Surface(
+                modifier = Modifier.glassSheen(LocalGlassSurface.current, MaterialTheme.shapes.extraLarge),
                 shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shadowElevation = Elevation.panel
@@ -1423,10 +1511,20 @@ internal fun <T> GradientDropdownField(
                     options.forEach { (label, value) ->
                         val selected = isSelected(value)
                         val check: @Composable () -> Unit = { Icon(Icons.Filled.Check, contentDescription = null) }
-                        DropdownMenuItem(
+                        SelectableDropdownMenuItem(
+                            selected = selected,
                             text = { Text(label) },
-                            leadingIcon = optionIcon?.let { { it(value) } } ?: check.takeIf { selected },
-                            trailingIcon = check.takeIf { selected && optionIcon != null },
+                            shapes = MenuDefaults.itemShapes(shape = CircleShape, selectedShape = CircleShape),
+                            colors = MenuDefaults.selectableItemColors(
+                                containerColor = Color.Transparent,
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedTrailingContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            ),
+                            leadingIcon = optionIcon?.let { { it(value) } },
+                            selectedLeadingIcon = optionIcon?.let { { it(value) } } ?: check,
+                            trailingContent = check.takeIf { selected && optionIcon != null },
                             onClick = {
                                 onSelect(value)
                                 expanded = false
@@ -1460,6 +1558,11 @@ private fun <T> ConnectedOptionGroup(
                     options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                     else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                 },
+                colors = if (LocalGlassSurface.current) ToggleButtonDefaults.colors(
+                    containerColor = glassFill(Color.Transparent),
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                ) else ToggleButtonDefaults.colors(),
+                border = glassRim(),
                 contentPadding = PaddingValues(horizontal = Spacing.sm, vertical = 10.dp),
                 modifier = Modifier.weight(1f).semantics { role = Role.RadioButton }
             ) {
@@ -1492,15 +1595,15 @@ private fun CustomColorPicker(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(Spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         Text(stringResource(R.string.pill_custom_color_dialog_title), style = MaterialTheme.typography.titleSmall)
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val gap = 3.dp
-            val stripGap = 12.dp
+            val stripGap = Spacing.md
             val gridWidth = (maxWidth - stripGap) * 0.68f
             val cell = (gridWidth - gap * 9) / 10
             val gridHeight = cell * MATERIAL_PALETTE.size + gap * (MATERIAL_PALETTE.size - 1)
@@ -1561,7 +1664,7 @@ private fun CustomColorPicker(
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(R.string.pill_custom_color_hex_label), style = MaterialTheme.typography.bodyMedium)
@@ -1582,8 +1685,8 @@ private fun CustomColorPicker(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.pill_custom_color_cancel_button)) }
-            TextButton(onClick = { onConfirm(picked.toArgb().toLong() and 0xFFFFFFFFL) }) {
+            GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.pill_custom_color_cancel_button)) }
+            GlassTextButton(onClick = { onConfirm(picked.toArgb().toLong() and 0xFFFFFFFFL) }) {
                 Text(stringResource(R.string.pill_custom_color_apply_button))
             }
         }

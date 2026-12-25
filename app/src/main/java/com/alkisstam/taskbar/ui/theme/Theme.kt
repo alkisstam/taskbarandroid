@@ -19,9 +19,12 @@ import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.positionInRoot
 import android.graphics.RenderEffect as PlatformRenderEffect
 import android.view.View
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -53,6 +56,8 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -102,7 +107,7 @@ fun TaskBarTheme(
                 null
             }
         } else null
-        dynamic ?: if (darkTheme) DarkColorScheme else LightColorScheme
+        (dynamic ?: if (darkTheme) DarkColorScheme else LightColorScheme).withReadableAccents()
     }
 
     MaterialTheme(
@@ -119,6 +124,23 @@ fun TaskBarTheme(
     }
 }
 
+// Wallpaper palettes don't guarantee text contrast (One UI's blue is 3:1 on a card), and the accent
+// is used for text everywhere.
+internal fun ColorScheme.withReadableAccents() =
+    copy(primary = primary.readableOn(surfaceVariant), error = error.readableOn(surfaceVariant))
+
+private fun Color.readableOn(background: Color): Color {
+    val end = if (background.luminance() < 0.18f) Color.White else Color.Black
+    return (0..100).asSequence().map { lerp(this, end, it / 100f) }
+        .firstOrNull { it.contrastWith(background) >= AccentContrast } ?: end
+}
+
+private fun Color.contrastWith(other: Color): Float {
+    val a = luminance() + 0.05f
+    val b = other.luminance() + 0.05f
+    return maxOf(a, b) / minOf(a, b)
+}
+
 // Full-screen panels stop growing past this so tablets don't get edge-to-edge sheets.
 val PanelMaxWidth = 720.dp
 
@@ -132,17 +154,37 @@ fun Modifier.glassSheen(enabled: Boolean, shape: Shape): Modifier {
         // Stroke straddles the clip edge, so 2dp width leaves a 1dp inner rim.
         drawOutline(
             outline = shape.createOutline(size, layoutDirection, this),
-            brush = Brush.linearGradient(
-                0f to glass.rimBright,
-                0.5f to glass.rimDim,
-                1f to glass.rimSoft,
-                start = Offset.Zero,
-                end = Offset(size.width, size.height)
-            ),
+            brush = glass.rimBrush(),
             style = Stroke(width = 2.dp.toPx())
         )
     }
 }
+
+private fun GlassColors.rimBrush() = Brush.linearGradient(0f to rimBright, 0.5f to rimDim, 1f to rimSoft)
+
+// The same rim for components that take a border; null in solid mode.
+@Composable
+fun glassRim(): BorderStroke? =
+    if (LocalGlassSurface.current) BorderStroke(1.dp, LocalGlassColors.current.rimBrush()) else null
+
+// Highlight and rim over a control that fills its bounds. Does nothing in solid mode.
+@Composable
+fun Modifier.glassGloss(shape: Shape): Modifier {
+    val rim = glassRim() ?: return this
+    val sheen = LocalGlassColors.current.controlSheen
+    return border(rim, shape).drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        val highlight = Brush.verticalGradient(0f to sheen, 0.5f to sheen.copy(alpha = 0f))
+        onDrawWithContent {
+            drawContent()
+            drawOutline(outline, highlight)
+        }
+    }
+}
+
+// Fill of an untinted control: clear glass, or [solid] in solid mode.
+@Composable
+fun glassFill(solid: Color): Color = if (LocalGlassSurface.current) LocalGlassColors.current.control else solid
 
 fun Modifier.grain(enabled: Boolean = true, alpha: Float = 0.10f): Modifier {
     if (!enabled) return this

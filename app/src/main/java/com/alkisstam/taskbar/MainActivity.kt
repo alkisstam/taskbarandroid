@@ -25,8 +25,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.alkisstam.taskbar.ui.common.GlassTextButton
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.theme.glassSheen
 import androidx.compose.ui.res.stringResource
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.pm.PackageInfoCompat
@@ -112,8 +115,9 @@ class MainActivity : AppCompatActivity() {
             val appLanguageTag by taskbarViewModel.appLanguageTag.collectAsState()
             val hapticEnabled by taskbarViewModel.hapticFeedbackEnabled.collectAsState()
             val lastSeenVersionCode by taskbarViewModel.lastSeenVersionCode.collectAsState()
+            val translucentMode by taskbarViewModel.translucentMode.collectAsState()
             TaskBarTheme(themeMode = themeMode) {
-              CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled) {
+              CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled, LocalGlassSurface provides translucentMode) {
                 when (onboardingComplete) {
                     null -> Box(modifier = Modifier.fillMaxSize())
                     false -> OnboardingScreen(
@@ -206,15 +210,16 @@ class MainActivity : AppCompatActivity() {
                 if (showUpdatePrompt) {
                     AlertDialog(
                         onDismissRequest = { showUpdatePrompt = false },
+                        modifier = Modifier.glassSheen(LocalGlassSurface.current, AlertDialogDefaults.shape),
                         text = { Text(stringResource(R.string.update_downloaded_message)) },
                         confirmButton = {
-                            TextButton(onClick = {
+                            GlassTextButton(onClick = {
                                 showUpdatePrompt = false
                                 appUpdateManager.completeUpdate()
                             }) { Text(stringResource(R.string.update_downloaded_action)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { showUpdatePrompt = false }) { Text(stringResource(android.R.string.cancel)) }
+                            GlassTextButton(onClick = { showUpdatePrompt = false }) { Text(stringResource(android.R.string.cancel)) }
                         }
                     )
                 }
