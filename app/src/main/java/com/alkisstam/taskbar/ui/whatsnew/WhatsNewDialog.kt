@@ -231,6 +231,15 @@ val whatsNewReleases = listOf(
             "Every language in the language list now comes with the app",
             "On Samsung phones, the blur behind panels follows their rounded shape"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.32",
+        versionCode = 87,
+        highlights = listOf(
+            "Buttons, switches, sliders and menus in settings now match the glass look",
+            "Dialogs have clearer edges, so they stand out in dark mode",
+            "Text in your wallpaper's accent color is easier to read in light and dark mode"
+        )
     )
 )
 

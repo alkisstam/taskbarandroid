@@ -1,0 +1,5 @@
+Gewijzigd
+• Knoppen, schakelaars, schuifregelaars en menu's in de instellingen passen nu bij de glaslook
+• Dialoogvensters hebben duidelijkere randen en vallen beter op in de donkere modus
+Opgelost
+• Tekst in de accentkleur van je achtergrond is beter leesbaar in de lichte en donkere modus

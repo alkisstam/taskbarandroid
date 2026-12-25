@@ -1,0 +1,5 @@
+Cambios
+• Los botones, interruptores, controles deslizantes y menús de los ajustes ahora siguen el aspecto de cristal
+• Los diálogos tienen bordes más definidos y destacan mejor en modo oscuro
+Correcciones
+• El texto con el color de acento del fondo de pantalla se lee mejor en modo claro y oscuro

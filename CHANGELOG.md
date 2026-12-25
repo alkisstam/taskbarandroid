@@ -4,6 +4,21 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.32] - 2026-12-25
+
+The glass look reaches every control in settings, and accent-colored text is easier to read.
+
+### Changed
+- **Glass controls in settings** — with Theme Style set to Transparent, the buttons, switches, sliders, menus and dialogs in settings, the welcome screens and Quick Settings now match the glass look of the dock and panels. Solid keeps its plain controls.
+- **Clearer dialog edges** — dialogs now have a thin outline in both the Transparent and Solid styles, so they stand out from the settings behind them in dark mode.
+- **Selected option in menus** — drop-down menus in settings now highlight the option you have chosen.
+
+### Fixed
+- **Hard-to-read accent color** — with some wallpaper colors, such as the blue on Samsung phones, titles, values and buttons were too faint against their cards. The color is now darkened in light mode or lightened in dark mode just enough to read easily.
+- **Sliders with a keyboard** — the slider you are on now shows a clear outline when you use a keyboard.
+
+---
+
 ## [1.5.31] - 2026-12-24
 
 A new glass look for the dock, panels and settings.

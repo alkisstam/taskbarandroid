@@ -1,0 +1,5 @@
+Modificato
+• Pulsanti, interruttori, cursori e menu delle impostazioni ora seguono l'aspetto vetro
+• Le finestre di dialogo hanno bordi più netti e risaltano meglio in modalità scura
+Corretto
+• Il testo nel colore principale dello sfondo è più leggibile in modalità chiara e scura

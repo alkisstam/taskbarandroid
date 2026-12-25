@@ -1,0 +1,5 @@
+Geändert
+• Tasten, Schalter, Regler und Menüs in den Einstellungen passen jetzt zum Glas-Look
+• Dialoge haben klarere Kanten und heben sich im dunklen Modus besser ab
+Behoben
+• Text in der Akzentfarbe des Hintergrundbilds ist im hellen und dunklen Modus besser lesbar

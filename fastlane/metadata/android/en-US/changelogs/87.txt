@@ -1,0 +1,5 @@
+Changed
+• Buttons, switches, sliders and menus in settings now match the glass look
+• Dialogs have clearer edges, so they stand out in dark mode
+Fixed
+• Text in your wallpaper's accent color is easier to read in light and dark mode

@@ -1,0 +1,5 @@
+Modifié
+• Les boutons, interrupteurs, curseurs et menus des réglages adoptent le style verre
+• Les fenêtres de dialogue ont des bords plus nets et ressortent mieux en mode sombre
+Corrigé
+• Le texte dans la couleur d'accent du fond d'écran est plus lisible en mode clair et sombre

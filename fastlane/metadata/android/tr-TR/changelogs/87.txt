@@ -1,0 +1,5 @@
+Değişenler
+• Ayarlardaki düğmeler, anahtarlar, kaydırıcılar ve menüler artık cam görünüme uyuyor
+• İletişim kutularının kenarları daha belirgin ve koyu modda daha iyi seçiliyor
+Düzeltilenler
+• Duvar kağıdının vurgu rengindeki metinler açık ve koyu modda daha kolay okunuyor
