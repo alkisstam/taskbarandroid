@@ -1,5 +1,6 @@
 package com.alkisstam.taskbar.data
 
+import com.alkisstam.taskbar.R
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -41,37 +42,37 @@ enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
 // Light/dark preset pairs matched by index: in SYSTEM theme mode the dock swaps
 // a selected preset for its counterpart when the device theme flips.
-val LIGHT_TINT_PRESETS: List<Pair<String, Long>> = listOf(
-    "Auto" to 0L,
-    "Cream" to 0xFFFFF8E7,
-    "Sand" to 0xFFFFF3E0,
-    "Blush" to 0xFFFFE4E1,
-    "Sky" to 0xFFE3F2FD,
-    "Mint" to 0xFFE8F5E9,
-    "Lavender" to 0xFFF3E5F5,
-    "Pearl" to 0xFFECEFF1
+val LIGHT_TINT_PRESETS: List<Pair<Int, Long>> = listOf(
+    R.string.color_auto to 0L,
+    R.string.color_cream to 0xFFFFF8E7,
+    R.string.color_sand to 0xFFFFF3E0,
+    R.string.color_blush to 0xFFFFE4E1,
+    R.string.color_sky to 0xFFE3F2FD,
+    R.string.color_mint to 0xFFE8F5E9,
+    R.string.color_lavender to 0xFFF3E5F5,
+    R.string.color_pearl to 0xFFECEFF1
 )
 
-val DARK_TINT_PRESETS: List<Pair<String, Long>> = listOf(
-    "Auto" to 0L,
-    "Midnight" to 0xFF1A1A2E,
-    "Navy" to 0xFF16213E,
-    "Deep Purple" to 0xFF2D1B69,
-    "Slate" to 0xFF2D3748,
-    "Charcoal" to 0xFF36454F,
-    "Forest" to 0xFF1B3A2F,
-    "Espresso" to 0xFF2C221B
+val DARK_TINT_PRESETS: List<Pair<Int, Long>> = listOf(
+    R.string.color_auto to 0L,
+    R.string.color_midnight to 0xFF1A1A2E,
+    R.string.color_navy to 0xFF16213E,
+    R.string.color_deep_purple to 0xFF2D1B69,
+    R.string.color_slate to 0xFF2D3748,
+    R.string.color_charcoal to 0xFF36454F,
+    R.string.color_forest to 0xFF1B3A2F,
+    R.string.color_espresso to 0xFF2C221B
 )
 
 // 0 = theme default (onBackground).
-val PILL_COLOR_PRESETS: List<Pair<String, Long>> = listOf(
-    "Default" to 0L,
-    "White" to 0xFFFFFFFF,
-    "Black" to 0xFF000000,
-    "Blue" to 0xFF2196F3,
-    "Green" to 0xFF4CAF50,
-    "Orange" to 0xFFFF9800,
-    "Pink" to 0xFFE91E63
+val PILL_COLOR_PRESETS: List<Pair<Int, Long>> = listOf(
+    R.string.pill_icon_shape_default to 0L,
+    R.string.color_white to 0xFFFFFFFF,
+    R.string.color_black to 0xFF000000,
+    R.string.color_blue to 0xFF2196F3,
+    R.string.color_green to 0xFF4CAF50,
+    R.string.color_orange to 0xFFFF9800,
+    R.string.color_pink to 0xFFE91E63
 )
 
 enum class GestureAction {

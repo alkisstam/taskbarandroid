@@ -2,6 +2,15 @@
 
 package com.alkisstam.taskbar.ui.settings
 
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
 import android.os.Build
 import android.view.WindowManager
 import androidx.compose.animation.core.animateFloatAsState
@@ -88,6 +97,7 @@ import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SwipeUp
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Surface
@@ -102,7 +112,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
-import com.alkisstam.taskbar.ui.common.GlassSwitch
 import androidx.compose.material3.Text
 import com.alkisstam.taskbar.ui.common.GlassTextButton
 import androidx.compose.runtime.Composable
@@ -150,6 +159,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.data.AppMenuButtonSide
 import com.alkisstam.taskbar.data.DARK_TINT_PRESETS
@@ -207,7 +217,7 @@ fun PillSettingsScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(Spacing.md)
+        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         ExpandableSection(
             title = stringResource(R.string.pill_theme_section_title),
@@ -216,7 +226,7 @@ fun PillSettingsScreen(
             onToggle = { themeExpanded = !themeExpanded },
             bottomPadding = bottomPadding
         ) {
-            ThemeSectionContent(viewModel)
+            ThemeSectionContent(viewModel, bottomPadding)
         }
 
         ExpandableSection(
@@ -246,7 +256,7 @@ fun PillSettingsScreen(
             onToggle = { pillExpanded = !pillExpanded },
             bottomPadding = bottomPadding
         ) {
-            PillSectionContent(viewModel)
+            PillSectionContent(viewModel, bottomPadding)
         }
 
         ExpandableSection(
@@ -267,7 +277,7 @@ internal fun sectionSummary(vararg labels: Int): String =
     labels.map { stringResource(it).replace(' ', '\u00A0') }.joinToString(" · ")
 
 @Composable
-private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
+private fun ThemeSectionContent(viewModel: TaskbarViewModel, bottomPadding: Dp) {
     val themeMode by viewModel.themeMode.collectAsState()
     val surfaceTintColor by viewModel.surfaceTintColor.collectAsState()
     val panelOutlineEnabled by viewModel.panelOutlineEnabled.collectAsState()
@@ -286,40 +296,38 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
                 context.getSystemService(android.os.PowerManager::class.java)?.isPowerSaveMode == true)
     }
 
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().glassSegmentTrack()) {
-        val themeEntries = listOf(
-            Triple(ThemeMode.LIGHT, stringResource(R.string.pill_theme_light), Icons.Filled.LightMode),
-            Triple(ThemeMode.DARK, stringResource(R.string.pill_theme_dark), Icons.Filled.DarkMode),
-            Triple(ThemeMode.SYSTEM, stringResource(R.string.pill_theme_system), Icons.Filled.PhoneAndroid)
-        )
-        themeEntries.forEachIndexed { index, (mode, label, icon) ->
-            SegmentedButton(
-                selected = themeMode == mode,
-                onClick = {
-                    viewModel.setThemeMode(mode)
-                    val incompatiblePresets = when (mode) {
-                        ThemeMode.LIGHT -> DARK_TINT_PRESETS
-                        ThemeMode.DARK -> LIGHT_TINT_PRESETS
-                        ThemeMode.SYSTEM -> LIGHT_TINT_PRESETS + DARK_TINT_PRESETS
-                    }
-                    if (surfaceTintColor != 0L && incompatiblePresets.any { it.second == surfaceTintColor }) {
-                        viewModel.setSurfaceTintColor(0L)
-                    }
-                },
-                shape = segmentShape(index, themeEntries.size),
-                colors = segmentColors(),
-                border = segmentBorder(themeMode == mode),
-                icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                label = { Text(label) }
-            )
+    val themeModes = listOf(
+        stringResource(R.string.pill_theme_light) to ThemeMode.LIGHT,
+        stringResource(R.string.pill_theme_dark) to ThemeMode.DARK,
+        stringResource(R.string.pill_theme_system) to ThemeMode.SYSTEM
+    )
+    GradientDropdownField(
+        icon = Icons.Filled.PhoneAndroid,
+        selectedLabel = themeModes.first { it.second == themeMode }.first,
+        options = themeModes,
+        optionIcon = { Icon(when (it) {
+            ThemeMode.LIGHT -> Icons.Filled.LightMode
+            ThemeMode.DARK -> Icons.Filled.DarkMode
+            ThemeMode.SYSTEM -> Icons.Filled.PhoneAndroid
+        }, contentDescription = null) },
+        isSelected = { it == themeMode },
+        onSelect = { mode ->
+            viewModel.setThemeMode(mode)
+            val incompatiblePresets = when (mode) {
+                ThemeMode.LIGHT -> DARK_TINT_PRESETS
+                ThemeMode.DARK -> LIGHT_TINT_PRESETS
+                ThemeMode.SYSTEM -> LIGHT_TINT_PRESETS + DARK_TINT_PRESETS
+            }
+            if (surfaceTintColor != 0L && incompatiblePresets.any { it.second == surfaceTintColor }) {
+                viewModel.setSurfaceTintColor(0L)
+            }
         }
-    }
-    Spacer(modifier = Modifier.height(Spacing.lg))
-    Text(stringResource(R.string.pill_theme_style_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(Spacing.xs))
+    )
+    Spacer(modifier = Modifier.height(Spacing.md))
     val solidLabel = stringResource(R.string.pill_theme_style_solid)
     val transparentLabel = stringResource(R.string.pill_theme_style_transparent)
     GradientDropdownField(
+        label = stringResource(R.string.pill_theme_style_label),
         icon = Icons.Filled.Palette,
         selectedLabel = if (translucentMode) transparentLabel else solidLabel,
         options = listOf(solidLabel to false, transparentLabel to true),
@@ -329,17 +337,12 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
     )
     if (!translucentMode) {
         Spacer(modifier = Modifier.height(Spacing.md))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.pill_panel_outline_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            GlassSwitch(
-                checked = panelOutlineEnabled,
-                onCheckedChange = { viewModel.setPanelOutlineEnabled(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.pill_panel_outline_label),
+            description = null,
+            checked = panelOutlineEnabled,
+            onCheckedChange = { viewModel.setPanelOutlineEnabled(it) }
+        )
     } else {
         Spacer(modifier = Modifier.height(Spacing.md))
         SettingsSlider(
@@ -348,7 +351,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             valueRange = 0.3f..1f,
             unit = "%",
             step = 0.01f,
-            displayTransform = { "${(it * 100).toInt()}%" },
+            displayTransform = { "${(it * 100).roundToInt()}%" },
             editValueTransform = { (it * 100).roundToInt().toString() },
             parseEditValue = { it.toFloatOrNull()?.div(100f) },
             onValueChange = { viewModel.setTranslucentAlpha(it) }
@@ -360,7 +363,7 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             valueRange = 0f..0.3f,
             unit = "%",
             step = 0.01f,
-            displayTransform = { "${(it * 100).toInt()}%" },
+            displayTransform = { "${(it * 100).roundToInt()}%" },
             editValueTransform = { (it * 100).roundToInt().toString() },
             parseEditValue = { it.toFloatOrNull()?.div(100f) },
             onValueChange = { viewModel.setGrainAlpha(it) }
@@ -375,25 +378,22 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
                 step = 1f,
                 onValueChange = { viewModel.setBlurRadiusDp(it) }
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(stringResource(R.string.pill_blur_tint_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                GlassSwitch(
-                    checked = blurTint,
-                    onCheckedChange = { viewModel.setBlurTint(it) }
-                )
-            }
+            Spacer(modifier = Modifier.height(Spacing.md))
+            SettingSwitchRow(
+                title = stringResource(R.string.pill_blur_tint_label),
+                description = null,
+                checked = blurTint,
+                onCheckedChange = { viewModel.setBlurTint(it) }
+            )
             if (blurTint) {
+                Spacer(modifier = Modifier.height(Spacing.md))
                 SettingsSlider(
                     label = stringResource(R.string.pill_blur_tint_alpha_label),
                     value = blurTintAlpha,
                     valueRange = 0f..1f,
                     unit = "%",
                     step = 0.01f,
-                    displayTransform = { "${(it * 100).toInt()}%" },
+                    displayTransform = { "${(it * 100).roundToInt()}%" },
                     editValueTransform = { (it * 100).roundToInt().toString() },
                     parseEditValue = { it.toFloatOrNull()?.div(100f) },
                     onValueChange = { viewModel.setBlurTintAlpha(it) }
@@ -401,10 +401,11 @@ private fun ThemeSectionContent(viewModel: TaskbarViewModel) {
             }
         }
     }
-    Spacer(modifier = Modifier.height(Spacing.lg))
+    Spacer(modifier = Modifier.height(Spacing.xl))
     SurfaceTintColorPicker(
         currentColor = surfaceTintColor,
         themeMode = themeMode,
+        bottomPadding = bottomPadding,
         onColorSelected = { viewModel.setSurfaceTintColor(it) }
     )
 }
@@ -431,17 +432,12 @@ private fun DockSectionContent(viewModel: TaskbarViewModel) {
         onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(cornerRadiusDp = it)) }
     )
     Spacer(modifier = Modifier.height(Spacing.md))
-    Text(stringResource(R.string.dock_edge_padding_label), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        stringResource(R.string.dock_edge_padding_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(4.dp))
     val dockPaddingDefaultLabel = stringResource(R.string.dock_padding_default)
     val dockPaddingSmallLabel = stringResource(R.string.dock_padding_small)
     val dockPaddingLargeLabel = stringResource(R.string.dock_padding_large)
     GradientDropdownField(
+        label = stringResource(R.string.dock_edge_padding_label),
+        description = stringResource(R.string.dock_edge_padding_desc),
         icon = Icons.Filled.Straighten,
         selectedLabel = when (taskbarSettings.dockPadding) {
             DockPadding.DEFAULT -> dockPaddingDefaultLabel
@@ -466,11 +462,10 @@ private fun DockSectionContent(viewModel: TaskbarViewModel) {
         onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(quickControlSizeDp = it)) }
     )
     Spacer(modifier = Modifier.height(Spacing.md))
-    Text(stringResource(R.string.dock_all_apps_button_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(4.dp))
     val appMenuSideLeftLabel = stringResource(R.string.dock_app_menu_side_left)
     val appMenuSideRightLabel = stringResource(R.string.dock_app_menu_side_right)
     GradientDropdownField(
+        label = stringResource(R.string.dock_all_apps_button_label),
         icon = Icons.Filled.SwapHoriz,
         selectedLabel = when (taskbarSettings.appMenuButtonSide) {
             AppMenuButtonSide.LEFT -> appMenuSideLeftLabel
@@ -488,17 +483,12 @@ private fun DockSectionContent(viewModel: TaskbarViewModel) {
         onSelect = { viewModel.saveTaskbarSettings(taskbarSettings.copy(appMenuButtonSide = it)) }
     )
     Spacer(modifier = Modifier.height(Spacing.md))
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.dock_hide_info_line_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        GlassSwitch(
-            checked = taskbarSettings.hideInfoLine,
-            onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideInfoLine = it)) }
-        )
-    }
+    SettingSwitchRow(
+        title = stringResource(R.string.dock_hide_info_line_label),
+        description = null,
+        checked = taskbarSettings.hideInfoLine,
+        onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideInfoLine = it)) }
+    )
 }
 
 @Composable
@@ -523,8 +513,6 @@ private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) 
         onValueChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(pinnedIconPaddingDp = it)) }
     )
     Spacer(modifier = Modifier.height(Spacing.xl))
-    Text(stringResource(R.string.dock_icon_shape_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(4.dp))
     val iconShapeDefaultLabel = stringResource(R.string.pill_icon_shape_default)
     val iconShapeSquareLabel = stringResource(R.string.pill_icon_shape_square)
     val iconShapeSquircleLabel = stringResource(R.string.pill_icon_shape_squircle)
@@ -536,6 +524,7 @@ private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) 
     val iconShapePixelCircleLabel = stringResource(R.string.pill_icon_shape_pixel_circle)
     val iconShapeSunnyLabel = stringResource(R.string.pill_icon_shape_sunny)
     GradientDropdownField(
+        label = stringResource(R.string.dock_icon_shape_label),
         icon = Icons.Filled.CropSquare,
         selectedLabel = when (taskbarSettings.iconShape) {
             IconShape.DEFAULT -> iconShapeDefaultLabel
@@ -569,13 +558,6 @@ private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) 
         onSelect = { viewModel.saveTaskbarSettings(taskbarSettings.copy(iconShape = it)) }
     )
     Spacer(modifier = Modifier.height(Spacing.md))
-    Text(stringResource(R.string.dock_icon_pack_label), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        stringResource(R.string.dock_icon_pack_desc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(modifier = Modifier.height(4.dp))
     val iconPackPackage by viewModel.iconPackPackage.collectAsState()
     val availableIconPacks by viewModel.availableIconPacks.collectAsState()
     LaunchedEffect(expanded) {
@@ -583,6 +565,8 @@ private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) 
     }
     val iconPackSystemDefaultLabel = stringResource(R.string.dock_icon_pack_system_default)
     GradientDropdownField(
+        label = stringResource(R.string.dock_icon_pack_label),
+        description = stringResource(R.string.dock_icon_pack_desc),
         icon = Icons.Filled.Palette,
         selectedLabel = availableIconPacks.firstOrNull { it.packageName == iconPackPackage }?.label
             ?: iconPackSystemDefaultLabel,
@@ -595,7 +579,7 @@ private fun IconsSectionContent(viewModel: TaskbarViewModel, expanded: Boolean) 
 }
 
 @Composable
-private fun PillSectionContent(viewModel: TaskbarViewModel) {
+private fun PillSectionContent(viewModel: TaskbarViewModel, bottomPadding: Dp) {
     val pillSettings by viewModel.pillSettings.collectAsState()
     val configuration = LocalConfiguration.current
     val context = LocalContext.current
@@ -612,13 +596,12 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
     // On side edges width is the pill's thickness; on the bottom edge it is its length.
     val pillWidthMax = if (pillSettings.edgePosition == PillEdgePosition.BOTTOM) widthMax else PILL_SIDE_MAX_WIDTH_DP
 
-    Text(stringResource(R.string.pill_position_label), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(4.dp))
     val edgeBottomLabel = stringResource(R.string.pill_edge_bottom)
     val edgeLeftLabel = stringResource(R.string.pill_edge_left)
     val edgeRightLabel = stringResource(R.string.pill_edge_right)
     val edgeBothLabel = stringResource(R.string.pill_edge_both)
     GradientDropdownField(
+        label = stringResource(R.string.pill_position_label),
         icon = Icons.Filled.DragIndicator,
         selectedLabel = when (pillSettings.edgePosition) {
             PillEdgePosition.BOTTOM -> edgeBottomLabel
@@ -664,7 +647,7 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
             valueRange = 0f..100f,
             unit = "%",
             step = 1f,
-            displayTransform = { "${it.toInt()}%" },
+            displayTransform = { "${it.roundToInt()}%" },
             onValueChange = { viewModel.savePillSettings(pillSettings.copy(positionXPct = it)) }
         )
     }
@@ -676,14 +659,14 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
             valueRange = 0f..100f,
             unit = "%",
             step = 1f,
-            displayTransform = { "${it.toInt()}%" },
+            displayTransform = { "${it.roundToInt()}%" },
             onValueChange = { viewModel.savePillSettings(pillSettings.copy(sidePositionPct = it)) }
         )
     }
     Spacer(modifier = Modifier.height(Spacing.md))
     PillPositionPreview(pillSettings.edgePosition, pillSettings.widthDp, pillSettings.heightDp, pillSettings.alpha, pillSettings.sidePositionPct, pillSettings.positionXPct, pillSettings.triggerOnWholeEdge, pillSettings.color)
-    Spacer(modifier = Modifier.height(Spacing.md))
     if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeUpAction == GestureAction.SHOW_DOCK) {
+        Spacer(modifier = Modifier.height(Spacing.sm))
         Text(
             text = stringResource(R.string.pill_swipe_up_activate_hint),
             style = MaterialTheme.typography.bodySmall,
@@ -717,7 +700,7 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
         valueRange = 0f..1f,
         unit = "%",
         step = 0.01f,
-        displayTransform = { "${(it * 100).toInt()}%" },
+        displayTransform = { "${(it * 100).roundToInt()}%" },
         editValueTransform = { (it * 100).roundToInt().toString() },
         parseEditValue = { it.toFloatOrNull()?.div(100f) },
         onValueChange = { viewModel.savePillSettings(pillSettings.copy(alpha = it)) }
@@ -725,6 +708,7 @@ private fun PillSectionContent(viewModel: TaskbarViewModel) {
     Spacer(modifier = Modifier.height(Spacing.md))
     PillColorPicker(
         currentColor = pillSettings.color,
+        bottomPadding = bottomPadding,
         onColorSelected = { viewModel.savePillSettings(pillSettings.copy(color = it)) }
     )
 }
@@ -757,12 +741,11 @@ private fun PillGesturesSectionContent(viewModel: TaskbarViewModel) {
     // Hold-and-drag on a bottom pill collides with the system home/recents gesture.
     val context = LocalContext.current
     if (!(pillSettings.edgePosition == PillEdgePosition.BOTTOM && context.isGestureNavigation())) {
-        Text(stringResource(R.string.pill_hold_drag_label), style = MaterialTheme.typography.bodyMedium)
-        Spacer(modifier = Modifier.height(4.dp))
         val holdDragDisabledLabel = stringResource(R.string.pill_swipe_down_action_disabled)
         val holdDragBrightnessLabel = stringResource(R.string.pill_hold_drag_brightness)
         val holdDragVolumeLabel = stringResource(R.string.pill_hold_drag_volume)
         GradientDropdownField(
+            label = stringResource(R.string.pill_hold_drag_label),
             icon = Icons.Filled.BrightnessMedium,
             selectedLabel = when (pillSettings.holdDragAction) {
                 PillHoldDragAction.BRIGHTNESS -> holdDragBrightnessLabel
@@ -784,6 +767,7 @@ private fun PillGesturesSectionContent(viewModel: TaskbarViewModel) {
                 viewModel.savePillSettings(pillSettings.copy(holdDragAction = action))
             }
         )
+        Spacer(modifier = Modifier.height(Spacing.xs))
         Text(
             text = stringResource(R.string.pill_hold_drag_hint),
             style = MaterialTheme.typography.bodySmall,
@@ -821,24 +805,12 @@ private fun PillGesturesSectionContent(viewModel: TaskbarViewModel) {
     )
     if (pillSettings.edgePosition != PillEdgePosition.BOTTOM && pillSettings.swipeInAction == GestureAction.DISABLED) {
         Spacer(modifier = Modifier.height(Spacing.md))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.pill_restrict_trigger_title), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    stringResource(R.string.pill_restrict_trigger_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = pillSettings.restrictTriggerToPill,
-                onCheckedChange = { viewModel.savePillSettings(pillSettings.copy(restrictTriggerToPill = it)) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.pill_restrict_trigger_title),
+            description = stringResource(R.string.pill_restrict_trigger_desc),
+            checked = pillSettings.restrictTriggerToPill,
+            onCheckedChange = { viewModel.savePillSettings(pillSettings.copy(restrictTriggerToPill = it)) }
+        )
     }
 }
 
@@ -862,9 +834,8 @@ private fun GestureActionDropdown(
         stringResource(R.string.pill_swipe_down_action_lock_screen) to GestureAction.LOCK_SCREEN,
         stringResource(R.string.pill_swipe_down_action_disabled) to GestureAction.DISABLED
     )
-    Text(label, style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(4.dp))
     GradientDropdownField(
+        label = label,
         icon = icon,
         selectedLabel = options.first { it.second == selected }.first,
         options = options,
@@ -884,6 +855,7 @@ private fun GestureActionDropdown(
         }, contentDescription = null) }
     )
     if (hint != null) {
+        Spacer(modifier = Modifier.height(Spacing.xs))
         Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Spacer(modifier = Modifier.height(Spacing.md))
@@ -900,7 +872,7 @@ private fun PillPositionPreview(
     triggerOnWholeEdge: Boolean = false,
     color: Long = 0L
 ) {
-    val pillColor = (if (color != 0L) Color(color) else MaterialTheme.colorScheme.primary).copy(alpha = alpha)
+    val pillColor = (if (color != 0L) Color(color) else MaterialTheme.colorScheme.onBackground).copy(alpha = alpha)
     val triggerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
     val frameColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
     val frameW = 60.dp
@@ -922,32 +894,35 @@ private fun PillPositionPreview(
         ) {
             when (edgePosition) {
                 PillEdgePosition.BOTTOM -> {
+                    val pillW = 28.dp
+                    val bottomOffset = (frameW - pillW) * bottomOffsetFraction
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .width(28.dp)
+                            .width(pillW)
                             .height(10.dp)
+                            .absoluteOffset(x = bottomOffset)
                             .background(triggerColor, RoundedCornerShape(8.dp))
                     )
                     // Pill indicator
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .width(28.dp)
+                            .width(pillW)
                             .height(4.dp)
-                            .offset(x = (bottomOffsetFraction * frameW.value).dp, y = (-3).dp)
+                            .absoluteOffset(x = bottomOffset, y = (-3).dp)
                             .background(pillColor, RoundedCornerShape(percent = 50))
                     )
                 }
                 else -> {
                     val sidePillH = pillH.coerceAtMost(frameH - 4.dp)
-                    val sideOffset = (sideOffsetFraction * frameH.value).dp
-                    val startSide = Alignment.CenterStart to RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp)
-                    val endSide = Alignment.CenterEnd to RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp)
+                    val sideOffset = (frameH - sidePillH) * sideOffsetFraction
+                    val leftSide = AbsoluteAlignment.CenterLeft to AbsoluteRoundedCornerShape(topLeft = 8.dp, bottomLeft = 8.dp)
+                    val rightSide = AbsoluteAlignment.CenterRight to AbsoluteRoundedCornerShape(topRight = 8.dp, bottomRight = 8.dp)
                     val sides = when (edgePosition) {
-                        PillEdgePosition.LEFT -> listOf(startSide)
-                        PillEdgePosition.RIGHT -> listOf(endSide)
-                        else -> listOf(startSide, endSide)
+                        PillEdgePosition.LEFT -> listOf(leftSide)
+                        PillEdgePosition.RIGHT -> listOf(rightSide)
+                        else -> listOf(leftSide, rightSide)
                     }
                     sides.forEach { (alignment, triggerShape) ->
                         Box(
@@ -1090,6 +1065,8 @@ private fun FilledPillSliderTrack(sliderState: SliderState, interactionSource: M
     }
 }
 
+internal fun snapToStep(value: Float, step: Float): Float = (value / step).roundToInt() * step
+
 @Composable
 fun SettingsSlider(
     label: String,
@@ -1098,8 +1075,8 @@ fun SettingsSlider(
     unit: String,
     step: Float,
     sliderSteps: Int = 0,
-    displayTransform: (Float) -> String = { "${it.toInt()} $unit" },
-    editValueTransform: (Float) -> String = { it.toInt().toString() },
+    displayTransform: (Float) -> String = { "${it.roundToInt()} $unit" },
+    editValueTransform: (Float) -> String = { it.roundToInt().toString() },
     parseEditValue: (String) -> Float? = { it.toFloatOrNull() },
     onValueChange: (Float) -> Unit
 ) {
@@ -1112,13 +1089,13 @@ fun SettingsSlider(
     val hapticEnabled = LocalHapticEnabled.current
 
     fun commit(newValue: Float) {
-        val coerced = newValue.coerceIn(valueRange)
+        val coerced = snapToStep(newValue, step).coerceIn(valueRange)
         localValue = coerced
         onValueChange(coerced)
     }
 
     fun commitEdit() {
-        parseEditValue(editText)?.let { commit(it) }
+        parseEditValue(editText)?.takeIf { it.isFinite() }?.let { commit(it) }
         isEditing = false
         hasFocus = false
     }
@@ -1159,7 +1136,17 @@ fun SettingsSlider(
                     )
                 }
                 Box(
-                    modifier = Modifier.widthIn(min = 44.dp),
+                    modifier = Modifier
+                        .then(
+                            if (isEditing) Modifier
+                            else Modifier.clip(CircleShape).clickable {
+                                editText = editValueTransform(localValue)
+                                isEditing = true
+                            }
+                        )
+                        .widthIn(min = 44.dp)
+                        .heightIn(min = 32.dp)
+                        .padding(horizontal = Spacing.xs),
                     contentAlignment = Alignment.Center
                 ) {
                     if (isEditing) {
@@ -1185,13 +1172,10 @@ fun SettingsSlider(
                     } else {
                         Text(
                             displayTransform(localValue),
-                            style = MaterialTheme.typography.bodyMedium,
+                            // Keeps "48 dp" from flipping to "dp 48" in right-to-left languages.
+                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
                             color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.clickable {
-                                editText = editValueTransform(localValue)
-                                isEditing = true
-                            }
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
@@ -1221,6 +1205,17 @@ fun SettingsSlider(
         val sliderInteraction = remember { MutableInteractionSource() }
         Slider(
             state = sliderState,
+            modifier = Modifier
+                .semantics {
+                    contentDescription = label
+                    stateDescription = displayTransform(localValue)
+                }
+                // Material insets the track by half its 4dp thumb, which this slider doesn't draw.
+                .layout { measurable, constraints ->
+                    val inset = 2.dp.roundToPx()
+                    val placeable = measurable.measure(constraints.copy(maxWidth = constraints.maxWidth + 2 * inset))
+                    layout(placeable.width - 2 * inset, placeable.height) { placeable.place(-inset, 0) }
+                },
             interactionSource = sliderInteraction,
             onValueChange = { newValue ->
                 val rangeSize = valueRange.endInclusive - valueRange.start
@@ -1230,7 +1225,7 @@ fun SettingsSlider(
                 if (hapticEnabled && newStep != oldStep) {
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 }
-                localValue = newValue
+                localValue = snapToStep(newValue, step).coerceIn(valueRange)
             },
             onValueChangeFinished = { commit(localValue) },
             track = { FilledPillSliderTrack(it, sliderInteraction) },
@@ -1266,10 +1261,20 @@ private fun segmentBorder(selected: Boolean): BorderStroke = when {
     else -> BorderStroke(0.dp, Color.Transparent)
 }
 
+internal fun tintCounterpart(color: Long): Long? =
+    LIGHT_TINT_PRESETS.zip(DARK_TINT_PRESETS).firstNotNullOfOrNull { (light, dark) ->
+        when (color) {
+            light.second -> dark.second
+            dark.second -> light.second
+            else -> null
+        }
+    }
+
 @Composable
 private fun SurfaceTintColorPicker(
     currentColor: Long,
     themeMode: ThemeMode,
+    bottomPadding: Dp,
     onColorSelected: (Long) -> Unit
 ) {
     var showCustomPicker by rememberSaveable { mutableStateOf(false) }
@@ -1289,15 +1294,17 @@ private fun SurfaceTintColorPicker(
     val isCustomSelected = currentColor != 0L &&
         LIGHT_TINT_PRESETS.none { it.second == currentColor } &&
         DARK_TINT_PRESETS.none { it.second == currentColor }
+    // In System mode a preset stands for its light and dark version, so both show the check.
+    val pairedColor = if (themeMode == ThemeMode.SYSTEM) tintCounterpart(currentColor) else null
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Text(stringResource(R.string.pill_surface_tint_color_label), style = MaterialTheme.typography.bodyMedium)
         Text(
             stringResource(R.string.pill_surface_tint_color_desc),
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(Spacing.xs))
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth().glassSegmentTrack()) {
             listOf(R.string.pill_tint_tab_light, R.string.pill_tint_tab_dark).forEachIndexed { index, labelRes ->
                 SegmentedButton(
@@ -1310,7 +1317,7 @@ private fun SurfaceTintColorPicker(
             }
         }
         Spacer(modifier = Modifier.height(4.dp))
-        val cells: List<Pair<String, Long>?> = presets + null
+        val cells: List<Pair<Int, Long>?> = presets + null
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             cells.chunked(3).forEach { rowCells ->
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
@@ -1327,13 +1334,13 @@ private fun SurfaceTintColorPicker(
                         } else {
                             val (label, colorValue) = cell
                             TintCell(
-                                label = label,
+                                label = stringResource(label),
                                 swatchColor = when {
                                     colorValue != 0L -> Color(colorValue)
                                     selectedTab == 0 -> Color.White
                                     else -> Color(0xFF121212)
                                 },
-                                isSelected = currentColor == colorValue,
+                                isSelected = colorValue == currentColor || colorValue == pairedColor,
                                 onClick = { onColorSelected(colorValue) }
                             )
                         }
@@ -1347,6 +1354,7 @@ private fun SurfaceTintColorPicker(
             Spacer(modifier = Modifier.height(4.dp))
             CustomColorPicker(
                 initialColor = if (isCustomSelected) currentColor else 0xFF808080L,
+                bottomPadding = bottomPadding,
                 onDismiss = { showCustomPicker = false },
                 onConfirm = { color ->
                     onColorSelected(color)
@@ -1360,6 +1368,7 @@ private fun SurfaceTintColorPicker(
 @Composable
 private fun PillColorPicker(
     currentColor: Long,
+    bottomPadding: Dp,
     onColorSelected: (Long) -> Unit
 ) {
     var showCustomPicker by rememberSaveable { mutableStateOf(false) }
@@ -1367,7 +1376,7 @@ private fun PillColorPicker(
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Text(stringResource(R.string.pill_color_label), style = MaterialTheme.typography.bodyMedium)
-        val cells: List<Pair<String, Long>?> = PILL_COLOR_PRESETS + null
+        val cells: List<Pair<Int, Long>?> = PILL_COLOR_PRESETS + null
         cells.chunked(4).forEach { rowCells ->
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 rowCells.forEach { cell ->
@@ -1383,7 +1392,7 @@ private fun PillColorPicker(
                     } else {
                         val (label, colorValue) = cell
                         TintCell(
-                            label = label,
+                            label = stringResource(label),
                             swatchColor = if (colorValue != 0L) Color(colorValue) else MaterialTheme.colorScheme.onBackground,
                             isSelected = currentColor == colorValue,
                             onClick = { onColorSelected(colorValue) }
@@ -1396,6 +1405,7 @@ private fun PillColorPicker(
         if (showCustomPicker) {
             CustomColorPicker(
                 initialColor = if (isCustomSelected) currentColor else 0xFF808080L,
+                bottomPadding = bottomPadding,
                 onDismiss = { showCustomPicker = false },
                 onConfirm = { color ->
                     onColorSelected(color)
@@ -1415,15 +1425,16 @@ private fun RowScope.TintCell(
     onClick: () -> Unit
 ) {
     Surface(
+        selected = isSelected,
         onClick = onClick,
-        modifier = Modifier.weight(1f).glassGloss(MaterialTheme.shapes.large),
+        modifier = Modifier.weight(1f).glassGloss(MaterialTheme.shapes.large).semantics { role = Role.RadioButton },
         shape = MaterialTheme.shapes.large,
         color = glassFill(MaterialTheme.colorScheme.surfaceVariant)
     ) {
     Column(
         modifier = Modifier.padding(vertical = Spacing.md, horizontal = Spacing.xs),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         Box {
             Box(
@@ -1434,10 +1445,11 @@ private fun RowScope.TintCell(
                 contentAlignment = Alignment.Center
             ) {
                 if (showPlus) {
-                    Text(
-                        "+",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -1478,12 +1490,34 @@ internal fun <T> GradientDropdownField(
     isSelected: (T) -> Boolean,
     onSelect: (T) -> Unit,
     optionIcon: (@Composable (T) -> Unit)? = null,
-    alwaysMenu: Boolean = false
+    alwaysMenu: Boolean = false,
+    label: String? = null,
+    description: String? = null
 ) {
-    if (options.size <= 3 && !alwaysMenu) {
-        ConnectedOptionGroup(options = options, isSelected = isSelected, onSelect = onSelect, optionIcon = optionIcon)
-        return
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        if (label != null) Column {
+            Text(label, style = MaterialTheme.typography.bodyMedium)
+            if (description != null) Text(
+                description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (options.size <= 3 && !alwaysMenu) ConnectedOptionGroup(options, isSelected, onSelect, optionIcon)
+        else OptionMenu(label, icon, selectedLabel, options, isSelected, onSelect, optionIcon)
     }
+}
+
+@Composable
+private fun <T> OptionMenu(
+    label: String?,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    selectedLabel: String,
+    options: List<Pair<String, T>>,
+    isSelected: (T) -> Boolean,
+    onSelect: (T) -> Unit,
+    optionIcon: (@Composable (T) -> Unit)?
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         val height = SplitButtonDefaults.MediumContainerHeight
@@ -1500,7 +1534,9 @@ internal fun <T> GradientDropdownField(
                     colors = colors,
                     border = glassRim(),
                     contentPadding = SplitButtonDefaults.leadingButtonContentPaddingFor(height),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().semantics {
+                        if (label != null) contentDescription = "$label: $selectedLabel"
+                    }
                 ) {
                     // The selected option's own icon (e.g. the shape preview) beats the generic one.
                     val selectedValue = options.firstOrNull { isSelected(it.second) }?.second
@@ -1520,6 +1556,8 @@ internal fun <T> GradientDropdownField(
                 SplitButtonDefaults.TrailingButton(
                     checked = expanded,
                     onCheckedChange = { expanded = it },
+                    // Opens the same menu as the leading button, so screen readers only need that one.
+                    modifier = Modifier.clearAndSetSemantics {},
                     shapes = SplitButtonDefaults.trailingButtonShapesFor(height),
                     colors = colors,
                     border = glassRim(),
@@ -1592,7 +1630,7 @@ private fun <T> ConnectedOptionGroup(
     optionIcon: (@Composable (T) -> Unit)?
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
     ) {
         options.forEachIndexed { index, (label, value) ->
@@ -1629,6 +1667,7 @@ private fun <T> ConnectedOptionGroup(
 @Composable
 private fun CustomColorPicker(
     initialColor: Long,
+    bottomPadding: Dp,
     onDismiss: () -> Unit,
     onConfirm: (Long) -> Unit
 ) {
@@ -1637,13 +1676,16 @@ private fun CustomColorPicker(
     var shade by rememberSaveable { mutableFloatStateOf(0.5f) }
     val picked = shadeOf(base, shade)
     val density = LocalDensity.current
+    val requester = remember { BringIntoViewRequester() }
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    LaunchedEffect(Unit) {
+        val placed = snapshotFlow { size }.first { it != IntSize.Zero }
+        val clearance = with(density) { (bottomPadding + Spacing.lg).toPx() }
+        requester.bringIntoView(Rect(0f, 0f, placed.width.toFloat(), placed.height + clearance))
+    }
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
-            .padding(Spacing.lg),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(requester).onSizeChanged { size = it },
         verticalArrangement = Arrangement.spacedBy(Spacing.md)
     ) {
         Text(stringResource(R.string.pill_custom_color_dialog_title), style = MaterialTheme.typography.titleSmall)
@@ -1671,10 +1713,11 @@ private fun CustomColorPicker(
                                             else MaterialTheme.colorScheme.outlineVariant,
                                             RoundedCornerShape(3.dp)
                                         )
-                                        .clickable {
+                                        .selectable(selected = selected, role = Role.RadioButton) {
                                             base = color
                                             shade = 0.5f
                                         }
+                                        .semantics { contentDescription = hexOf(color) }
                                 )
                             }
                         }
@@ -1721,7 +1764,7 @@ private fun CustomColorPicker(
                     .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(6.dp))
             )
             Text(
-                "#%06X".format(picked.toArgb() and 0xFFFFFF),
+                hexOf(picked),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End
@@ -1729,7 +1772,7 @@ private fun CustomColorPicker(
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.End)
         ) {
             GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.pill_custom_color_cancel_button)) }
             GlassTextButton(onClick = { onConfirm(picked.toArgb().toLong() and 0xFFFFFFFFL) }) {
@@ -1738,6 +1781,8 @@ private fun CustomColorPicker(
         }
     }
 }
+
+private fun hexOf(color: Color) = "#%06X".format(color.toArgb() and 0xFFFFFF)
 
 private fun shadeOf(base: Color, fraction: Float): Color =
     if (fraction <= 0.5f) lerp(lerp(base, Color.White, 0.7f), base, fraction / 0.5f)

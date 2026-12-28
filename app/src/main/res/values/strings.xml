@@ -32,7 +32,7 @@
     <string name="update_downloaded_message">An update has been downloaded</string>
     <string name="update_downloaded_action">Restart</string>
 
-    <string name="dock_all_apps_button_label">All Apps Button</string>
+    <string name="dock_all_apps_button_label">App Menu Button</string>
     <string name="dock_app_menu_side_left">Left</string>
     <string name="dock_app_menu_side_right">Right</string>
     <string name="dock_corner_radius_label">Corner Radius</string>
@@ -49,7 +49,7 @@
     <string name="dock_pinned_icon_padding_label">Pinned Icon Padding</string>
     <string name="dock_pinned_icon_size_label">Pinned App Icon Size</string>
     <string name="dock_quick_controls_size_label">Quick Controls Size</string>
-    <string name="pill_alpha_transparency_label">Transparency</string>
+    <string name="pill_alpha_transparency_label">Opacity</string>
     <string name="pill_color_label">Color</string>
     <string name="pill_custom_color_apply_button">Apply</string>
     <string name="pill_custom_color_cancel_button">Cancel</string>
@@ -63,8 +63,8 @@
     <string name="pill_edge_right">Right</string>
     <string name="pill_grain_label">Grain</string>
     <string name="pill_blur_label">Blur</string>
-    <string name="pill_blur_tint_label">Tint over blur</string>
-    <string name="pill_blur_tint_alpha_label">Tint strength</string>
+    <string name="pill_blur_tint_label">Tint Over Blur</string>
+    <string name="pill_blur_tint_alpha_label">Tint Strength</string>
     <string name="pill_height_label">Height</string>
     <string name="pill_icon_shape_circle">Circle</string>
     <string name="pill_icon_shape_cookie">Cookie</string>
@@ -96,8 +96,8 @@
     <string name="pill_hold_drag_hint">Hold the pill briefly, then drag up or down.</string>
     <string name="pill_action_requires_accessibility">Requires accessibility service</string>
     <string name="pill_panel_outline_label">Panel Outline</string>
-    <string name="pill_position_along_edge_label">Position along edge</string>
-    <string name="pill_position_from_bottom_label">Position from bottom</string>
+    <string name="pill_position_along_edge_label">Position Along Edge</string>
+    <string name="pill_position_from_bottom_label">Position From Bottom</string>
     <string name="pill_position_label">Position</string>
     <string name="pill_restrict_trigger_desc">Only the pill area responds to gestures, not the whole edge</string>
     <string name="pill_restrict_trigger_title">Restrict Trigger to Pill</string>
@@ -108,7 +108,7 @@
     <string name="pill_slider_increase_content_description">Increase %1$s</string>
     <string name="pill_surface_tint_color_desc">Applies to the dock and app menu</string>
     <string name="pill_surface_tint_color_label">Surface Tint Color</string>
-    <string name="pill_swipe_up_activate_hint">Swipe Up in Trigger Area to Activate the Dock</string>
+    <string name="pill_swipe_up_activate_hint">Swipe up in the trigger area to show the dock</string>
     <string name="pill_swipe_up_hint">Swipe Up works better on 3-button navigation devices</string>
     <string name="pill_theme_dark">Dark</string>
     <string name="pill_theme_light">Light</string>
@@ -117,8 +117,29 @@
     <string name="pill_theme_style_solid">Solid</string>
     <string name="pill_theme_style_transparent">Transparent</string>
     <string name="pill_theme_system">System</string>
-    <string name="pill_theme_transparency_label">Transparency</string>
+    <string name="pill_theme_transparency_label">Opacity</string>
     <string name="pill_tint_custom_label">Custom</string>
+    <string name="color_auto">Auto</string>
+    <string name="color_cream">Cream</string>
+    <string name="color_sand">Sand</string>
+    <string name="color_blush">Blush</string>
+    <string name="color_sky">Sky</string>
+    <string name="color_mint">Mint</string>
+    <string name="color_lavender">Lavender</string>
+    <string name="color_pearl">Pearl</string>
+    <string name="color_midnight">Midnight</string>
+    <string name="color_navy">Navy</string>
+    <string name="color_deep_purple">Deep Purple</string>
+    <string name="color_slate">Slate</string>
+    <string name="color_charcoal">Charcoal</string>
+    <string name="color_forest">Forest</string>
+    <string name="color_espresso">Espresso</string>
+    <string name="color_white">White</string>
+    <string name="color_black">Black</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_green">Green</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_pink">Pink</string>
     <string name="pill_tint_tab_dark">Dark</string>
     <string name="pill_tint_tab_light">Light</string>
     <string name="pill_trigger_area_label">Trigger Area</string>
@@ -138,7 +159,7 @@
     <string name="settings_always_show_panel_title">Always Show Panel</string>
     <string name="settings_app_grid_columns_label">Columns</string>
     <string name="settings_app_grid_icon_size_label">Icon Size</string>
-    <string name="settings_app_order_sort_by">Sort by</string>
+    <string name="settings_app_order_sort_by">Sort By</string>
     <string name="settings_app_order_name">Name</string>
     <string name="settings_app_order_install">Install</string>
     <string name="settings_app_order_usage">Usage</string>
@@ -257,7 +278,7 @@
     <string name="settings_restore_button">Restore Settings</string>
     <string name="settings_restore_dialog_message">Replace your current settings, pinned apps and app groups with the ones in this backup? This cannot be undone.</string>
     <string name="settings_search_card_title">Search</string>
-    <string name="settings_show_control_labels_title">Show control labels</string>
+    <string name="settings_show_control_labels_title">Show Control Labels</string>
     <string name="settings_show_music_panel_desc">Floats above the dock when media is playing</string>
     <string name="settings_show_music_panel_title">Show Music Panel</string>
     <string name="settings_show_recent_apps_desc">Show your 5 most recently opened apps when you tap the search bar</string>
@@ -473,7 +494,7 @@
     <string name="settings_pill_centered_desc">Show the icons pill in the middle above the Dock instead of on the App Menu button\'s side.</string>
     <string name="settings_hide_app_menu_title">Hide App Menu</string>
     <string name="settings_hide_app_menu_desc">Remove the App Menu button from the dock. A pill gesture can still open the menu.</string>
-    <string name="dock_hide_info_line_label">Hide time, date &amp; battery</string>
+    <string name="dock_hide_info_line_label">Hide Time, Date &amp; Battery</string>
     <string name="pill_custom_color_hex_label">Color</string>
     <string name="settings_about_card_title">About</string>
     <string name="settings_about_version">Version %1$s</string>

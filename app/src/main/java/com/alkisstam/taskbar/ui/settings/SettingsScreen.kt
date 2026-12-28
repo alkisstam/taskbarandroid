@@ -1188,7 +1188,7 @@ private fun AppGroupPreview(
 ) {
     Column(
         modifier = Modifier.alpha(if (group.enabled) 1f else 0.5f),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
     ) {
         Text(
             text = group.name,
@@ -1669,11 +1669,6 @@ internal fun AppMenuCard(viewModel: TaskbarViewModel) {
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-                Text(
-                    text = stringResource(R.string.settings_app_order_sort_by),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
                 val appSortOrder by viewModel.appSortOrder.collectAsState()
                 val options = listOf(
                     stringResource(R.string.settings_app_order_name) to AppSortOrder.NAME,
@@ -1681,6 +1676,7 @@ internal fun AppMenuCard(viewModel: TaskbarViewModel) {
                     stringResource(R.string.settings_app_order_usage) to AppSortOrder.USAGE
                 )
                 GradientDropdownField(
+                    label = stringResource(R.string.settings_app_order_sort_by),
                     icon = Icons.Filled.SortByAlpha,
                     selectedLabel = options.first { it.second == appSortOrder }.first,
                     options = options,
@@ -1701,10 +1697,10 @@ internal fun AppMenuCard(viewModel: TaskbarViewModel) {
                     unit = "",
                     step = 1f,
                     sliderSteps = 2,
-                    displayTransform = { "${it.toInt()}" },
+                    displayTransform = { "${it.roundToInt()}" },
                     onValueChange = { viewModel.setAppGridColumns(it.roundToInt()) }
                 )
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(Spacing.md))
                 SettingsSlider(
                     label = stringResource(R.string.settings_app_grid_icon_size_label),
                     value = appGridIconSize,
@@ -2202,7 +2198,7 @@ private fun ControlGridItem(
 }
 
 @Composable
-private fun SettingSwitchRow(
+internal fun SettingSwitchRow(
     title: String,
     description: String?,
     checked: Boolean,

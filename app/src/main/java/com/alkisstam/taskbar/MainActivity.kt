@@ -14,6 +14,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
@@ -107,6 +108,8 @@ class MainActivity : AppCompatActivity() {
         hasBatteryOptimizationExcluded = getBatteryOptimizationExcluded()
 
         setContent {
+            val systemDark = isSystemInDarkTheme()
+            LaunchedEffect(systemDark) { taskbarViewModel.setSystemDarkTheme(systemDark) }
             val themeMode by taskbarViewModel.themeMode.collectAsState()
             val hasAccessibilityPermission by taskbarViewModel.isAccessibilityEnabled.collectAsState()
             val onboardingComplete by taskbarViewModel.onboardingComplete.collectAsState()
