@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">ברירת המחדל של המערכת</string>
     <string name="settings_music_panel_notification_required_desc">דורש גישה להתראות כדי לקרוא פרטי רצועה ולשלוט בהשמעה.</string>
     <string name="settings_music_panel_title">לוח מוזיקה</string>
-    <string name="settings_navbar_overlay_active_desc">שירות הנגישות פעיל. שכבת-העל תופיע מעל שורת הניווט.</string>
-    <string name="settings_navbar_overlay_enable_desc">הפעל את שירות הנגישות של Floating Dock כדי שהשכבת-העל תוצג מעל שורת הניווט של המערכת, ולמנוע ממנה לחסום הקשות במסכים רגישים באפליקציות אחרות (למשל Play Store, בנקאות, ארנק).</string>
-    <string name="settings_navbar_overlay_title">שכבת-על לשורת הניווט</string>
     <string name="settings_no_controls_enabled_desc">לא הופעלו פקדים. הפעל כמה מהם למטה.</string>
     <string name="settings_no_email_app_toast">לא נמצאה אפליקציית אימייל</string>
     <string name="settings_no_link_app_toast">לא נמצאה אפליקציה לפתיחת הקישור</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">פקדים מהירים</string>
     <string name="settings_recent_apps_title">אפליקציות אחרונות</string>
     <string name="settings_reset_button">איפוס ההגדרות לברירת המחדל</string>
-    <string name="settings_reset_card_title">איפוס</string>
     <string name="settings_reset_confirm_button">איפוס</string>
     <string name="settings_reset_dialog_cancel_button">ביטול</string>
     <string name="settings_reset_dialog_message">לאפס את כל ההגדרות לברירת המחדל? גם רשימות האפליקציות המוצמדות, קבוצות האפליקציות והאפליקציות המוסתרות יימחקו. לא ניתן לבטל פעולה זו.</string>

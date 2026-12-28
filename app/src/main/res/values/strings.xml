@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">System Default</string>
     <string name="settings_music_panel_notification_required_desc">Requires Notification Access to read track info and control playback.</string>
     <string name="settings_music_panel_title">Music Panel</string>
-    <string name="settings_navbar_overlay_active_desc">Accessibility Service is active. The overlay will appear above the navigation bar.</string>
-    <string name="settings_navbar_overlay_enable_desc">Enable the Floating Dock Accessibility Service to draw the overlay above the system navigation bar, and to stop it blocking taps on sensitive screens in other apps (e.g. Play Store, banking, wallet).</string>
-    <string name="settings_navbar_overlay_title">Navigation Bar Overlay</string>
     <string name="settings_no_controls_enabled_desc">No controls enabled. Enable some below.</string>
     <string name="settings_no_email_app_toast">No email app found</string>
     <string name="settings_no_link_app_toast">No app found to open link</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Quick Controls</string>
     <string name="settings_recent_apps_title">Recent Apps</string>
     <string name="settings_reset_button">Reset Settings to Default</string>
-    <string name="settings_reset_card_title">Reset</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Cancel</string>
     <string name="settings_reset_dialog_message">Reset all settings to default? Your pinned apps, app groups and hidden apps will be cleared too. This cannot be undone.</string>

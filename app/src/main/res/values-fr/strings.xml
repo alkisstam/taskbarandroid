@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Paramètre système</string>
     <string name="settings_music_panel_notification_required_desc">Nécessite l\'accès aux notifications pour lire les infos de la piste et contrôler la lecture.</string>
     <string name="settings_music_panel_title">Panneau musique</string>
-    <string name="settings_navbar_overlay_active_desc">Le service d\'accessibilité est actif. La superposition apparaîtra au-dessus de la barre de navigation.</string>
-    <string name="settings_navbar_overlay_enable_desc">Activez le service d\'accessibilité Floating Dock pour que la superposition s\'affiche au-dessus de la barre de navigation système, et pour l\'empêcher de bloquer les appuis sur des écrans sensibles d\'autres applications (Play Store, banque, portefeuille, etc.).</string>
-    <string name="settings_navbar_overlay_title">Superposition de la barre de navigation</string>
     <string name="settings_no_controls_enabled_desc">Aucun contrôle activé. Activez-en ci-dessous.</string>
     <string name="settings_no_email_app_toast">Aucune application de messagerie trouvée</string>
     <string name="settings_no_link_app_toast">Aucune application trouvée pour ouvrir le lien</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Contrôles rapides</string>
     <string name="settings_recent_apps_title">Applications récentes</string>
     <string name="settings_reset_button">Réinitialiser les paramètres par défaut</string>
-    <string name="settings_reset_card_title">Réinitialisation</string>
     <string name="settings_reset_confirm_button">Réinitialiser</string>
     <string name="settings_reset_dialog_cancel_button">Annuler</string>
     <string name="settings_reset_dialog_message">Réinitialiser tous les paramètres par défaut ? Les apps épinglées, les groupes d\'apps et les apps masquées seront aussi effacés. Cette action est irréversible.</string>

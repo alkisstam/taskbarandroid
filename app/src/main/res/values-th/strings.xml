@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="settings_music_panel_notification_required_desc">ต้องมีสิทธิ์เข้าถึงการแจ้งเตือนเพื่ออ่านข้อมูลเพลงและควบคุมการเล่น</string>
     <string name="settings_music_panel_title">แผงเพลง</string>
-    <string name="settings_navbar_overlay_active_desc">บริการการเข้าถึงพิเศษเปิดใช้งานอยู่ โอเวอร์เลย์จะแสดงทับแถบนำทาง</string>
-    <string name="settings_navbar_overlay_enable_desc">เปิดใช้บริการการเข้าถึงพิเศษของ Floating Dock เพื่อให้โอเวอร์เลย์แสดงทับแถบนำทางของระบบ และป้องกันไม่ให้บล็อกการแตะบนหน้าจอที่มีความละเอียดอ่อนในแอปอื่น (เช่น Play Store, แอปธนาคาร, กระเป๋าเงิน)</string>
-    <string name="settings_navbar_overlay_title">โอเวอร์เลย์แถบนำทาง</string>
     <string name="settings_no_controls_enabled_desc">ยังไม่ได้เปิดใช้ตัวควบคุมใดๆ เปิดใช้บางส่วนด้านล่าง</string>
     <string name="settings_no_email_app_toast">ไม่พบแอปอีเมล</string>
     <string name="settings_no_link_app_toast">ไม่พบแอปสำหรับเปิดลิงก์</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">ควบคุมด่วน</string>
     <string name="settings_recent_apps_title">แอปล่าสุด</string>
     <string name="settings_reset_button">รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้น</string>
-    <string name="settings_reset_card_title">รีเซ็ต</string>
     <string name="settings_reset_confirm_button">รีเซ็ต</string>
     <string name="settings_reset_dialog_cancel_button">ยกเลิก</string>
     <string name="settings_reset_dialog_message">รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่ รายการแอปที่ปักหมุด กลุ่มแอป และแอปที่ซ่อนไว้จะถูกล้างด้วย การกระทำนี้ไม่สามารถย้อนกลับได้</string>

@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">افتراضي النظام</string>
     <string name="settings_music_panel_notification_required_desc">يتطلب الوصول إلى الإشعارات لقراءة معلومات المقطع والتحكم في التشغيل.</string>
     <string name="settings_music_panel_title">لوحة الموسيقى</string>
-    <string name="settings_navbar_overlay_active_desc">خدمة إمكانية الوصول نشطة. سيظهر التراكب فوق شريط التنقل.</string>
-    <string name="settings_navbar_overlay_enable_desc">فعّل خدمة إمكانية الوصول الخاصة بـ Floating Dock ليظهر التراكب فوق شريط التنقل الخاص بالنظام، ولمنعه من حظر النقرات على الشاشات الحساسة في تطبيقات أخرى (مثل متجر Play، التطبيقات المصرفية، والمحفظة).</string>
-    <string name="settings_navbar_overlay_title">تراكب شريط التنقل</string>
     <string name="settings_no_controls_enabled_desc">لا توجد عناصر تحكم مفعّلة. فعّل بعضها أدناه.</string>
     <string name="settings_no_email_app_toast">لم يتم العثور على تطبيق بريد إلكتروني</string>
     <string name="settings_no_link_app_toast">لم يتم العثور على تطبيق لفتح الرابط</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">عناصر التحكم السريع</string>
     <string name="settings_recent_apps_title">التطبيقات الأخيرة</string>
     <string name="settings_reset_button">إعادة تعيين الإعدادات إلى الافتراضي</string>
-    <string name="settings_reset_card_title">إعادة التعيين</string>
     <string name="settings_reset_confirm_button">إعادة التعيين</string>
     <string name="settings_reset_dialog_cancel_button">إلغاء</string>
     <string name="settings_reset_dialog_message">هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟ سيتم أيضًا مسح التطبيقات المثبتة ومجموعات التطبيقات والتطبيقات المخفية. لا يمكن التراجع عن هذا الإجراء.</string>

@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">सिस्टम डिफ़ॉल्ट</string>
     <string name="settings_music_panel_notification_required_desc">ट्रैक जानकारी पढ़ने और प्लेबैक नियंत्रित करने के लिए सूचना एक्सेस आवश्यक है।</string>
     <string name="settings_music_panel_title">म्यूजिक पैनल</string>
-    <string name="settings_navbar_overlay_active_desc">एक्सेसिबिलिटी सेवा सक्रिय है। ओवरले नेविगेशन बार के ऊपर दिखाई देगा।</string>
-    <string name="settings_navbar_overlay_enable_desc">ओवरले को सिस्टम नेविगेशन बार के ऊपर दिखाने के लिए Floating Dock एक्सेसिबिलिटी सेवा सक्षम करें, और इसे अन्य ऐप्स की संवेदनशील स्क्रीन (जैसे Play Store, बैंकिंग, वॉलेट) पर टैप ब्लॉक करने से रोकें।</string>
-    <string name="settings_navbar_overlay_title">नेविगेशन बार ओवरले</string>
     <string name="settings_no_controls_enabled_desc">कोई नियंत्रण सक्षम नहीं है। नीचे कुछ सक्षम करें।</string>
     <string name="settings_no_email_app_toast">कोई ईमेल ऐप नहीं मिला</string>
     <string name="settings_no_link_app_toast">लिंक खोलने के लिए कोई ऐप नहीं मिला</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">क्विक कंट्रोल्स</string>
     <string name="settings_recent_apps_title">हाल के ऐप्स</string>
     <string name="settings_reset_button">सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें</string>
-    <string name="settings_reset_card_title">रीसेट करें</string>
     <string name="settings_reset_confirm_button">रीसेट करें</string>
     <string name="settings_reset_dialog_cancel_button">रद्द करें</string>
     <string name="settings_reset_dialog_message">सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? पिन किए गए ऐप्स, ऐप समूह और छिपे हुए ऐप्स की सूची भी साफ़ हो जाएगी। इसे पूर्ववत नहीं किया जा सकता।</string>

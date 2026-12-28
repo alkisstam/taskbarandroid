@@ -293,7 +293,8 @@ Spacing uses five steps: 4, 8, 12, 16 and 24dp. Sixteen is the padding of cards 
 - **Dock:** centered at the bottom. It wraps its content up to 98%, 94% or 88% of the screen width, with a bottom gap of at least 20, 28 or 40dp, depending on the Dock Padding setting. It never sits on the navigation bar.
 - **Dock row:** 60dp tall by default, with 42dp app icons and 8dp between them. It grows when larger icons or controls need the room.
 - **Wide panels:** clipboard, notes, notification history, quick settings and calculator stop growing at 720dp wide, so tablets don't get edge-to-edge sheets.
-- **Settings:** a single column of cards, with 88dp plus the navigation bar left clear at the bottom for the floating tab bar.
+- **Settings:** a single column of cards 16dp apart, with 88dp plus the navigation bar left clear at the bottom for the floating tab bar.
+- **General tab:** cards come in groups, 8dp apart inside a group and 24dp between groups: dock status, dock behavior, phone setup, then backup and app info.
 - **Narrow windows:** below 360dp wide, the tab bar drops its text label and tightens its padding.
 - **Short landscape:** below 600dp tall, the app menu hides its recent apps row.
 

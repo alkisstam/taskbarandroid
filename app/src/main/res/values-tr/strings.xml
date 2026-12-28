@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Sistem Varsayılanı</string>
     <string name="settings_music_panel_notification_required_desc">Parça bilgisini okumak ve oynatmayı kontrol etmek için Bildirim Erişimi gerektirir.</string>
     <string name="settings_music_panel_title">Müzik Paneli</string>
-    <string name="settings_navbar_overlay_active_desc">Erişilebilirlik Hizmeti etkin. Kaplama, gezinme çubuğunun üzerinde görünecek.</string>
-    <string name="settings_navbar_overlay_enable_desc">Kaplamanın sistem gezinme çubuğunun üzerinde görüntülenmesi ve diğer uygulamalardaki hassas ekranlarda (ör. Play Store, bankacılık, cüzdan) dokunuşları engellememesi için Floating Dock Erişilebilirlik Hizmetini etkinleştirin.</string>
-    <string name="settings_navbar_overlay_title">Gezinme Çubuğu Kaplaması</string>
     <string name="settings_no_controls_enabled_desc">Hiçbir kontrol etkin değil. Aşağıdan birkaçını etkinleştirin.</string>
     <string name="settings_no_email_app_toast">E-posta uygulaması bulunamadı</string>
     <string name="settings_no_link_app_toast">Bağlantıyı açacak uygulama bulunamadı</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Hızlı Kontroller</string>
     <string name="settings_recent_apps_title">Son Kullanılan Uygulamalar</string>
     <string name="settings_reset_button">Ayarları Varsayılana Sıfırla</string>
-    <string name="settings_reset_card_title">Sıfırla</string>
     <string name="settings_reset_confirm_button">Sıfırla</string>
     <string name="settings_reset_dialog_cancel_button">İptal</string>
     <string name="settings_reset_dialog_message">Tüm ayarlar varsayılana sıfırlansın mı? Sabitlenmiş uygulamalar, uygulama grupları ve gizli uygulamalar listeleri de temizlenir. Bu işlem geri alınamaz.</string>

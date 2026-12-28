@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Systemstandard</string>
     <string name="settings_music_panel_notification_required_desc">Erfordert Benachrichtigungszugriff, um Titelinfos zu lesen und die Wiedergabe zu steuern.</string>
     <string name="settings_music_panel_title">Musik-Panel</string>
-    <string name="settings_navbar_overlay_active_desc">Der Bedienungshilfen-Dienst ist aktiv. Das Overlay erscheint über der Navigationsleiste.</string>
-    <string name="settings_navbar_overlay_enable_desc">Aktiviere den Floating Dock-Bedienungshilfen-Dienst, damit das Overlay über der System-Navigationsleiste angezeigt wird und keine Tipps auf sicherheitsrelevanten Bildschirmen anderer Apps blockiert (z. B. Play Store, Banking, Wallet).</string>
-    <string name="settings_navbar_overlay_title">Navigationsleisten-Overlay</string>
     <string name="settings_no_controls_enabled_desc">Keine Steuerelemente aktiviert. Aktiviere unten welche.</string>
     <string name="settings_no_email_app_toast">Keine E-Mail-App gefunden</string>
     <string name="settings_no_link_app_toast">Keine App gefunden, um den Link zu öffnen</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Schnellzugriffe</string>
     <string name="settings_recent_apps_title">Zuletzt verwendete Apps</string>
     <string name="settings_reset_button">Einstellungen auf Standard zurücksetzen</string>
-    <string name="settings_reset_card_title">Zurücksetzen</string>
     <string name="settings_reset_confirm_button">Zurücksetzen</string>
     <string name="settings_reset_dialog_cancel_button">Abbrechen</string>
     <string name="settings_reset_dialog_message">Alle Einstellungen auf Standard zurücksetzen? Angeheftete Apps, App-Gruppen und ausgeblendete Apps werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.</string>

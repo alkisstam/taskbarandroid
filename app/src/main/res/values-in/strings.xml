@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Bawaan Sistem</string>
     <string name="settings_music_panel_notification_required_desc">Memerlukan Akses Notifikasi untuk membaca info lagu dan mengontrol pemutaran.</string>
     <string name="settings_music_panel_title">Panel Musik</string>
-    <string name="settings_navbar_overlay_active_desc">Layanan Aksesibilitas aktif. Overlay akan muncul di atas bilah navigasi.</string>
-    <string name="settings_navbar_overlay_enable_desc">Aktifkan Layanan Aksesibilitas Floating Dock agar overlay tampil di atas bilah navigasi sistem, dan agar tidak memblokir ketukan pada layar sensitif di aplikasi lain (misalnya Play Store, perbankan, dompet).</string>
-    <string name="settings_navbar_overlay_title">Overlay Bilah Navigasi</string>
     <string name="settings_no_controls_enabled_desc">Tidak ada kontrol yang diaktifkan. Aktifkan beberapa di bawah ini.</string>
     <string name="settings_no_email_app_toast">Tidak ada aplikasi email yang ditemukan</string>
     <string name="settings_no_link_app_toast">Tidak ada aplikasi yang ditemukan untuk membuka tautan</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Kontrol Cepat</string>
     <string name="settings_recent_apps_title">Aplikasi Terbaru</string>
     <string name="settings_reset_button">Kembalikan Pengaturan ke Bawaan</string>
-    <string name="settings_reset_card_title">Reset</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Batal</string>
     <string name="settings_reset_dialog_message">Kembalikan semua pengaturan ke bawaan? Daftar aplikasi yang disematkan, grup aplikasi, dan aplikasi tersembunyi juga akan dihapus. Tindakan ini tidak dapat dibatalkan.</string>

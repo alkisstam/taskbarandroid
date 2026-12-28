@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Predeterminado del sistema</string>
     <string name="settings_music_panel_notification_required_desc">Requiere acceso a las notificaciones para leer la información de la pista y controlar la reproducción.</string>
     <string name="settings_music_panel_title">Panel de música</string>
-    <string name="settings_navbar_overlay_active_desc">El servicio de accesibilidad está activo. La superposición aparecerá sobre la barra de navegación.</string>
-    <string name="settings_navbar_overlay_enable_desc">Activa el Servicio de Accesibilidad de Floating Dock para que la superposición se muestre sobre la barra de navegación del sistema, y para evitar que bloquee los toques en pantallas sensibles de otras apps (por ejemplo, Play Store, banca o billetera).</string>
-    <string name="settings_navbar_overlay_title">Superposición sobre la barra de navegación</string>
     <string name="settings_no_controls_enabled_desc">No hay controles activados. Activa algunos abajo.</string>
     <string name="settings_no_email_app_toast">No se encontró ninguna app de correo</string>
     <string name="settings_no_link_app_toast">No se encontró ninguna app para abrir el enlace</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Controles rápidos</string>
     <string name="settings_recent_apps_title">Aplicaciones recientes</string>
     <string name="settings_reset_button">Restablecer configuración predeterminada</string>
-    <string name="settings_reset_card_title">Restablecer</string>
     <string name="settings_reset_confirm_button">Restablecer</string>
     <string name="settings_reset_dialog_cancel_button">Cancelar</string>
     <string name="settings_reset_dialog_message">¿Restablecer toda la configuración a los valores predeterminados? También se borrarán las apps fijadas, los grupos de apps y las apps ocultas. Esta acción no se puede deshacer.</string>

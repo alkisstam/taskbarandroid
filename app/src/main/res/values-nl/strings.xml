@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Systeemstandaard</string>
     <string name="settings_music_panel_notification_required_desc">Vereist meldingstoegang om nummerinfo te lezen en afspelen te bedienen.</string>
     <string name="settings_music_panel_title">Muziekpaneel</string>
-    <string name="settings_navbar_overlay_active_desc">De toegankelijkheidsservice is actief. De overlay verschijnt boven de navigatiebalk.</string>
-    <string name="settings_navbar_overlay_enable_desc">Schakel de Floating Dock-toegankelijkheidsservice in zodat de overlay boven de systeemnavigatiebalk wordt weergegeven, en om te voorkomen dat deze tikken blokkeert op gevoelige schermen in andere apps (bijv. Play Store, bankieren, wallet).</string>
-    <string name="settings_navbar_overlay_title">Navigatiebalkoverlay</string>
     <string name="settings_no_controls_enabled_desc">Geen bedieningselementen ingeschakeld. Schakel er hieronder een paar in.</string>
     <string name="settings_no_email_app_toast">Geen e-mailapp gevonden</string>
     <string name="settings_no_link_app_toast">Geen app gevonden om de link te openen</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Snelle bediening</string>
     <string name="settings_recent_apps_title">Recente apps</string>
     <string name="settings_reset_button">Instellingen herstellen naar standaard</string>
-    <string name="settings_reset_card_title">Herstellen</string>
     <string name="settings_reset_confirm_button">Herstellen</string>
     <string name="settings_reset_dialog_cancel_button">Annuleren</string>
     <string name="settings_reset_dialog_message">Alle instellingen herstellen naar standaard? Je vastgezette apps, appgroepen en verborgen apps worden ook gewist. Dit kan niet ongedaan worden gemaakt.</string>

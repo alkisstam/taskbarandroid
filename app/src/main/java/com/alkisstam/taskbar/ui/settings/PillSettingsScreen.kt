@@ -140,6 +140,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.data.AppMenuButtonSide
 import com.alkisstam.taskbar.data.DARK_TINT_PRESETS
@@ -203,7 +213,8 @@ fun PillSettingsScreen(
             title = stringResource(R.string.pill_theme_section_title),
             summary = sectionSummary(R.string.pill_theme_style_label, R.string.pill_surface_tint_color_label),
             expanded = themeExpanded,
-            onToggle = { themeExpanded = !themeExpanded }
+            onToggle = { themeExpanded = !themeExpanded },
+            bottomPadding = bottomPadding
         ) {
             ThemeSectionContent(viewModel)
         }
@@ -212,7 +223,8 @@ fun PillSettingsScreen(
             title = stringResource(R.string.pill_dock_size_appearance_section_title),
             summary = sectionSummary(R.string.dock_height_label, R.string.dock_corner_radius_label, R.string.dock_edge_padding_label, R.string.dock_all_apps_button_label),
             expanded = dockExpanded,
-            onToggle = { dockExpanded = !dockExpanded }
+            onToggle = { dockExpanded = !dockExpanded },
+            bottomPadding = bottomPadding
         ) {
             DockSectionContent(viewModel)
         }
@@ -221,7 +233,8 @@ fun PillSettingsScreen(
             title = stringResource(R.string.design_app_icons_section_title),
             summary = sectionSummary(R.string.settings_app_grid_icon_size_label, R.string.dock_icon_shape_label, R.string.dock_icon_pack_label),
             expanded = iconsExpanded,
-            onToggle = { iconsExpanded = !iconsExpanded }
+            onToggle = { iconsExpanded = !iconsExpanded },
+            bottomPadding = bottomPadding
         ) {
             IconsSectionContent(viewModel, iconsExpanded)
         }
@@ -230,7 +243,8 @@ fun PillSettingsScreen(
             title = stringResource(R.string.pill_size_appearance_section_title),
             summary = sectionSummary(R.string.pill_position_label, R.string.pill_width_label, R.string.pill_height_label, R.string.pill_color_label),
             expanded = pillExpanded,
-            onToggle = { pillExpanded = !pillExpanded }
+            onToggle = { pillExpanded = !pillExpanded },
+            bottomPadding = bottomPadding
         ) {
             PillSectionContent(viewModel)
         }
@@ -239,7 +253,8 @@ fun PillSettingsScreen(
             title = stringResource(R.string.design_pill_gestures_header),
             summary = sectionSummary(R.string.pill_swipe_up_action_label, R.string.pill_double_tap_action_label, R.string.pill_trigger_area_label),
             expanded = gesturesExpanded,
-            onToggle = { gesturesExpanded = !gesturesExpanded }
+            onToggle = { gesturesExpanded = !gesturesExpanded },
+            bottomPadding = bottomPadding
         ) {
             PillGesturesSectionContent(viewModel)
         }
@@ -248,7 +263,7 @@ fun PillSettingsScreen(
 
 // No-break spaces keep each setting name on one line.
 @Composable
-private fun sectionSummary(vararg labels: Int): String =
+internal fun sectionSummary(vararg labels: Int): String =
     labels.map { stringResource(it).replace(' ', '\u00A0') }.joinToString(" · ")
 
 @Composable
@@ -965,10 +980,22 @@ internal fun ExpandableSection(
     expanded: Boolean,
     onToggle: () -> Unit,
     summary: String? = null,
+    bottomPadding: Dp = 0.dp,
     content: @Composable () -> Unit
 ) {
+    val visibility = remember { MutableTransitionState(expanded) }
+    visibility.targetState = expanded
+    val requester = remember { BringIntoViewRequester() }
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val clearance by rememberUpdatedState(with(LocalDensity.current) { (bottomPadding + Spacing.lg).toPx() })
+    LaunchedEffect(Unit) {
+        // drop(1): a card that was already open when the tab appeared must not move the page.
+        snapshotFlow { visibility.isIdle && visibility.currentState }.drop(1).filter { it }.collect {
+            requester.bringIntoView(Rect(0f, 0f, size.width.toFloat(), size.height + clearance))
+        }
+    }
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().bringIntoViewRequester(requester).onSizeChanged { size = it },
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -1006,7 +1033,7 @@ internal fun ExpandableSection(
                 )
             }
             AnimatedVisibility(
-                visible = expanded,
+                visibleState = visibility,
                 enter = expandVertically(),
                 exit = shrinkVertically()
             ) {

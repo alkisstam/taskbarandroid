@@ -3,6 +3,7 @@ package com.alkisstam.taskbar.ui.settings
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -405,7 +406,7 @@ private fun GeneralTab(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(start = Spacing.lg, end = Spacing.lg, top = Spacing.lg, bottom = Spacing.lg + bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xl)
     ) {
         SettingsCard(title = stringResource(R.string.settings_overlay_status_title)) {
             if (!hasOverlayPermission) {
@@ -489,142 +490,110 @@ private fun GeneralTab(
             }
         }
 
-        SettingsCard(title = stringResource(R.string.settings_language_card_title)) {
-            val appLanguageTag by viewModel.appLanguageTag.collectAsState()
-            val languages = languageOptions()
-            GradientDropdownField(
-                icon = Icons.Filled.Language,
-                selectedLabel = languages.firstOrNull { it.second == appLanguageTag }?.first
-                    ?: stringResource(R.string.settings_language_system_default),
-                options = languages,
-                isSelected = { it == appLanguageTag },
-                onSelect = { viewModel.setAppLanguage(it) }
+        CardGroup {
+            BehaviourCard(viewModel = viewModel)
+
+            FloatingWindowsCard(viewModel = viewModel)
+
+            MusicPanelSettingsCard(
+                viewModel = viewModel,
+                context = context,
+                notificationAccessGranted = hasNotificationListenerPermission
             )
+
+            SearchSettingsCard(viewModel = viewModel)
         }
 
-        BehaviourCard(viewModel = viewModel)
+        val missingPermissions = listOf(
+            R.string.settings_permission_overlay_name to hasOverlayPermission,
+            R.string.settings_permission_accessibility_name to hasAccessibilityPermission,
+            R.string.settings_permission_write_settings_name to hasWriteSettingsPermission,
+            R.string.settings_permission_dnd_name to hasNotificationPolicyPermission,
+            R.string.settings_permission_notifications_name to hasNotificationsPermission,
+            R.string.settings_permission_notification_listener_name to hasNotificationListenerPermission,
+            R.string.settings_permission_battery_name to hasBatteryOptimizationExcluded
+        ).filterNot { it.second }.map { it.first }
+        CardGroup {
+            ExpandableSection(
+                title = stringResource(R.string.settings_permissions_card_title),
+                expanded = permissionsExpanded,
+                onToggle = { permissionsExpanded = !permissionsExpanded },
+                bottomPadding = bottomPadding,
+                summary = if (missingPermissions.isEmpty()) stringResource(R.string.settings_permission_granted_content_description)
+                else stringResource(R.string.settings_permission_not_granted_content_description) + ": " + sectionSummary(*missingPermissions.toIntArray())
+            ) {
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_overlay_name),
+                    description = stringResource(R.string.settings_permission_overlay_desc),
+                    granted = hasOverlayPermission,
+                    required = true,
+                    onClick = onRequestOverlayPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_accessibility_name),
+                    description = stringResource(R.string.settings_permission_accessibility_desc),
+                    granted = hasAccessibilityPermission,
+                    onClick = onRequestAccessibilityPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_write_settings_name),
+                    description = stringResource(R.string.settings_permission_write_settings_desc),
+                    granted = hasWriteSettingsPermission,
+                    onClick = onRequestWriteSettingsPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_dnd_name),
+                    description = stringResource(R.string.settings_permission_dnd_desc),
+                    granted = hasNotificationPolicyPermission,
+                    onClick = onRequestNotificationPolicyPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_notifications_name),
+                    description = stringResource(R.string.settings_permission_notifications_desc),
+                    granted = hasNotificationsPermission,
+                    onClick = onRequestNotificationsPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_notification_listener_name),
+                    description = stringResource(R.string.settings_permission_notification_listener_desc),
+                    granted = hasNotificationListenerPermission,
+                    onClick = onRequestNotificationListenerPermission
+                )
+                PermissionStatusRow(
+                    name = stringResource(R.string.settings_permission_battery_name),
+                    description = stringResource(R.string.settings_permission_battery_desc),
+                    granted = hasBatteryOptimizationExcluded,
+                    onClick = onRequestBatteryOptimizationExclusion
+                )
+            }
 
-        FloatingWindowsCard(viewModel = viewModel)
-
-        MusicPanelSettingsCard(
-            viewModel = viewModel,
-            context = context,
-            notificationAccessGranted = hasNotificationListenerPermission
-        )
-
-        SearchSettingsCard(viewModel = viewModel)
-
-        SettingsCard(title = stringResource(R.string.settings_navbar_overlay_title)) {
-            if (!hasAccessibilityPermission) {
+            ExpandableSection(
+                title = stringResource(R.string.settings_battery_usage_section_title),
+                expanded = batteryUsageExpanded,
+                onToggle = { batteryUsageExpanded = !batteryUsageExpanded },
+                bottomPadding = bottomPadding
+            ) {
                 Text(
-                    text = stringResource(R.string.settings_navbar_overlay_enable_desc),
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = stringResource(R.string.settings_battery_usage_intro),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                GlassButton(
-                    onClick = onRequestAccessibilityPermission,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(stringResource(R.string.settings_enable_accessibility_button))
-                }
-            } else {
-                Text(
-                    text = stringResource(R.string.settings_navbar_overlay_active_desc),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
+                Spacer(modifier = Modifier.height(12.dp))
+                val guides = batteryGuidesFor(Build.BRAND, Build.MANUFACTURER)
+                guides.forEach { BatteryUsageDeviceSection(it.titleRes, it.stepsRes, isLast = it == guides.last()) }
+            }
+
+            SettingsCard(title = stringResource(R.string.settings_language_card_title)) {
+                val appLanguageTag by viewModel.appLanguageTag.collectAsState()
+                val languages = languageOptions()
+                GradientDropdownField(
+                    icon = Icons.Filled.Language,
+                    selectedLabel = languages.firstOrNull { it.second == appLanguageTag }?.first
+                        ?: stringResource(R.string.settings_language_system_default),
+                    options = languages,
+                    isSelected = { it == appLanguageTag },
+                    onSelect = { viewModel.setAppLanguage(it) }
                 )
-            }
-        }
-
-        ExpandableSection(
-            title = stringResource(R.string.settings_permissions_card_title),
-            expanded = permissionsExpanded,
-            onToggle = { permissionsExpanded = !permissionsExpanded }
-        ) {
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_overlay_name),
-                description = stringResource(R.string.settings_permission_overlay_desc),
-                granted = hasOverlayPermission,
-                required = true,
-                onClick = onRequestOverlayPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_accessibility_name),
-                description = stringResource(R.string.settings_permission_accessibility_desc),
-                granted = hasAccessibilityPermission,
-                onClick = onRequestAccessibilityPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_write_settings_name),
-                description = stringResource(R.string.settings_permission_write_settings_desc),
-                granted = hasWriteSettingsPermission,
-                onClick = onRequestWriteSettingsPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_dnd_name),
-                description = stringResource(R.string.settings_permission_dnd_desc),
-                granted = hasNotificationPolicyPermission,
-                onClick = onRequestNotificationPolicyPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_notifications_name),
-                description = stringResource(R.string.settings_permission_notifications_desc),
-                granted = hasNotificationsPermission,
-                onClick = onRequestNotificationsPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_notification_listener_name),
-                description = stringResource(R.string.settings_permission_notification_listener_desc),
-                granted = hasNotificationListenerPermission,
-                onClick = onRequestNotificationListenerPermission
-            )
-            PermissionStatusRow(
-                name = stringResource(R.string.settings_permission_battery_name),
-                description = stringResource(R.string.settings_permission_battery_desc),
-                granted = hasBatteryOptimizationExcluded,
-                onClick = onRequestBatteryOptimizationExclusion
-            )
-        }
-
-        ExpandableSection(
-            title = stringResource(R.string.settings_battery_usage_section_title),
-            expanded = batteryUsageExpanded,
-            onToggle = { batteryUsageExpanded = !batteryUsageExpanded }
-        ) {
-            Text(
-                text = stringResource(R.string.settings_battery_usage_intro),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_samsung_title, R.string.settings_battery_usage_samsung_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_miui_title, R.string.settings_battery_usage_miui_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_oneplus_title, R.string.settings_battery_usage_oneplus_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_redmi_title, R.string.settings_battery_usage_redmi_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_oppo_title, R.string.settings_battery_usage_oppo_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_vivo_title, R.string.settings_battery_usage_vivo_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_realme_title, R.string.settings_battery_usage_realme_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_motorola_title, R.string.settings_battery_usage_motorola_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_pixel_title, R.string.settings_battery_usage_pixel_steps)
-            BatteryUsageDeviceSection(R.string.settings_battery_usage_huawei_title, R.string.settings_battery_usage_huawei_steps, isLast = true)
-        }
-
-        SettingsCard(title = stringResource(R.string.settings_backup_restore_title)) {
-            GlassOutlinedButton(
-                onClick = { backupLauncher.launch("taskbar_backup.json") },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Filled.FileUpload, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.settings_backup_button))
-            }
-            GlassOutlinedButton(
-                onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(Icons.Filled.FileDownload, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.settings_restore_button))
             }
         }
 
@@ -651,17 +620,6 @@ private fun GeneralTab(
         }
 
         var showResetDialog by rememberSaveable { mutableStateOf(false) }
-        SettingsCard(title = stringResource(R.string.settings_reset_card_title)) {
-            GlassOutlinedButton(
-                onClick = { showResetDialog = true },
-                modifier = Modifier.fillMaxWidth(),
-                contentColor = MaterialTheme.colorScheme.error
-            ) {
-                Icon(Icons.Filled.Refresh, contentDescription = null)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(stringResource(R.string.settings_reset_button))
-            }
-        }
         if (showResetDialog) {
             AlertDialog(
                 onDismissRequest = { showResetDialog = false },
@@ -684,9 +642,44 @@ private fun GeneralTab(
             )
         }
 
-        ContactCard()
-        AboutCard()
+        CardGroup {
+            SettingsCard(title = stringResource(R.string.settings_backup_restore_title)) {
+                GlassOutlinedButton(
+                    onClick = { backupLauncher.launch("taskbar_backup.json") },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.FileUpload, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.settings_backup_button))
+                }
+                GlassOutlinedButton(
+                    onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Filled.FileDownload, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.settings_restore_button))
+                }
+                GlassOutlinedButton(
+                    onClick = { showResetDialog = true },
+                    modifier = Modifier.padding(top = Spacing.md).fillMaxWidth(),
+                    contentColor = MaterialTheme.colorScheme.error
+                ) {
+                    Icon(Icons.Filled.Refresh, contentDescription = null)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.settings_reset_button))
+                }
+            }
+
+            ContactCard()
+            AboutCard()
+        }
     }
+}
+
+@Composable
+private fun CardGroup(content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) { content() }
 }
 
 @Composable
@@ -798,42 +791,48 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
     val iconsPillCentered by viewModel.iconsPillCentered.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_behaviour_card_title)) {
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_pill_auto_hide_title),
-            description = stringResource(R.string.settings_pill_auto_hide_desc),
-            checked = iconsPillAutoHide,
-            onCheckedChange = { viewModel.setIconsPillAutoHide(it) }
-        )
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_pill_centered_title),
-            description = stringResource(R.string.settings_pill_centered_desc),
-            checked = iconsPillCentered,
-            onCheckedChange = { viewModel.setIconsPillCentered(it) }
-        )
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_autohide_fullscreen_title),
-            description = stringResource(R.string.settings_autohide_fullscreen_desc),
-            checked = autoHideInFullscreen,
-            onCheckedChange = { viewModel.setAutoHideInFullscreen(it) }
-        )
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_autohide_landscape_title),
-            description = stringResource(R.string.settings_autohide_landscape_desc),
-            checked = autoHideInLandscape,
-            onCheckedChange = { viewModel.setAutoHideInLandscape(it) }
-        )
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_disable_lockscreen_title),
-            description = stringResource(R.string.settings_disable_lockscreen_desc),
-            checked = disableOnLockscreen,
-            onCheckedChange = { viewModel.setDisableOnLockscreen(it) }
-        )
-        SettingSwitchRow(
-            title = stringResource(R.string.settings_vibrate_feedback_title),
-            description = stringResource(R.string.settings_vibrate_feedback_desc),
-            checked = hapticFeedbackEnabled,
-            onCheckedChange = { viewModel.setHapticFeedbackEnabled(it) }
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_pill_auto_hide_title),
+                    description = stringResource(R.string.settings_pill_auto_hide_desc),
+                    checked = iconsPillAutoHide,
+                    onCheckedChange = { viewModel.setIconsPillAutoHide(it) }
+                )
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_pill_centered_title),
+                    description = stringResource(R.string.settings_pill_centered_desc),
+                    checked = iconsPillCentered,
+                    onCheckedChange = { viewModel.setIconsPillCentered(it) }
+                )
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_autohide_fullscreen_title),
+                    description = stringResource(R.string.settings_autohide_fullscreen_desc),
+                    checked = autoHideInFullscreen,
+                    onCheckedChange = { viewModel.setAutoHideInFullscreen(it) }
+                )
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_autohide_landscape_title),
+                    description = stringResource(R.string.settings_autohide_landscape_desc),
+                    checked = autoHideInLandscape,
+                    onCheckedChange = { viewModel.setAutoHideInLandscape(it) }
+                )
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_disable_lockscreen_title),
+                    description = stringResource(R.string.settings_disable_lockscreen_desc),
+                    checked = disableOnLockscreen,
+                    onCheckedChange = { viewModel.setDisableOnLockscreen(it) }
+                )
+            }
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_vibrate_feedback_title),
+                description = stringResource(R.string.settings_vibrate_feedback_desc),
+                checked = hapticFeedbackEnabled,
+                onCheckedChange = { viewModel.setHapticFeedbackEnabled(it) }
+            )
+        }
     }
 }
 
@@ -2267,6 +2266,27 @@ private fun PermissionStatusRow(
         )
     }
 }
+
+internal data class BatteryGuide(val titleRes: Int, val stepsRes: Int, val brands: List<String>)
+
+private val BATTERY_GUIDES = listOf(
+    BatteryGuide(R.string.settings_battery_usage_samsung_title, R.string.settings_battery_usage_samsung_steps, listOf("samsung")),
+    BatteryGuide(R.string.settings_battery_usage_miui_title, R.string.settings_battery_usage_miui_steps, listOf("xiaomi", "poco")),
+    BatteryGuide(R.string.settings_battery_usage_oneplus_title, R.string.settings_battery_usage_oneplus_steps, listOf("oneplus")),
+    BatteryGuide(R.string.settings_battery_usage_redmi_title, R.string.settings_battery_usage_redmi_steps, listOf("redmi")),
+    BatteryGuide(R.string.settings_battery_usage_oppo_title, R.string.settings_battery_usage_oppo_steps, listOf("oppo")),
+    BatteryGuide(R.string.settings_battery_usage_vivo_title, R.string.settings_battery_usage_vivo_steps, listOf("vivo", "iqoo")),
+    BatteryGuide(R.string.settings_battery_usage_realme_title, R.string.settings_battery_usage_realme_steps, listOf("realme")),
+    BatteryGuide(R.string.settings_battery_usage_motorola_title, R.string.settings_battery_usage_motorola_steps, listOf("motorola")),
+    BatteryGuide(R.string.settings_battery_usage_pixel_title, R.string.settings_battery_usage_pixel_steps, listOf("google")),
+    BatteryGuide(R.string.settings_battery_usage_huawei_title, R.string.settings_battery_usage_huawei_steps, listOf("huawei", "honor"))
+)
+
+// Brand first: Redmi phones report Xiaomi as the manufacturer. Unknown phones get every guide.
+internal fun batteryGuidesFor(brand: String, manufacturer: String): List<BatteryGuide> =
+    BATTERY_GUIDES.filter { brand.lowercase() in it.brands }
+        .ifEmpty { BATTERY_GUIDES.filter { manufacturer.lowercase() in it.brands } }
+        .ifEmpty { BATTERY_GUIDES }
 
 @Composable
 private fun BatteryUsageDeviceSection(titleRes: Int, stepsRes: Int, isLast: Boolean = false) {

@@ -218,9 +218,6 @@
     <string name="settings_language_system_default">Как в системе</string>
     <string name="settings_music_panel_notification_required_desc">Требуется доступ к уведомлениям для чтения информации о треке и управления воспроизведением.</string>
     <string name="settings_music_panel_title">Панель музыки</string>
-    <string name="settings_navbar_overlay_active_desc">Специальные возможности включены. Оверлей будет отображаться поверх панели навигации.</string>
-    <string name="settings_navbar_overlay_enable_desc">Включите службу специальных возможностей Floating Dock, чтобы оверлей отображался поверх системной панели навигации, и чтобы он не блокировал нажатия на защищённых экранах других приложений (например, Play Store, банковские приложения, кошелёк).</string>
-    <string name="settings_navbar_overlay_title">Оверлей панели навигации</string>
     <string name="settings_no_controls_enabled_desc">Нет включённых кнопок. Включите нужные ниже.</string>
     <string name="settings_no_email_app_toast">Не найдено приложение для почты</string>
     <string name="settings_no_link_app_toast">Не найдено приложение для открытия ссылки</string>
@@ -255,7 +252,6 @@
     <string name="settings_quick_controls_title">Быстрые кнопки</string>
     <string name="settings_recent_apps_title">Недавние приложения</string>
     <string name="settings_reset_button">Сбросить настройки по умолчанию</string>
-    <string name="settings_reset_card_title">Сброс</string>
     <string name="settings_reset_confirm_button">Сбросить</string>
     <string name="settings_reset_dialog_cancel_button">Отмена</string>
     <string name="settings_reset_dialog_message">Сбросить все настройки по умолчанию? Списки закреплённых и скрытых приложений и группы тоже будут очищены. Это действие нельзя отменить.</string>
