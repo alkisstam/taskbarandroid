@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Toque em iniciar para ativar</string>
     <string name="settings_overlay_status_title">Status da Sobreposição</string>
     <string name="settings_a11y_notice_text">A permissão do serviço de acessibilidade não foi concedida. O dock pode bloquear toques em telas sensíveis de outros apps (ex.: bancos, Play Store). Se preferir não conceder, adicione o bloco Floating Dock às configurações rápidas para desligar e ligar o dock rapidamente quando isso acontecer.</string>
-    <string name="settings_a11y_notice_understand">Entendi</string>
     <string name="settings_a11y_notice_dont_show">Não mostrar novamente</string>
     <string name="settings_permission_accessibility_desc">Recomendado — exibe sobre a barra de navegação e ações do sistema; sem ele, toques em telas sensíveis de outros apps podem ser bloqueados</string>
     <string name="settings_permission_accessibility_name">Serviço de Acessibilidade</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Redefinir todas as configurações para o padrão? Esta ação não pode ser desfeita.</string>
     <string name="settings_reset_dialog_title">Redefinir Configurações</string>
     <string name="settings_restore_button">Restaurar Configurações</string>
+    <string name="settings_restore_dialog_message">Substituir suas configurações atuais, apps fixados e grupos de apps pelos deste backup? Esta ação não pode ser desfeita.</string>
     <string name="settings_search_card_title">Pesquisa</string>
     <string name="settings_show_control_labels_title">Exibir rótulos dos controles</string>
     <string name="settings_show_music_panel_desc">Flutua acima do dock quando há mídia em reprodução</string>

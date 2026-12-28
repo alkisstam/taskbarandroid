@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Zum Aktivieren auf Start tippen</string>
     <string name="settings_overlay_status_title">Overlay-Status</string>
     <string name="settings_a11y_notice_text">Die Berechtigung für den Bedienungshilfendienst wurde nicht erteilt. Das Dock kann Tipps auf sicherheitsrelevanten Bildschirmen anderer Apps blockieren (z. B. Banking, Play Store). Wenn du sie nicht erteilen möchtest, füge die Kachel „Floating Dock“ zu deinen Schnelleinstellungen hinzu, um das Dock in solchen Fällen schnell aus- und wieder einzuschalten.</string>
-    <string name="settings_a11y_notice_understand">Verstanden</string>
     <string name="settings_a11y_notice_dont_show">Nicht mehr anzeigen</string>
     <string name="settings_permission_accessibility_desc">Empfohlen — wird über der Navigationsleiste und Systemaktionen angezeigt; ohne diesen Dienst können Tipps auf sicherheitsrelevanten Bildschirmen anderer Apps blockiert werden</string>
     <string name="settings_permission_accessibility_name">Bedienungshilfen-Dienst</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Alle Einstellungen auf Standard zurücksetzen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="settings_reset_dialog_title">Einstellungen zurücksetzen</string>
     <string name="settings_restore_button">Einstellungen wiederherstellen</string>
+    <string name="settings_restore_dialog_message">Aktuelle Einstellungen, angeheftete Apps und App-Gruppen durch die aus dieser Sicherung ersetzen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="settings_search_card_title">Suche</string>
     <string name="settings_show_control_labels_title">Beschriftungen der Steuerelemente anzeigen</string>
     <string name="settings_show_music_panel_desc">Schwebt über dem Dock, wenn Medien abgespielt werden</string>

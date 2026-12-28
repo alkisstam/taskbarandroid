@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Нажмите «Запустить», чтобы включить</string>
     <string name="settings_overlay_status_title">Статус оверлея</string>
     <string name="settings_a11y_notice_text">Разрешение на службу специальных возможностей не предоставлено. Док может блокировать нажатия на защищённых экранах других приложений (например, банковских, Play Маркета). Если не хотите его предоставлять, добавьте плитку Floating Dock в панель быстрых настроек, чтобы быстро выключать и включать док в таких случаях.</string>
-    <string name="settings_a11y_notice_understand">Понятно</string>
     <string name="settings_a11y_notice_dont_show">Больше не показывать</string>
     <string name="settings_permission_accessibility_desc">Рекомендуется — отображение поверх панели навигации и системных действий; без этого нажатия на защищённых экранах других приложений могут блокироваться</string>
     <string name="settings_permission_accessibility_name">Специальные возможности</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Сбросить все настройки по умолчанию? Это действие нельзя отменить.</string>
     <string name="settings_reset_dialog_title">Сброс настроек</string>
     <string name="settings_restore_button">Восстановить настройки</string>
+    <string name="settings_restore_dialog_message">Заменить текущие настройки, закреплённые приложения и группы данными из этой резервной копии? Это действие нельзя отменить.</string>
     <string name="settings_search_card_title">Поиск</string>
     <string name="settings_show_control_labels_title">Показывать подписи кнопок</string>
     <string name="settings_show_music_panel_desc">Появляется над панелью во время воспроизведения медиа</string>

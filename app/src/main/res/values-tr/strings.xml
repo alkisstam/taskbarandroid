@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Etkinleştirmek için başlata dokunun</string>
     <string name="settings_overlay_status_title">Kaplama Durumu</string>
     <string name="settings_a11y_notice_text">Erişilebilirlik Hizmeti izni verilmedi. Dock, diğer uygulamalardaki hassas ekranlarda dokunuşları engelleyebilir (ör. bankacılık, Play Store). Bu izni vermek istemiyorsanız, böyle bir durumda dock\'u hızlıca kapatıp açmak için Floating Dock kutucuğunu Hızlı Ayarlar panelinize ekleyin.</string>
-    <string name="settings_a11y_notice_understand">Anladım</string>
     <string name="settings_a11y_notice_dont_show">Bir daha gösterme</string>
     <string name="settings_permission_accessibility_desc">Önerilir — gezinme çubuğu ve sistem eylemlerinin üzerinde gösterir; bu olmadan, diğer uygulamalardaki hassas ekranlarda dokunuşlar engellenebilir</string>
     <string name="settings_permission_accessibility_name">Erişilebilirlik Hizmeti</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Tüm ayarlar varsayılana sıfırlansın mı? Bu işlem geri alınamaz.</string>
     <string name="settings_reset_dialog_title">Ayarları Sıfırla</string>
     <string name="settings_restore_button">Ayarları Geri Yükle</string>
+    <string name="settings_restore_dialog_message">Mevcut ayarlarınız, sabitlenmiş uygulamalarınız ve uygulama gruplarınız bu yedektekilerle değiştirilsin mi? Bu işlem geri alınamaz.</string>
     <string name="settings_search_card_title">Arama</string>
     <string name="settings_show_control_labels_title">Kontrol etiketlerini göster</string>
     <string name="settings_show_music_panel_desc">Medya çalarken dock\'un üzerinde belirir</string>

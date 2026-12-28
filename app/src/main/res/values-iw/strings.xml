@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">הקש על התחלה כדי להפעיל</string>
     <string name="settings_overlay_status_title">מצב שכבת-העל</string>
     <string name="settings_a11y_notice_text">ההרשאה לשירות הנגישות לא ניתנה. הדוק עלול לחסום הקשות במסכים רגישים באפליקציות אחרות (למשל בנקאות, Play Store). אם אינך רוצה להעניק אותה, הוסף את האריח Floating Dock ללוח ההגדרות המהירות כדי לכבות ולהפעיל את הדוק במהירות כשזה קורה.</string>
-    <string name="settings_a11y_notice_understand">הבנתי</string>
     <string name="settings_a11y_notice_dont_show">אל תציג שוב</string>
     <string name="settings_permission_accessibility_desc">מומלץ — הצגה מעל שורת הניווט ופעולות המערכת; בלעדיו, הקשות במסכים רגישים באפליקציות אחרות עלולות להיחסם</string>
     <string name="settings_permission_accessibility_name">שירות נגישות</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">לאפס את כל ההגדרות לברירת המחדל? לא ניתן לבטל פעולה זו.</string>
     <string name="settings_reset_dialog_title">איפוס הגדרות</string>
     <string name="settings_restore_button">שחזור הגדרות</string>
+    <string name="settings_restore_dialog_message">להחליף את ההגדרות הנוכחיות, האפליקציות המוצמדות וקבוצות האפליקציות באלה שבגיבוי הזה? לא ניתן לבטל פעולה זו.</string>
     <string name="settings_search_card_title">חיפוש</string>
     <string name="settings_show_control_labels_title">הצגת תוויות לפקדים</string>
     <string name="settings_show_music_panel_desc">צף מעל הדוק כשמתנגן מדיה</string>

@@ -100,11 +100,6 @@ class TaskbarViewModel @Inject constructor(
     val a11yNoticeHidden: StateFlow<Boolean> = prefsRepository.a11yNoticeHidden
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    private val _a11yNoticeDismissed = MutableStateFlow(false)
-    val a11yNoticeDismissed: StateFlow<Boolean> = _a11yNoticeDismissed.asStateFlow()
-
-    fun dismissA11yNotice() { _a11yNoticeDismissed.value = true }
-
     fun hideA11yNoticeForever() {
         viewModelScope.launch { prefsRepository.setA11yNoticeHidden() }
     }

@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">タップして開始</string>
     <string name="settings_overlay_status_title">オーバーレイの状態</string>
     <string name="settings_a11y_notice_text">ユーザー補助サービスの権限が付与されていません。ドックが他のアプリのセキュリティ関連の画面（銀行アプリ、Play ストアなど）でタップをブロックすることがあります。権限を付与したくない場合は、Floating Dock タイルをクイック設定パネルに追加し、そのようなときにドックをすばやくオフ／オンできるようにしてください。</string>
-    <string name="settings_a11y_notice_understand">了解</string>
     <string name="settings_a11y_notice_dont_show">今後表示しない</string>
     <string name="settings_permission_accessibility_desc">推奨 — ナビゲーションバーやシステム操作の上に表示します。無効の場合、他のアプリのセキュリティ関連の画面でタップがブロックされることがあります</string>
     <string name="settings_permission_accessibility_name">ユーザー補助サービス</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">すべての設定をデフォルトにリセットしますか？この操作は取り消せません。</string>
     <string name="settings_reset_dialog_title">設定をリセット</string>
     <string name="settings_restore_button">設定を復元</string>
+    <string name="settings_restore_dialog_message">現在の設定、固定したアプリ、アプリグループをこのバックアップの内容に置き換えますか？この操作は取り消せません。</string>
     <string name="settings_search_card_title">検索</string>
     <string name="settings_show_control_labels_title">コントロールのラベルを表示</string>
     <string name="settings_show_music_panel_desc">メディア再生中にドックの上にフロート表示されます</string>

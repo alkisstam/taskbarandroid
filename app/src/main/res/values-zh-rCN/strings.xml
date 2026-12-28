@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">点击启动</string>
     <string name="settings_overlay_status_title">悬浮层状态</string>
     <string name="settings_a11y_notice_text">未授予无障碍服务权限。悬浮坞可能会阻止其他应用中敏感界面（如银行应用、Play 商店）的点击。如果您不想授予该权限，可将 Floating Dock 图块添加到快捷设置面板，以便在出现这种情况时快速关闭和开启悬浮坞。</string>
-    <string name="settings_a11y_notice_understand">我知道了</string>
     <string name="settings_a11y_notice_dont_show">不再显示</string>
     <string name="settings_permission_accessibility_desc">推荐 — 在导航栏和系统操作上方显示；如果未启用，其他应用中敏感界面的点击可能会被阻止</string>
     <string name="settings_permission_accessibility_name">无障碍服务</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">确定要将所有设置恢复为默认值吗？此操作无法撤销。</string>
     <string name="settings_reset_dialog_title">重置设置</string>
     <string name="settings_restore_button">恢复设置</string>
+    <string name="settings_restore_dialog_message">要用此备份中的内容替换当前的设置、固定的应用和应用组吗？此操作无法撤销。</string>
     <string name="settings_search_card_title">搜索</string>
     <string name="settings_show_control_labels_title">显示控制标签</string>
     <string name="settings_show_music_panel_desc">有媒体播放时悬浮于程序坞上方</string>

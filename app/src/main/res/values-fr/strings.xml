@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Appuyez sur démarrer pour l\'activer</string>
     <string name="settings_overlay_status_title">État de la superposition</string>
     <string name="settings_a11y_notice_text">L\'autorisation du service d\'accessibilité n\'est pas accordée. Le dock peut bloquer les appuis sur des écrans sensibles d\'autres applications (ex. banque, Play Store). Si vous préférez ne pas l\'accorder, ajoutez la vignette Floating Dock à vos réglages rapides pour désactiver et réactiver rapidement le dock dans ce cas.</string>
-    <string name="settings_a11y_notice_understand">J\'ai compris</string>
     <string name="settings_a11y_notice_dont_show">Ne plus afficher</string>
     <string name="settings_permission_accessibility_desc">Recommandé — s\'affiche au-dessus de la barre de navigation et des actions système ; sans lui, les appuis sur des écrans sensibles d\'autres applications peuvent être bloqués</string>
     <string name="settings_permission_accessibility_name">Service d\'accessibilité</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Réinitialiser tous les paramètres par défaut ? Cette action est irréversible.</string>
     <string name="settings_reset_dialog_title">Réinitialiser les paramètres</string>
     <string name="settings_restore_button">Restaurer les paramètres</string>
+    <string name="settings_restore_dialog_message">Remplacer vos paramètres actuels, vos apps épinglées et vos groupes d\'apps par ceux de cette sauvegarde ? Cette action est irréversible.</string>
     <string name="settings_search_card_title">Recherche</string>
     <string name="settings_show_control_labels_title">Afficher les libellés des contrôles</string>
     <string name="settings_show_music_panel_desc">Flotte au-dessus du dock lorsqu\'un média est en lecture</string>

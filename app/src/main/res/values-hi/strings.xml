@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">सक्षम करने के लिए स्टार्ट टैप करें</string>
     <string name="settings_overlay_status_title">ओवरले स्थिति</string>
     <string name="settings_a11y_notice_text">सुलभता सेवा की अनुमति नहीं दी गई है। डॉक अन्य ऐप्स की संवेदनशील स्क्रीन (जैसे बैंकिंग, Play Store) पर टैप ब्लॉक कर सकता है। अगर आप यह अनुमति नहीं देना चाहते, तो ऐसा होने पर डॉक को जल्दी बंद और चालू करने के लिए Floating Dock टाइल को अपने क्विक सेटिंग्स पैनल में जोड़ें।</string>
-    <string name="settings_a11y_notice_understand">समझ लिया</string>
     <string name="settings_a11y_notice_dont_show">फिर से न दिखाएं</string>
     <string name="settings_permission_accessibility_desc">अनुशंसित — नेविगेशन बार और सिस्टम एक्शन के ऊपर दिखाता है; इसके बिना, अन्य ऐप्स की संवेदनशील स्क्रीन पर टैप ब्लॉक हो सकते हैं</string>
     <string name="settings_permission_accessibility_name">एक्सेसिबिलिटी सेवा</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_reset_dialog_title">सेटिंग्स रीसेट करें</string>
     <string name="settings_restore_button">सेटिंग्स पुनर्स्थापित करें</string>
+    <string name="settings_restore_dialog_message">क्या आपकी मौजूदा सेटिंग्स, पिन किए गए ऐप्स और ऐप समूहों को इस बैकअप वाले से बदलें? इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_search_card_title">खोज</string>
     <string name="settings_show_control_labels_title">नियंत्रण लेबल दिखाएं</string>
     <string name="settings_show_music_panel_desc">मीडिया चलने पर डॉक के ऊपर फ्लोट करता है</string>

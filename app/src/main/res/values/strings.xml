@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Tap start to enable</string>
     <string name="settings_overlay_status_title">Overlay Status</string>
     <string name="settings_a11y_notice_text">Accessibility Service permission is not granted. The dock can block taps on sensitive screens in other apps (e.g. banking, Play Store). If you\'d rather not grant it, add the Floating Dock tile to your Quick Settings panel to quickly turn the dock off and on when that happens.</string>
-    <string name="settings_a11y_notice_understand">I understand</string>
     <string name="settings_a11y_notice_dont_show">Don\'t show again</string>
     <string name="settings_permission_accessibility_desc">Recommended — draws over the navigation bar and system actions; without it, taps on sensitive screens in other apps can get blocked</string>
     <string name="settings_permission_accessibility_name">Accessibility Service</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Reset all settings to default? This cannot be undone.</string>
     <string name="settings_reset_dialog_title">Reset Settings</string>
     <string name="settings_restore_button">Restore Settings</string>
+    <string name="settings_restore_dialog_message">Replace your current settings, pinned apps and app groups with the ones in this backup? This cannot be undone.</string>
     <string name="settings_search_card_title">Search</string>
     <string name="settings_show_control_labels_title">Show control labels</string>
     <string name="settings_show_music_panel_desc">Floats above the dock when media is playing</string>

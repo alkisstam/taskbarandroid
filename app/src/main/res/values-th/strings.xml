@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">แตะเริ่มเพื่อเปิดใช้งาน</string>
     <string name="settings_overlay_status_title">สถานะโอเวอร์เลย์</string>
     <string name="settings_a11y_notice_text">ยังไม่ได้ให้สิทธิ์บริการการช่วยเหลือพิเศษ ด็อกอาจบล็อกการแตะบนหน้าจอที่มีความละเอียดอ่อนในแอปอื่น (เช่น แอปธนาคาร, Play Store) หากไม่ต้องการให้สิทธิ์ ให้เพิ่มไทล์ Floating Dock ลงในแผงการตั้งค่าด่วน เพื่อปิดและเปิดด็อกได้อย่างรวดเร็วเมื่อเกิดกรณีนี้</string>
-    <string name="settings_a11y_notice_understand">เข้าใจแล้ว</string>
     <string name="settings_a11y_notice_dont_show">ไม่ต้องแสดงอีก</string>
     <string name="settings_permission_accessibility_desc">แนะนำ — แสดงทับแถบนำทางและการกระทำของระบบ; หากไม่เปิดใช้ การแตะบนหน้าจอที่มีความละเอียดอ่อนในแอปอื่นอาจถูกบล็อก</string>
     <string name="settings_permission_accessibility_name">บริการการเข้าถึงพิเศษ</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่ การกระทำนี้ไม่สามารถย้อนกลับได้</string>
     <string name="settings_reset_dialog_title">รีเซ็ตการตั้งค่า</string>
     <string name="settings_restore_button">กู้คืนการตั้งค่า</string>
+    <string name="settings_restore_dialog_message">แทนที่การตั้งค่า แอปที่ปักหมุด และกลุ่มแอปปัจจุบันด้วยข้อมูลในข้อมูลสำรองนี้หรือไม่ การกระทำนี้ไม่สามารถย้อนกลับได้</string>
     <string name="settings_search_card_title">ค้นหา</string>
     <string name="settings_show_control_labels_title">แสดงชื่อตัวควบคุม</string>
     <string name="settings_show_music_panel_desc">ลอยอยู่เหนือด็อกเมื่อมีสื่อกำลังเล่นอยู่</string>

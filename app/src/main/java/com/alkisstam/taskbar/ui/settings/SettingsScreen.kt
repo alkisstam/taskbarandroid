@@ -60,6 +60,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material.icons.Icons
@@ -378,7 +380,6 @@ private fun GeneralTab(
 ) {
     val overlayEnabled by viewModel.overlayEnabled.collectAsState()
     val a11yNoticeHidden by viewModel.a11yNoticeHidden.collectAsState()
-    val a11yNoticeDismissed by viewModel.a11yNoticeDismissed.collectAsState()
     val context = LocalContext.current
     var batteryUsageExpanded by rememberSaveable { mutableStateOf(false) }
     var permissionsExpanded by rememberSaveable { mutableStateOf(false) }
@@ -386,8 +387,9 @@ private fun GeneralTab(
     val backupLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         uri?.let { viewModel.exportBackup(it) }
     }
+    var pendingRestoreUri by rememberSaveable { mutableStateOf<Uri?>(null) }
     val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { viewModel.importBackup(it) }
+        pendingRestoreUri = uri
     }
 
     val backupError by viewModel.backupError.collectAsState()
@@ -464,7 +466,7 @@ private fun GeneralTab(
                         toggleButton()
                     }
                 }
-                if (!hasAccessibilityPermission && !a11yNoticeHidden && !a11yNoticeDismissed) {
+                if (!hasAccessibilityPermission && !a11yNoticeHidden) {
                     Spacer(modifier = Modifier.height(12.dp))
                     Surface(
                         color = MaterialTheme.colorScheme.tertiaryContainer,
@@ -491,13 +493,8 @@ private fun GeneralTab(
                                 ) {
                                     Text(stringResource(R.string.settings_a11y_notice_dont_show))
                                 }
-                                GlassTextButton(
-                                    onClick = viewModel::dismissA11yNotice,
-                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                                    // The control fill is made for neutral cards; this one is tinted.
-                                    fill = Color.Transparent
-                                ) {
-                                    Text(stringResource(R.string.settings_a11y_notice_understand))
+                                GlassButton(onClick = onRequestAccessibilityPermission) {
+                                    Text(stringResource(R.string.settings_enable_accessibility_button))
                                 }
                             }
                         }
@@ -643,6 +640,28 @@ private fun GeneralTab(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.settings_restore_button))
             }
+        }
+
+        pendingRestoreUri?.let { uri ->
+            AlertDialog(
+                onDismissRequest = { pendingRestoreUri = null },
+                modifier = Modifier.dialogEdge(),
+                title = { Text(stringResource(R.string.settings_restore_button)) },
+                text = { Text(stringResource(R.string.settings_restore_dialog_message)) },
+                confirmButton = {
+                    GlassTextButton(onClick = {
+                        viewModel.importBackup(uri)
+                        pendingRestoreUri = null
+                    }) {
+                        Text(stringResource(R.string.settings_restore_button), color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    GlassTextButton(onClick = { pendingRestoreUri = null }) {
+                        Text(stringResource(R.string.settings_reset_dialog_cancel_button))
+                    }
+                }
+            )
         }
 
         var showResetDialog by rememberSaveable { mutableStateOf(false) }
@@ -796,114 +815,42 @@ internal fun BehaviourCard(viewModel: TaskbarViewModel) {
     val iconsPillCentered by viewModel.iconsPillCentered.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_behaviour_card_title)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_pill_auto_hide_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_pill_auto_hide_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = iconsPillAutoHide,
-                onCheckedChange = { viewModel.setIconsPillAutoHide(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_pill_centered_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_pill_centered_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = iconsPillCentered,
-                onCheckedChange = { viewModel.setIconsPillCentered(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_autohide_fullscreen_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_autohide_fullscreen_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = autoHideInFullscreen,
-                onCheckedChange = { viewModel.setAutoHideInFullscreen(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_autohide_landscape_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_autohide_landscape_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = autoHideInLandscape,
-                onCheckedChange = { viewModel.setAutoHideInLandscape(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_disable_lockscreen_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_disable_lockscreen_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = disableOnLockscreen,
-                onCheckedChange = { viewModel.setDisableOnLockscreen(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_vibrate_feedback_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_vibrate_feedback_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = hapticFeedbackEnabled,
-                onCheckedChange = { viewModel.setHapticFeedbackEnabled(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_pill_auto_hide_title),
+            description = stringResource(R.string.settings_pill_auto_hide_desc),
+            checked = iconsPillAutoHide,
+            onCheckedChange = { viewModel.setIconsPillAutoHide(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_pill_centered_title),
+            description = stringResource(R.string.settings_pill_centered_desc),
+            checked = iconsPillCentered,
+            onCheckedChange = { viewModel.setIconsPillCentered(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_autohide_fullscreen_title),
+            description = stringResource(R.string.settings_autohide_fullscreen_desc),
+            checked = autoHideInFullscreen,
+            onCheckedChange = { viewModel.setAutoHideInFullscreen(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_autohide_landscape_title),
+            description = stringResource(R.string.settings_autohide_landscape_desc),
+            checked = autoHideInLandscape,
+            onCheckedChange = { viewModel.setAutoHideInLandscape(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_disable_lockscreen_title),
+            description = stringResource(R.string.settings_disable_lockscreen_desc),
+            checked = disableOnLockscreen,
+            onCheckedChange = { viewModel.setDisableOnLockscreen(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_vibrate_feedback_title),
+            description = stringResource(R.string.settings_vibrate_feedback_desc),
+            checked = hapticFeedbackEnabled,
+            onCheckedChange = { viewModel.setHapticFeedbackEnabled(it) }
+        )
     }
 }
 
@@ -914,62 +861,26 @@ internal fun FloatingWindowsCard(viewModel: TaskbarViewModel) {
     val floatingOnTapDock by viewModel.floatingOnTapDock.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_floating_windows_card_title)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_floating_windows_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_floating_windows_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = floatingWindowsEnabled,
-                onCheckedChange = { viewModel.setFloatingWindowsEnabled(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_floating_on_tap_dock_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_floating_on_tap_dock_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = floatingOnTapDock,
-                enabled = floatingWindowsEnabled,
-                onCheckedChange = { viewModel.setFloatingOnTapDock(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_floating_on_tap_drawer_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_floating_on_tap_drawer_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = floatingOnTapDrawer,
-                enabled = floatingWindowsEnabled,
-                onCheckedChange = { viewModel.setFloatingOnTapDrawer(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_floating_windows_title),
+            description = stringResource(R.string.settings_floating_windows_desc),
+            checked = floatingWindowsEnabled,
+            onCheckedChange = { viewModel.setFloatingWindowsEnabled(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_floating_on_tap_dock_title),
+            description = stringResource(R.string.settings_floating_on_tap_dock_desc),
+            checked = floatingOnTapDock,
+            enabled = floatingWindowsEnabled,
+            onCheckedChange = { viewModel.setFloatingOnTapDock(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_floating_on_tap_drawer_title),
+            description = stringResource(R.string.settings_floating_on_tap_drawer_desc),
+            checked = floatingOnTapDrawer,
+            enabled = floatingWindowsEnabled,
+            onCheckedChange = { viewModel.setFloatingOnTapDrawer(it) }
+        )
         Text(
             stringResource(R.string.settings_floating_windows_notice),
             style = MaterialTheme.typography.bodySmall,
@@ -989,61 +900,25 @@ internal fun MusicPanelSettingsCard(
     val musicIconHidden by viewModel.musicIconHidden.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_music_panel_title)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_show_music_panel_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_show_music_panel_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = musicPanelEnabled,
-                onCheckedChange = { viewModel.setMusicPanelEnabled(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_show_music_panel_title),
+            description = stringResource(R.string.settings_show_music_panel_desc),
+            checked = musicPanelEnabled,
+            onCheckedChange = { viewModel.setMusicPanelEnabled(it) }
+        )
         if (musicPanelEnabled) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                    Text(stringResource(R.string.settings_always_show_panel_title), style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        stringResource(R.string.settings_always_show_panel_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                GlassSwitch(
-                    checked = alwaysShowMusicPanel,
-                    onCheckedChange = { viewModel.setAlwaysShowMusicPanel(it) }
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                    Text(stringResource(R.string.settings_hide_music_icon_title), style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        stringResource(R.string.settings_hide_music_icon_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                GlassSwitch(
-                    checked = musicIconHidden,
-                    onCheckedChange = { viewModel.setMusicIconHidden(it) }
-                )
-            }
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_always_show_panel_title),
+                description = stringResource(R.string.settings_always_show_panel_desc),
+                checked = alwaysShowMusicPanel,
+                onCheckedChange = { viewModel.setAlwaysShowMusicPanel(it) }
+            )
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_hide_music_icon_title),
+                description = stringResource(R.string.settings_hide_music_icon_desc),
+                checked = musicIconHidden,
+                onCheckedChange = { viewModel.setMusicIconHidden(it) }
+            )
         }
         if (!notificationAccessGranted) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -1077,42 +952,18 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
     val fuzzySearchEnabled by viewModel.fuzzySearchEnabled.collectAsState()
     val showRecentApps by viewModel.showRecentApps.collectAsState()
     SettingsCard(title = stringResource(R.string.settings_search_card_title)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_fuzzy_search_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_fuzzy_search_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = fuzzySearchEnabled,
-                onCheckedChange = { viewModel.setFuzzySearchEnabled(it) }
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_show_recent_apps_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_show_recent_apps_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = showRecentApps,
-                onCheckedChange = { viewModel.setShowRecentApps(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_fuzzy_search_title),
+            description = stringResource(R.string.settings_fuzzy_search_desc),
+            checked = fuzzySearchEnabled,
+            onCheckedChange = { viewModel.setFuzzySearchEnabled(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_show_recent_apps_title),
+            description = stringResource(R.string.settings_show_recent_apps_desc),
+            checked = showRecentApps,
+            onCheckedChange = { viewModel.setShowRecentApps(it) }
+        )
     }
 }
 
@@ -2357,6 +2208,45 @@ private fun ControlGridItem(
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@Composable
+private fun SettingSwitchRow(
+    title: String,
+    description: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.38f)
+            .clip(MaterialTheme.shapes.extraSmall)
+            .toggleable(
+                value = checked,
+                interactionSource = interactionSource,
+                indication = ripple(focusRingShape = MaterialTheme.shapes.extraSmall),
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            )
+            .heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        // Always enabled: the row already dims it, and Material's own disabled look on top makes it vanish.
+        GlassSwitch(checked = checked, onCheckedChange = null, interactionSource = interactionSource)
     }
 }
 

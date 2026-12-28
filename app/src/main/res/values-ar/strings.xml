@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">اضغط على ابدأ للتفعيل</string>
     <string name="settings_overlay_status_title">حالة التراكب</string>
     <string name="settings_a11y_notice_text">لم يتم منح إذن خدمة تسهيل الاستخدام. قد يحظر الشريط النقرات على الشاشات الحساسة في التطبيقات الأخرى (مثل التطبيقات المصرفية وPlay Store). إذا كنت لا تريد منحه، فأضف مربع Floating Dock إلى لوحة الإعدادات السريعة لإيقاف الشريط وتشغيله بسرعة عند حدوث ذلك.</string>
-    <string name="settings_a11y_notice_understand">فهمت</string>
     <string name="settings_a11y_notice_dont_show">عدم الإظهار مرة أخرى</string>
     <string name="settings_permission_accessibility_desc">موصى به — الظهور فوق شريط التنقل وإجراءات النظام؛ بدونه، قد تُحظر النقرات على الشاشات الحساسة في تطبيقات أخرى</string>
     <string name="settings_permission_accessibility_name">خدمة إمكانية الوصول</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="settings_reset_dialog_title">إعادة تعيين الإعدادات</string>
     <string name="settings_restore_button">استعادة الإعدادات</string>
+    <string name="settings_restore_dialog_message">هل تريد استبدال إعداداتك الحالية والتطبيقات المثبتة ومجموعات التطبيقات بما في هذه النسخة الاحتياطية؟ لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="settings_search_card_title">البحث</string>
     <string name="settings_show_control_labels_title">إظهار تسميات عناصر التحكم</string>
     <string name="settings_show_music_panel_desc">يطفو فوق الرصيف عند تشغيل الوسائط</string>

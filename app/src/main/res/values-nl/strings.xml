@@ -231,7 +231,6 @@
     <string name="settings_overlay_status_stopped_desc">Tik op start om in te schakelen</string>
     <string name="settings_overlay_status_title">Overlaystatus</string>
     <string name="settings_a11y_notice_text">Toestemming voor de toegankelijkheidsservice is niet verleend. Het dock kan tikken op gevoelige schermen in andere apps blokkeren (bijv. bankieren, Play Store). Wil je deze niet verlenen, voeg dan de Floating Dock-tegel toe aan je snelle instellingen om het dock in dat geval snel uit en weer aan te zetten.</string>
-    <string name="settings_a11y_notice_understand">Begrepen</string>
     <string name="settings_a11y_notice_dont_show">Niet meer tonen</string>
     <string name="settings_permission_accessibility_desc">Aanbevolen — weergeven boven de navigatiebalk en systeemacties; zonder deze dienst kunnen tikken op gevoelige schermen in andere apps worden geblokkeerd</string>
     <string name="settings_permission_accessibility_name">Toegankelijkheidsservice</string>
@@ -262,6 +261,7 @@
     <string name="settings_reset_dialog_message">Alle instellingen herstellen naar standaard? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="settings_reset_dialog_title">Instellingen herstellen</string>
     <string name="settings_restore_button">Instellingen herstellen</string>
+    <string name="settings_restore_dialog_message">Je huidige instellingen, vastgezette apps en appgroepen vervangen door die uit deze back-up? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="settings_search_card_title">Zoeken</string>
     <string name="settings_show_control_labels_title">Labels bij bedieningselementen tonen</string>
     <string name="settings_show_music_panel_desc">Zweeft boven de dock wanneer media wordt afgespeeld</string>

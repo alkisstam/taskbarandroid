@@ -103,14 +103,19 @@ private val SwitchThumb = DpSize(30.dp, 24.dp)
 private val SwitchInset = 4.dp
 private val SwitchPressStretch = 4.dp
 
+// With a null onCheckedChange the row around the switch handles the taps and shares its interactionSource.
 @Composable
-fun GlassSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, enabled: Boolean = true) {
+fun GlassSwitch(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    enabled: Boolean = true,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
+) {
     if (!LocalGlassSurface.current) {
-        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+        Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, interactionSource = interactionSource)
         return
     }
     val colors = MaterialTheme.colorScheme
-    val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val thumbWidth by animateDpAsState(SwitchThumb.width + if (pressed) SwitchPressStretch else 0.dp, label = "switchThumbWidth")
     val thumbStart by animateDpAsState(if (checked) SwitchTrack.width - thumbWidth - SwitchInset else SwitchInset, label = "switchThumbStart")
@@ -118,7 +123,7 @@ fun GlassSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, enabled: B
     val thumb by animateColorAsState(if (checked) colors.onPrimary else colors.onSurfaceVariant, label = "switchThumb")
     // Disabled rows already dim themselves, so there is no separate disabled look here.
     Box(
-        modifier = Modifier
+        modifier = (if (onCheckedChange == null) Modifier else Modifier
             .minimumInteractiveComponentSize()
             .toggleable(
                 value = checked,
@@ -127,13 +132,13 @@ fun GlassSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, enabled: B
                 enabled = enabled,
                 role = Role.Switch,
                 onValueChange = onCheckedChange
-            )
+            ))
             .wrapContentSize()
             .size(SwitchTrack)
             .background(track, CircleShape)
             .then(if (checked) Modifier else Modifier.border(1.dp, colors.outline, CircleShape))
             .glassGloss(CircleShape)
-            .indication(interactionSource, ripple(focusRingShape = CircleShape)),
+            .then(if (onCheckedChange == null) Modifier else Modifier.indication(interactionSource, ripple(focusRingShape = CircleShape))),
         contentAlignment = Alignment.CenterStart
     ) {
         Box(
