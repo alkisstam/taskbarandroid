@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">รีเซ็ต</string>
     <string name="settings_reset_confirm_button">รีเซ็ต</string>
     <string name="settings_reset_dialog_cancel_button">ยกเลิก</string>
-    <string name="settings_reset_dialog_message">รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่ การกระทำนี้ไม่สามารถย้อนกลับได้</string>
+    <string name="settings_reset_dialog_message">รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่ รายการแอปที่ปักหมุด กลุ่มแอป และแอปที่ซ่อนไว้จะถูกล้างด้วย การกระทำนี้ไม่สามารถย้อนกลับได้</string>
     <string name="settings_reset_dialog_title">รีเซ็ตการตั้งค่า</string>
     <string name="settings_restore_button">กู้คืนการตั้งค่า</string>
     <string name="settings_restore_dialog_message">แทนที่การตั้งค่า แอปที่ปักหมุด และกลุ่มแอปปัจจุบันด้วยข้อมูลในข้อมูลสำรองนี้หรือไม่ การกระทำนี้ไม่สามารถย้อนกลับได้</string>

@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">リセット</string>
     <string name="settings_reset_confirm_button">リセット</string>
     <string name="settings_reset_dialog_cancel_button">キャンセル</string>
-    <string name="settings_reset_dialog_message">すべての設定をデフォルトにリセットしますか？この操作は取り消せません。</string>
+    <string name="settings_reset_dialog_message">すべての設定をデフォルトにリセットしますか？固定したアプリ、アプリグループ、非表示のアプリの設定も消去されます。この操作は取り消せません。</string>
     <string name="settings_reset_dialog_title">設定をリセット</string>
     <string name="settings_restore_button">設定を復元</string>
     <string name="settings_restore_dialog_message">現在の設定、固定したアプリ、アプリグループをこのバックアップの内容に置き換えますか？この操作は取り消せません。</string>

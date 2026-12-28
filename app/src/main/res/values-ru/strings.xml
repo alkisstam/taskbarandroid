@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Сброс</string>
     <string name="settings_reset_confirm_button">Сбросить</string>
     <string name="settings_reset_dialog_cancel_button">Отмена</string>
-    <string name="settings_reset_dialog_message">Сбросить все настройки по умолчанию? Это действие нельзя отменить.</string>
+    <string name="settings_reset_dialog_message">Сбросить все настройки по умолчанию? Списки закреплённых и скрытых приложений и группы тоже будут очищены. Это действие нельзя отменить.</string>
     <string name="settings_reset_dialog_title">Сброс настроек</string>
     <string name="settings_restore_button">Восстановить настройки</string>
     <string name="settings_restore_dialog_message">Заменить текущие настройки, закреплённые приложения и группы данными из этой резервной копии? Это действие нельзя отменить.</string>

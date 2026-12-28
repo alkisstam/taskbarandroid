@@ -67,7 +67,7 @@ import com.alkisstam.taskbar.R
 import com.alkisstam.taskbar.data.PillEdgePosition
 import com.alkisstam.taskbar.ui.common.toComposeShape
 import com.alkisstam.taskbar.ui.settings.AllAppGridItem
-import com.alkisstam.taskbar.ui.settings.LANGUAGE_OPTIONS
+import com.alkisstam.taskbar.ui.settings.languageOptions
 import com.alkisstam.taskbar.ui.settings.GradientDropdownField
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import kotlinx.coroutines.launch
@@ -240,11 +240,12 @@ private fun LanguageSelectionPage(
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(32.dp))
+        val languages = languageOptions()
         GradientDropdownField(
             icon = Icons.Filled.Language,
-            selectedLabel = LANGUAGE_OPTIONS.firstOrNull { it.second == selectedLanguageTag }?.first
+            selectedLabel = languages.firstOrNull { it.second == selectedLanguageTag }?.first
                 ?: stringResource(R.string.system_default),
-            options = LANGUAGE_OPTIONS,
+            options = languages,
             isSelected = { it == selectedLanguageTag },
             onSelect = onLanguageSelected
         )

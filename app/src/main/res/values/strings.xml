@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Reset</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Cancel</string>
-    <string name="settings_reset_dialog_message">Reset all settings to default? This cannot be undone.</string>
+    <string name="settings_reset_dialog_message">Reset all settings to default? Your pinned apps, app groups and hidden apps will be cleared too. This cannot be undone.</string>
     <string name="settings_reset_dialog_title">Reset Settings</string>
     <string name="settings_restore_button">Restore Settings</string>
     <string name="settings_restore_dialog_message">Replace your current settings, pinned apps and app groups with the ones in this backup? This cannot be undone.</string>

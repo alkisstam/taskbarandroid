@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Herstellen</string>
     <string name="settings_reset_confirm_button">Herstellen</string>
     <string name="settings_reset_dialog_cancel_button">Annuleren</string>
-    <string name="settings_reset_dialog_message">Alle instellingen herstellen naar standaard? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="settings_reset_dialog_message">Alle instellingen herstellen naar standaard? Je vastgezette apps, appgroepen en verborgen apps worden ook gewist. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="settings_reset_dialog_title">Instellingen herstellen</string>
     <string name="settings_restore_button">Instellingen herstellen</string>
     <string name="settings_restore_dialog_message">Je huidige instellingen, vastgezette apps en appgroepen vervangen door die uit deze back-up? Dit kan niet ongedaan worden gemaakt.</string>

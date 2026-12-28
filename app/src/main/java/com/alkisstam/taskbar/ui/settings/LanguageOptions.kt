@@ -1,7 +1,14 @@
 package com.alkisstam.taskbar.ui.settings
 
-val LANGUAGE_OPTIONS: List<Pair<String, String>> = listOf(
-    "System Default" to "",
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.alkisstam.taskbar.R
+
+@Composable
+fun languageOptions(): List<Pair<String, String>> =
+    listOf(stringResource(R.string.settings_language_system_default) to "") + LANGUAGES
+
+private val LANGUAGES = listOf(
     "العربية" to "ar",
     "Deutsch" to "de",
     "Español" to "es",

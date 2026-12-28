@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Zurücksetzen</string>
     <string name="settings_reset_confirm_button">Zurücksetzen</string>
     <string name="settings_reset_dialog_cancel_button">Abbrechen</string>
-    <string name="settings_reset_dialog_message">Alle Einstellungen auf Standard zurücksetzen? Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="settings_reset_dialog_message">Alle Einstellungen auf Standard zurücksetzen? Angeheftete Apps, App-Gruppen und ausgeblendete Apps werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="settings_reset_dialog_title">Einstellungen zurücksetzen</string>
     <string name="settings_restore_button">Einstellungen wiederherstellen</string>
     <string name="settings_restore_dialog_message">Aktuelle Einstellungen, angeheftete Apps und App-Gruppen durch die aus dieser Sicherung ersetzen? Dies kann nicht rückgängig gemacht werden.</string>

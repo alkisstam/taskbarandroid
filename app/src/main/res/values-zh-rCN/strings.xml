@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">重置</string>
     <string name="settings_reset_confirm_button">重置</string>
     <string name="settings_reset_dialog_cancel_button">取消</string>
-    <string name="settings_reset_dialog_message">确定要将所有设置恢复为默认值吗？此操作无法撤销。</string>
+    <string name="settings_reset_dialog_message">确定要将所有设置恢复为默认值吗？固定的应用、应用组和隐藏的应用列表也会被清除。此操作无法撤销。</string>
     <string name="settings_reset_dialog_title">重置设置</string>
     <string name="settings_restore_button">恢复设置</string>
     <string name="settings_restore_dialog_message">要用此备份中的内容替换当前的设置、固定的应用和应用组吗？此操作无法撤销。</string>

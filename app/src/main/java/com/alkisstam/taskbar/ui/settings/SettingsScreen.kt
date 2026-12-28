@@ -82,6 +82,7 @@ import androidx.compose.material.icons.filled.DoNotDisturbOff
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.FlashlightOn
 import androidx.compose.material.icons.filled.FreeBreakfast
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
@@ -182,7 +183,6 @@ import com.alkisstam.taskbar.ui.theme.glassFill
 import com.alkisstam.taskbar.ui.theme.glassGloss
 import com.alkisstam.taskbar.ui.theme.glassRim
 import com.alkisstam.taskbar.ui.theme.GlassLens
-import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.common.GlassButton
 import com.alkisstam.taskbar.ui.common.GlassOutlinedButton
 import com.alkisstam.taskbar.ui.common.GlassSwitch
@@ -414,7 +414,6 @@ private fun GeneralTab(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(8.dp))
                 GlassButton(onClick = onRequestOverlayPermission) {
                     Text(stringResource(R.string.settings_grant_permission_button))
                 }
@@ -454,7 +453,6 @@ private fun GeneralTab(
                 }
                 if (compact) {
                     statusText()
-                    Spacer(modifier = Modifier.height(8.dp))
                     toggleButton()
                 } else {
                     Row(
@@ -467,36 +465,24 @@ private fun GeneralTab(
                     }
                 }
                 if (!hasAccessibilityPermission && !a11yNoticeHidden) {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Surface(
-                        color = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.fillMaxWidth()
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                        Icon(Icons.Filled.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text(
+                            text = stringResource(R.string.settings_a11y_notice_text),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.End)
                     ) {
-                        Column(modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.md, bottom = Spacing.xs)) {
-                            Text(
-                                text = stringResource(R.string.settings_a11y_notice_text),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            val buttonGap = if (LocalGlassSurface.current) Spacing.sm else 0.dp
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth().padding(vertical = buttonGap),
-                                verticalArrangement = Arrangement.spacedBy(buttonGap),
-                                horizontalArrangement = Arrangement.spacedBy(buttonGap, Alignment.End)
-                            ) {
-                                GlassTextButton(
-                                    onClick = viewModel::hideA11yNoticeForever,
-                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                                    // The control fill is made for neutral cards; this one is tinted.
-                                    fill = Color.Transparent
-                                ) {
-                                    Text(stringResource(R.string.settings_a11y_notice_dont_show))
-                                }
-                                GlassButton(onClick = onRequestAccessibilityPermission) {
-                                    Text(stringResource(R.string.settings_enable_accessibility_button))
-                                }
-                            }
+                        GlassTextButton(onClick = viewModel::hideA11yNoticeForever) {
+                            Text(stringResource(R.string.settings_a11y_notice_dont_show))
+                        }
+                        GlassButton(onClick = onRequestAccessibilityPermission) {
+                            Text(stringResource(R.string.settings_enable_accessibility_button))
                         }
                     }
                 }
@@ -505,11 +491,12 @@ private fun GeneralTab(
 
         SettingsCard(title = stringResource(R.string.settings_language_card_title)) {
             val appLanguageTag by viewModel.appLanguageTag.collectAsState()
+            val languages = languageOptions()
             GradientDropdownField(
                 icon = Icons.Filled.Language,
-                selectedLabel = LANGUAGE_OPTIONS.firstOrNull { it.second == appLanguageTag }?.first
+                selectedLabel = languages.firstOrNull { it.second == appLanguageTag }?.first
                     ?: stringResource(R.string.settings_language_system_default),
-                options = LANGUAGE_OPTIONS,
+                options = languages,
                 isSelected = { it == appLanguageTag },
                 onSelect = { viewModel.setAppLanguage(it) }
             )
@@ -534,7 +521,6 @@ private fun GeneralTab(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.height(8.dp))
                 GlassButton(
                     onClick = onRequestAccessibilityPermission,
                     modifier = Modifier.fillMaxWidth()
@@ -559,6 +545,7 @@ private fun GeneralTab(
                 name = stringResource(R.string.settings_permission_overlay_name),
                 description = stringResource(R.string.settings_permission_overlay_desc),
                 granted = hasOverlayPermission,
+                required = true,
                 onClick = onRequestOverlayPermission
             )
             PermissionStatusRow(
@@ -631,7 +618,6 @@ private fun GeneralTab(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.settings_backup_button))
             }
-            Spacer(modifier = Modifier.height(8.dp))
             GlassOutlinedButton(
                 onClick = { restoreLauncher.launch(arrayOf("application/json", "*/*")) },
                 modifier = Modifier.fillMaxWidth()
@@ -775,13 +761,11 @@ private fun AboutCard() {
             stringResource(R.string.settings_about_version, versionName),
             style = MaterialTheme.typography.bodyLarge
         )
-        Spacer(modifier = Modifier.height(12.dp))
         GlassOutlinedButton(onClick = { showAboutWhatsNew = true }, modifier = Modifier.fillMaxWidth()) {
             Icon(Icons.Filled.NewReleases, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.whats_new_dialog_title))
         }
-        Spacer(modifier = Modifier.height(8.dp))
         GlassOutlinedButton(
             onClick = { openLink("https://alkisstam.github.io/taskbarandroid/privacy-policy.html") },
             modifier = Modifier.fillMaxWidth()
@@ -790,7 +774,6 @@ private fun AboutCard() {
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.settings_about_privacy))
         }
-        Spacer(modifier = Modifier.height(8.dp))
         GlassOutlinedButton(
             onClick = { openLink("https://alkisstam.github.io/taskbarandroid/terms.html") },
             modifier = Modifier.fillMaxWidth()
@@ -921,13 +904,11 @@ internal fun MusicPanelSettingsCard(
             )
         }
         if (!notificationAccessGranted) {
-            Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.settings_music_panel_notification_required_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Spacer(modifier = Modifier.height(8.dp))
             GlassOutlinedButton(
                 onClick = {
                     try {
@@ -2255,7 +2236,8 @@ private fun PermissionStatusRow(
     name: String,
     description: String,
     granted: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    required: Boolean = false
 ) {
     Row(
         modifier = Modifier
@@ -2277,7 +2259,11 @@ private fun PermissionStatusRow(
         Icon(
             imageVector = if (granted) Icons.Filled.Check else Icons.Filled.Close,
             contentDescription = if (granted) stringResource(R.string.settings_permission_granted_content_description) else stringResource(R.string.settings_permission_not_granted_content_description),
-            tint = if (granted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+            tint = when {
+                granted -> MaterialTheme.colorScheme.primary
+                required -> MaterialTheme.colorScheme.error
+                else -> MaterialTheme.colorScheme.onSurfaceVariant
+            }
         )
     }
 }

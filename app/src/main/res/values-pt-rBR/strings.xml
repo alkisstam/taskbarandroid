@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Redefinir</string>
     <string name="settings_reset_confirm_button">Redefinir</string>
     <string name="settings_reset_dialog_cancel_button">Cancelar</string>
-    <string name="settings_reset_dialog_message">Redefinir todas as configurações para o padrão? Esta ação não pode ser desfeita.</string>
+    <string name="settings_reset_dialog_message">Redefinir todas as configurações para o padrão? Os apps fixados, grupos de apps e apps ocultos também serão limpos. Esta ação não pode ser desfeita.</string>
     <string name="settings_reset_dialog_title">Redefinir Configurações</string>
     <string name="settings_restore_button">Restaurar Configurações</string>
     <string name="settings_restore_dialog_message">Substituir suas configurações atuais, apps fixados e grupos de apps pelos deste backup? Esta ação não pode ser desfeita.</string>

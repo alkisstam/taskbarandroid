@@ -234,7 +234,7 @@ On Android 12 and up, colors come from Material dynamic color. The hex values in
 - **Muted Accent** (`secondary-container`): calculator operator keys, the round type badge on clips and notes, and the selected app in notification history.
 
 ### Tertiary
-- **Companion Accent** (`tertiary-container`): scientific calculator keys and the accessibility notice in settings. Rare on purpose.
+- **Companion Accent** (`tertiary-container`): scientific calculator keys only. Rare on purpose.
 
 ### Neutral
 - **Pane** (`surface`): the tint of the dock and every floating panel. In Transparent it is laid over the blur at 80% opacity.

@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">रीसेट करें</string>
     <string name="settings_reset_confirm_button">रीसेट करें</string>
     <string name="settings_reset_dialog_cancel_button">रद्द करें</string>
-    <string name="settings_reset_dialog_message">सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="settings_reset_dialog_message">सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? पिन किए गए ऐप्स, ऐप समूह और छिपे हुए ऐप्स की सूची भी साफ़ हो जाएगी। इसे पूर्ववत नहीं किया जा सकता।</string>
     <string name="settings_reset_dialog_title">सेटिंग्स रीसेट करें</string>
     <string name="settings_restore_button">सेटिंग्स पुनर्स्थापित करें</string>
     <string name="settings_restore_dialog_message">क्या आपकी मौजूदा सेटिंग्स, पिन किए गए ऐप्स और ऐप समूहों को इस बैकअप वाले से बदलें? इसे पूर्ववत नहीं किया जा सकता।</string>

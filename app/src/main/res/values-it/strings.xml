@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Ripristino</string>
     <string name="settings_reset_confirm_button">Ripristina</string>
     <string name="settings_reset_dialog_cancel_button">Annulla</string>
-    <string name="settings_reset_dialog_message">Ripristinare tutte le impostazioni predefinite? L\'operazione non può essere annullata.</string>
+    <string name="settings_reset_dialog_message">Ripristinare tutte le impostazioni predefinite? Verranno cancellati anche le app fissate, i gruppi di app e le app nascoste. L\'operazione non può essere annullata.</string>
     <string name="settings_reset_dialog_title">Ripristina impostazioni</string>
     <string name="settings_restore_button">Ripristina impostazioni</string>
     <string name="settings_restore_dialog_message">Sostituire le impostazioni attuali, le app fissate e i gruppi di app con quelli di questo backup? L\'operazione non può essere annullata.</string>

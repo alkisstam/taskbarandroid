@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Reset</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Batal</string>
-    <string name="settings_reset_dialog_message">Kembalikan semua pengaturan ke bawaan? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="settings_reset_dialog_message">Kembalikan semua pengaturan ke bawaan? Daftar aplikasi yang disematkan, grup aplikasi, dan aplikasi tersembunyi juga akan dihapus. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="settings_reset_dialog_title">Reset Pengaturan</string>
     <string name="settings_restore_button">Pulihkan Pengaturan</string>
     <string name="settings_restore_dialog_message">Ganti pengaturan, aplikasi yang disematkan, dan grup aplikasi saat ini dengan yang ada di cadangan ini? Tindakan ini tidak dapat dibatalkan.</string>

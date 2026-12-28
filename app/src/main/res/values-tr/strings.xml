@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Sıfırla</string>
     <string name="settings_reset_confirm_button">Sıfırla</string>
     <string name="settings_reset_dialog_cancel_button">İptal</string>
-    <string name="settings_reset_dialog_message">Tüm ayarlar varsayılana sıfırlansın mı? Bu işlem geri alınamaz.</string>
+    <string name="settings_reset_dialog_message">Tüm ayarlar varsayılana sıfırlansın mı? Sabitlenmiş uygulamalar, uygulama grupları ve gizli uygulamalar listeleri de temizlenir. Bu işlem geri alınamaz.</string>
     <string name="settings_reset_dialog_title">Ayarları Sıfırla</string>
     <string name="settings_restore_button">Ayarları Geri Yükle</string>
     <string name="settings_restore_dialog_message">Mevcut ayarlarınız, sabitlenmiş uygulamalarınız ve uygulama gruplarınız bu yedektekilerle değiştirilsin mi? Bu işlem geri alınamaz.</string>

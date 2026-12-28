@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">إعادة التعيين</string>
     <string name="settings_reset_confirm_button">إعادة التعيين</string>
     <string name="settings_reset_dialog_cancel_button">إلغاء</string>
-    <string name="settings_reset_dialog_message">هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="settings_reset_dialog_message">هل تريد إعادة تعيين جميع الإعدادات إلى الوضع الافتراضي؟ سيتم أيضًا مسح التطبيقات المثبتة ومجموعات التطبيقات والتطبيقات المخفية. لا يمكن التراجع عن هذا الإجراء.</string>
     <string name="settings_reset_dialog_title">إعادة تعيين الإعدادات</string>
     <string name="settings_restore_button">استعادة الإعدادات</string>
     <string name="settings_restore_dialog_message">هل تريد استبدال إعداداتك الحالية والتطبيقات المثبتة ومجموعات التطبيقات بما في هذه النسخة الاحتياطية؟ لا يمكن التراجع عن هذا الإجراء.</string>

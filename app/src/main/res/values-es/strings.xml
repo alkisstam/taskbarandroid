@@ -258,7 +258,7 @@
     <string name="settings_reset_card_title">Restablecer</string>
     <string name="settings_reset_confirm_button">Restablecer</string>
     <string name="settings_reset_dialog_cancel_button">Cancelar</string>
-    <string name="settings_reset_dialog_message">¿Restablecer todos los ajustes a los valores predeterminados? Esta acción no se puede deshacer.</string>
+    <string name="settings_reset_dialog_message">¿Restablecer todos los ajustes a los valores predeterminados? También se borrarán las apps fijadas, los grupos de apps y las apps ocultas. Esta acción no se puede deshacer.</string>
     <string name="settings_reset_dialog_title">Restablecer ajustes</string>
     <string name="settings_restore_button">Restaurar ajustes</string>
     <string name="settings_restore_dialog_message">¿Reemplazar tus ajustes actuales, apps fijadas y grupos de apps por los de esta copia de seguridad? Esta acción no se puede deshacer.</string>
