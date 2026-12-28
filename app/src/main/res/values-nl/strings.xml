@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">Losmaken</string>
     <string name="settings_active_controls_title">Actieve bedieningselementen</string>
     <string name="settings_active_controls_desc">Raak een pictogram aan en sleep het om de volgorde te wijzigen</string>
-    <string name="settings_add_app_content_description">App toevoegen</string>
     <string name="settings_add_label">App toevoegen</string>
     <string name="settings_all_apps_pin_content_description">Vastzetten</string>
     <string name="settings_all_apps_unpin_content_description">Losmaken</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">Paneel altijd tonen</string>
     <string name="settings_app_grid_columns_label">Kolommen</string>
     <string name="settings_app_grid_icon_size_label">Pictogramgrootte</string>
-    <string name="settings_app_grid_title">App-raster</string>
     <string name="settings_app_order_sort_by">Sorteren op</string>
     <string name="settings_app_order_name">Naam</string>
     <string name="settings_app_order_install">Installatie</string>
     <string name="settings_app_order_usage">Gebruik</string>
-    <string name="settings_app_order_title">App-volgorde</string>
     <string name="settings_autohide_fullscreen_desc">Verberg de dock wanneer een app volledig scherm gebruikt</string>
     <string name="settings_autohide_fullscreen_title">Automatisch verbergen in volledig scherm</string>
     <string name="settings_autohide_landscape_desc">Verberg de dock wanneer het apparaat liggend staat</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">Toegankelijkheidsservice inschakelen</string>
     <string name="settings_enable_quick_controls_desc">Toont een snelle-bedieningspictogram in de pil boven het Dock. Tik erop om het paneel te openen; veeg omlaag op het paneel of tik ernaast om het te sluiten.</string>
     <string name="settings_enable_quick_controls_title">Snelle bediening inschakelen</string>
-    <string name="settings_enable_quick_settings_panel_desc">Toon een instellingenpictogram in de snelle bediening in de dock en open het Snelle instellingen-paneel</string>
-    <string name="settings_enable_quick_settings_panel_title">Snelle instellingen inschakelen</string>
+    <string name="settings_enable_quick_settings_panel_desc">Voegt een icoon toe aan Snelle bediening dat de dock-instellingen in een paneel opent</string>
+    <string name="settings_enable_quick_settings_panel_title">Instellingenicoon tonen</string>
     <string name="settings_enable_pin_dock_desc">Toont een vastzetpictogram in de pil boven het Dock om het altijd op het scherm te houden</string>
     <string name="settings_enable_pin_dock_title">Dock vastzetten inschakelen</string>
     <string name="settings_fuzzy_search_desc">Vindt apps ook bij typefouten of gedeeltelijke namen</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">Vastgezette apps – Hoofddock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Losmaken</string>
     <string name="settings_undo_app">Ongedaan maken: %1$s</string>
+    <string name="settings_move_earlier">Naar voren verplaatsen</string>
+    <string name="settings_move_later">Naar achteren verplaatsen</string>
     <string name="settings_quick_controls_title">Snelle bediening</string>
-    <string name="settings_recent_apps_title">Recente apps</string>
     <string name="settings_reset_button">Instellingen herstellen naar standaard</string>
     <string name="settings_reset_confirm_button">Herstellen</string>
     <string name="settings_reset_dialog_cancel_button">Annuleren</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">Muziekpaneel tonen</string>
     <string name="settings_show_recent_apps_desc">Toont je 5 meest recent geopende apps wanneer je op de zoekbalk tikt</string>
     <string name="settings_show_recent_apps_panel_desc">Voegt een rij met recent geopende apps toe onder de zoekbalk</string>
-    <string name="settings_show_recent_apps_panel_title">Recente apps tonen in het Alle apps-paneel</string>
     <string name="settings_show_recent_apps_title">Recente apps tonen</string>
     <string name="settings_start_button">Start</string>
     <string name="settings_stop_button">Stop</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">Back-up exporteren mislukt</string>
     <string name="settings_backup_restore_failed">Back-up herstellen mislukt: ongeldig bestand</string>
     <string name="music_no_media_playing">Er wordt geen media afgespeeld</string>
-    <string name="settings_hide_quick_controls_icon_title">Snelle bediening-icoon verbergen</string>
+    <string name="settings_hide_quick_controls_icon_title">Icoon boven de dock verbergen</string>
     <string name="settings_hide_quick_controls_icon_desc">Verwijdert het icoon uit de pil boven het Dock. Het paneel opent nog steeds met het Dock</string>
     <string name="settings_hide_music_icon_title">Muziekicoon verbergen</string>
     <string name="settings_hide_music_icon_desc">Verwijdert het icoon uit de pil boven het Dock. Het paneel opent vanzelf zodra media begint te spelen</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">Vastgezette apps en appgroepen. Lang indrukken biedt volledig scherm</string>
     <string name="settings_floating_on_tap_drawer_title">Lade-apps zwevend openen bij tikken</string>
     <string name="settings_floating_on_tap_drawer_desc">App-lade, recente apps en zoeken. Lang indrukken biedt volledig scherm</string>
-    <string name="panel_hide_icon_title">Icoon in paneel verbergen</string>
+    <string name="panel_hide_icon_title">Icoon in geopend paneel verbergen</string>
     <string name="panel_hide_icon_desc">Verwijdert het icoon uit het geopende paneel. Veeg omlaag op het paneel of tik ernaast om het te sluiten</string>
 </resources>

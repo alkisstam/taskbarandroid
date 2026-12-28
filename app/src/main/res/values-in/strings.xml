@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">Lepas sematan</string>
     <string name="settings_active_controls_title">Kontrol Aktif</string>
     <string name="settings_active_controls_desc">Sentuh dan seret ikon untuk mengurutkannya ulang</string>
-    <string name="settings_add_app_content_description">Tambah Aplikasi</string>
     <string name="settings_add_label">Tambah Aplikasi</string>
     <string name="settings_all_apps_pin_content_description">Sematkan</string>
     <string name="settings_all_apps_unpin_content_description">Lepas sematan</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">Selalu Tampilkan Panel</string>
     <string name="settings_app_grid_columns_label">Kolom</string>
     <string name="settings_app_grid_icon_size_label">Ukuran Ikon</string>
-    <string name="settings_app_grid_title">Grid Aplikasi</string>
     <string name="settings_app_order_sort_by">Urutkan menurut</string>
     <string name="settings_app_order_name">Nama</string>
     <string name="settings_app_order_install">Instal</string>
     <string name="settings_app_order_usage">Penggunaan</string>
-    <string name="settings_app_order_title">Urutan Aplikasi</string>
     <string name="settings_autohide_fullscreen_desc">Sembunyikan dock saat aplikasi masuk mode layar penuh</string>
     <string name="settings_autohide_fullscreen_title">Sembunyikan Otomatis saat Layar Penuh</string>
     <string name="settings_autohide_landscape_desc">Sembunyikan dock saat perangkat dalam posisi lanskap</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">Aktifkan Layanan Aksesibilitas</string>
     <string name="settings_enable_quick_controls_desc">Menampilkan ikon kontrol cepat di pil di atas Dock. Ketuk untuk membuka panel; geser ke bawah pada panel atau ketuk di luar untuk menutupnya.</string>
     <string name="settings_enable_quick_controls_title">Aktifkan Kontrol Cepat</string>
-    <string name="settings_enable_quick_settings_panel_desc">Menampilkan ikon pengaturan di Kontrol Cepat pada Dock dan mengakses panel Pengaturan Cepat</string>
-    <string name="settings_enable_quick_settings_panel_title">Aktifkan Pengaturan Cepat</string>
+    <string name="settings_enable_quick_settings_panel_desc">Menambahkan ikon ke Kontrol Cepat yang membuka pengaturan Dock dalam panel</string>
+    <string name="settings_enable_quick_settings_panel_title">Tampilkan ikon pengaturan</string>
     <string name="settings_enable_pin_dock_desc">Menampilkan ikon sematkan di pil di atas Dock agar Dock selalu ada di layar</string>
     <string name="settings_enable_pin_dock_title">Aktifkan Sematkan Dock</string>
     <string name="settings_fuzzy_search_desc">Cocokkan aplikasi meski ada salah ketik atau nama sebagian</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">Aplikasi Disematkan – Dock Utama (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Lepas sematan</string>
     <string name="settings_undo_app">Urungkan: %1$s</string>
+    <string name="settings_move_earlier">Pindahkan ke sebelumnya</string>
+    <string name="settings_move_later">Pindahkan ke sesudahnya</string>
     <string name="settings_quick_controls_title">Kontrol Cepat</string>
-    <string name="settings_recent_apps_title">Aplikasi Terbaru</string>
     <string name="settings_reset_button">Kembalikan Pengaturan ke Bawaan</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Batal</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">Tampilkan Panel Musik</string>
     <string name="settings_show_recent_apps_desc">Tampilkan 5 aplikasi yang baru saja dibuka saat Anda mengetuk bilah pencarian</string>
     <string name="settings_show_recent_apps_panel_desc">Menambahkan baris aplikasi yang baru dibuka di bawah bilah pencarian</string>
-    <string name="settings_show_recent_apps_panel_title">Tampilkan Aplikasi Terbaru di Panel Semua Aplikasi</string>
     <string name="settings_show_recent_apps_title">Tampilkan Aplikasi Terbaru</string>
     <string name="settings_start_button">Mulai</string>
     <string name="settings_stop_button">Hentikan</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">Gagal mengekspor cadangan</string>
     <string name="settings_backup_restore_failed">Gagal memulihkan cadangan: file tidak valid</string>
     <string name="music_no_media_playing">Tidak ada media yang diputar</string>
-    <string name="settings_hide_quick_controls_icon_title">Sembunyikan Ikon Kontrol Cepat</string>
+    <string name="settings_hide_quick_controls_icon_title">Sembunyikan ikon di atas Dock</string>
     <string name="settings_hide_quick_controls_icon_desc">Hapus ikon dari pil di atas Dock. Panel tetap terbuka bersama Dock</string>
     <string name="settings_hide_music_icon_title">Sembunyikan Ikon Musik</string>
     <string name="settings_hide_music_icon_desc">Hapus ikon dari pil di atas Dock. Panel terbuka sendiri saat media mulai diputar</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">Aplikasi yang disematkan dan grup aplikasi. Tekan lama untuk layar penuh</string>
     <string name="settings_floating_on_tap_drawer_title">Buka aplikasi laci mengambang saat diketuk</string>
     <string name="settings_floating_on_tap_drawer_desc">Laci aplikasi, aplikasi terbaru, dan pencarian. Tekan lama untuk layar penuh</string>
-    <string name="panel_hide_icon_title">Sembunyikan ikon di panel</string>
+    <string name="panel_hide_icon_title">Sembunyikan ikon di panel yang terbuka</string>
     <string name="panel_hide_icon_desc">Hapus ikon dari panel yang terbuka. Geser ke bawah pada panel atau ketuk di luar untuk menutupnya</string>
 </resources>

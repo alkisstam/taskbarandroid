@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">取消固定</string>
     <string name="settings_active_controls_title">已启用的控制</string>
     <string name="settings_active_controls_desc">触摸并拖动图标即可重新排序</string>
-    <string name="settings_add_app_content_description">添加应用</string>
     <string name="settings_add_label">添加应用</string>
     <string name="settings_all_apps_pin_content_description">固定</string>
     <string name="settings_all_apps_unpin_content_description">取消固定</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">始终显示面板</string>
     <string name="settings_app_grid_columns_label">列数</string>
     <string name="settings_app_grid_icon_size_label">图标大小</string>
-    <string name="settings_app_grid_title">应用网格</string>
     <string name="settings_app_order_sort_by">排序方式</string>
     <string name="settings_app_order_name">名称</string>
     <string name="settings_app_order_install">安装</string>
     <string name="settings_app_order_usage">使用</string>
-    <string name="settings_app_order_title">应用排序</string>
     <string name="settings_autohide_fullscreen_desc">应用全屏时隐藏程序坞</string>
     <string name="settings_autohide_fullscreen_title">全屏时自动隐藏</string>
     <string name="settings_autohide_landscape_desc">设备横屏时隐藏程序坞</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">启用无障碍服务</string>
     <string name="settings_enable_quick_controls_desc">在 Dock 上方的胶囊中显示快捷控制图标。点按可打开面板；在面板上向下滑动或点按外部即可关闭。</string>
     <string name="settings_enable_quick_controls_title">启用快捷控制</string>
-    <string name="settings_enable_quick_settings_panel_desc">在程序坞的快捷控制中显示设置图标，并访问快速设置面板</string>
-    <string name="settings_enable_quick_settings_panel_title">启用快速设置</string>
+    <string name="settings_enable_quick_settings_panel_desc">在快捷控制中添加图标，点按即可在面板中打开程序坞设置</string>
+    <string name="settings_enable_quick_settings_panel_title">显示设置图标</string>
     <string name="settings_enable_pin_dock_desc">在 Dock 上方的胶囊中显示固定图标，使 Dock 始终保留在屏幕上</string>
     <string name="settings_enable_pin_dock_title">启用固定程序坞</string>
     <string name="settings_fuzzy_search_desc">即使输入有误或只输入部分名称，也能匹配应用</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">固定的应用 – 主 Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">取消固定</string>
     <string name="settings_undo_app">撤消：%1$s</string>
+    <string name="settings_move_earlier">前移</string>
+    <string name="settings_move_later">后移</string>
     <string name="settings_quick_controls_title">快捷控制</string>
-    <string name="settings_recent_apps_title">最近使用的应用</string>
     <string name="settings_reset_button">恢复默认设置</string>
     <string name="settings_reset_confirm_button">重置</string>
     <string name="settings_reset_dialog_cancel_button">取消</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">显示音乐面板</string>
     <string name="settings_show_recent_apps_desc">点击搜索栏时显示最近打开的 5 个应用</string>
     <string name="settings_show_recent_apps_panel_desc">在搜索栏下方添加一行最近打开的应用</string>
-    <string name="settings_show_recent_apps_panel_title">在所有应用面板中显示最近使用的应用</string>
     <string name="settings_show_recent_apps_title">显示最近使用的应用</string>
     <string name="settings_start_button">启动</string>
     <string name="settings_stop_button">停止</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">无法导出备份</string>
     <string name="settings_backup_restore_failed">无法恢复备份：文件无效</string>
     <string name="music_no_media_playing">没有正在播放的媒体</string>
-    <string name="settings_hide_quick_controls_icon_title">隐藏快捷控制图标</string>
+    <string name="settings_hide_quick_controls_icon_title">隐藏程序坞上方的图标</string>
     <string name="settings_hide_quick_controls_icon_desc">从 Dock 上方的胶囊中移除该图标。面板仍会随 Dock 一起打开</string>
     <string name="settings_hide_music_icon_title">隐藏音乐图标</string>
     <string name="settings_hide_music_icon_desc">从 Dock 上方的胶囊中移除该图标。媒体开始播放时面板会自动打开</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">固定的应用和应用组。长按可选择全屏打开</string>
     <string name="settings_floating_on_tap_drawer_title">点按时以悬浮窗打开抽屉应用</string>
     <string name="settings_floating_on_tap_drawer_desc">应用抽屉、最近应用和搜索。长按可选择全屏打开</string>
-    <string name="panel_hide_icon_title">隐藏面板内的图标</string>
+    <string name="panel_hide_icon_title">隐藏已打开面板内的图标</string>
     <string name="panel_hide_icon_desc">从打开的面板中移除该图标。在面板上向下滑动或点按外部即可关闭</string>
 </resources>

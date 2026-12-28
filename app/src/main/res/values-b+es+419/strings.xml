@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">Desanclar</string>
     <string name="settings_active_controls_title">Controles activos</string>
     <string name="settings_active_controls_desc">Toca y arrastra un ícono para reordenarlo</string>
-    <string name="settings_add_app_content_description">Agregar aplicación</string>
     <string name="settings_add_label">Agregar app</string>
     <string name="settings_all_apps_pin_content_description">Anclar</string>
     <string name="settings_all_apps_unpin_content_description">Desanclar</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">Mostrar siempre el panel</string>
     <string name="settings_app_grid_columns_label">Columnas</string>
     <string name="settings_app_grid_icon_size_label">Tamaño de íconos</string>
-    <string name="settings_app_grid_title">Cuadrícula de aplicaciones</string>
     <string name="settings_app_order_sort_by">Ordenar por</string>
     <string name="settings_app_order_name">Nombre</string>
     <string name="settings_app_order_install">Instalación</string>
     <string name="settings_app_order_usage">Uso</string>
-    <string name="settings_app_order_title">Orden de apps</string>
     <string name="settings_autohide_fullscreen_desc">Oculta el dock cuando una app pasa a pantalla completa</string>
     <string name="settings_autohide_fullscreen_title">Ocultar automáticamente en pantalla completa</string>
     <string name="settings_autohide_landscape_desc">Oculta el dock cuando el dispositivo está en horizontal</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">Activar servicio de accesibilidad</string>
     <string name="settings_enable_quick_controls_desc">Muestra un ícono de controles rápidos en la píldora sobre el Dock. Tócalo para abrir el panel de controles rápidos; desliza hacia abajo en el panel o toca fuera para cerrarlo.</string>
     <string name="settings_enable_quick_controls_title">Activar controles rápidos</string>
-    <string name="settings_enable_quick_settings_panel_desc">Muestra un ícono de configuración en los controles rápidos del dock y accede al panel de Configuración rápida</string>
-    <string name="settings_enable_quick_settings_panel_title">Activar Configuración rápida</string>
+    <string name="settings_enable_quick_settings_panel_desc">Agrega un ícono a Controles rápidos que abre la configuración del dock en un panel</string>
+    <string name="settings_enable_quick_settings_panel_title">Mostrar ícono de configuración</string>
     <string name="settings_enable_pin_dock_desc">Muestra un ícono para fijar en la píldora sobre el Dock y mantenerlo siempre en pantalla</string>
     <string name="settings_enable_pin_dock_title">Activar Fijar dock</string>
     <string name="settings_fuzzy_search_desc">Encuentra apps aunque haya errores de escritura o nombres incompletos</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">Apps fijadas: dock principal (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Desanclar</string>
     <string name="settings_undo_app">Deshacer: %1$s</string>
+    <string name="settings_move_earlier">Mover antes</string>
+    <string name="settings_move_later">Mover después</string>
     <string name="settings_quick_controls_title">Controles rápidos</string>
-    <string name="settings_recent_apps_title">Aplicaciones recientes</string>
     <string name="settings_reset_button">Restablecer configuración predeterminada</string>
     <string name="settings_reset_confirm_button">Restablecer</string>
     <string name="settings_reset_dialog_cancel_button">Cancelar</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">Mostrar panel de música</string>
     <string name="settings_show_recent_apps_desc">Muestra tus 5 apps abiertas más recientemente al tocar la barra de búsqueda</string>
     <string name="settings_show_recent_apps_panel_desc">Agrega una fila de apps abiertas recientemente debajo de la barra de búsqueda</string>
-    <string name="settings_show_recent_apps_panel_title">Mostrar apps recientes en el panel de todas las aplicaciones</string>
     <string name="settings_show_recent_apps_title">Mostrar apps recientes</string>
     <string name="settings_start_button">Iniciar</string>
     <string name="settings_stop_button">Detener</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">No se pudo exportar la copia de seguridad</string>
     <string name="settings_backup_restore_failed">No se pudo restaurar la copia de seguridad: archivo no válido</string>
     <string name="music_no_media_playing">No se está reproduciendo nada</string>
-    <string name="settings_hide_quick_controls_icon_title">Ocultar ícono de Controles rápidos</string>
+    <string name="settings_hide_quick_controls_icon_title">Ocultar ícono sobre el dock</string>
     <string name="settings_hide_quick_controls_icon_desc">Quita el ícono de la píldora sobre el Dock. El panel se sigue abriendo con el Dock</string>
     <string name="settings_hide_music_icon_title">Ocultar ícono de música</string>
     <string name="settings_hide_music_icon_desc">Quita el ícono de la píldora sobre el Dock. El panel se abre solo cuando empieza a reproducirse contenido</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">Apps fijadas y grupos de apps. Mantén presionado para pantalla completa</string>
     <string name="settings_floating_on_tap_drawer_title">Abrir apps del cajón flotantes al tocar</string>
     <string name="settings_floating_on_tap_drawer_desc">Cajón de apps, apps recientes y búsqueda. Mantén presionado para pantalla completa</string>
-    <string name="panel_hide_icon_title">Ocultar ícono en el panel</string>
+    <string name="panel_hide_icon_title">Ocultar ícono en el panel abierto</string>
     <string name="panel_hide_icon_desc">Quita el ícono del panel abierto. Desliza hacia abajo en el panel o toca fuera para cerrarlo</string>
 </resources>

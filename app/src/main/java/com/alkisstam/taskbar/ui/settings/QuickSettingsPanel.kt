@@ -141,8 +141,6 @@ fun QuickSettingsPanel(
                                 1 -> {
                                     val pinnedApps by taskbarViewModel.pinnedApps.collectAsState()
                                     val taskbarSettings by taskbarViewModel.taskbarSettings.collectAsState()
-                                    val appGridColumns by taskbarViewModel.appGridColumns.collectAsState()
-                                    val appGridIconSize by taskbarViewModel.appGridIconSize.collectAsState()
                                     Column(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -156,8 +154,7 @@ fun QuickSettingsPanel(
                                             iconShape = taskbarSettings.iconShape.toComposeShape(),
                                             inlinePicker = true
                                         )
-                                        AppOrderCard(viewModel = taskbarViewModel)
-                                        AppGridCard(viewModel = taskbarViewModel, appGridColumns = appGridColumns, appGridIconSize = appGridIconSize)
+                                        AppMenuCard(viewModel = taskbarViewModel)
                                     }
                                 }
                                 2 -> Column(

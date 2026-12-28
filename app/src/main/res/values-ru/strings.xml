@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">Открепить</string>
     <string name="settings_active_controls_title">Активные кнопки</string>
     <string name="settings_active_controls_desc">Коснитесь значка и перетащите его, чтобы изменить порядок</string>
-    <string name="settings_add_app_content_description">Добавить приложение</string>
     <string name="settings_add_label">Добавить приложение</string>
     <string name="settings_all_apps_pin_content_description">Закрепить</string>
     <string name="settings_all_apps_unpin_content_description">Открепить</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">Всегда показывать панель</string>
     <string name="settings_app_grid_columns_label">Столбцы</string>
     <string name="settings_app_grid_icon_size_label">Размер значков</string>
-    <string name="settings_app_grid_title">Сетка приложений</string>
     <string name="settings_app_order_sort_by">Сортировка</string>
     <string name="settings_app_order_name">Название</string>
     <string name="settings_app_order_install">Установка</string>
     <string name="settings_app_order_usage">Использование</string>
-    <string name="settings_app_order_title">Порядок приложений</string>
     <string name="settings_autohide_fullscreen_desc">Скрывать панель, когда приложение переходит в полноэкранный режим</string>
     <string name="settings_autohide_fullscreen_title">Автоскрытие в полноэкранном режиме</string>
     <string name="settings_autohide_landscape_desc">Скрывать панель, когда устройство в альбомной ориентации</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">Включить специальные возможности</string>
     <string name="settings_enable_quick_controls_desc">Показывает значок быстрых настроек на пилюле над доком. Нажмите его, чтобы открыть панель; смахните панель вниз или нажмите вне её, чтобы закрыть.</string>
     <string name="settings_enable_quick_controls_title">Включить быстрые кнопки</string>
-    <string name="settings_enable_quick_settings_panel_desc">Показывает значок настроек в быстрых кнопках на панели и открывает доступ к панели быстрых настроек</string>
-    <string name="settings_enable_quick_settings_panel_title">Включить быстрые настройки</string>
+    <string name="settings_enable_quick_settings_panel_desc">Добавляет в быстрые кнопки значок, который открывает настройки Dock в отдельной панели</string>
+    <string name="settings_enable_quick_settings_panel_title">Показывать значок настроек</string>
     <string name="settings_enable_pin_dock_desc">Показывает значок закрепления на пилюле над доком, чтобы док всегда оставался на экране</string>
     <string name="settings_enable_pin_dock_title">Включить закрепление дока</string>
     <string name="settings_fuzzy_search_desc">Находить приложения даже при опечатках или неполном названии</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">Закреплённые приложения – основной док (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Открепить</string>
     <string name="settings_undo_app">Отменить: %1$s</string>
+    <string name="settings_move_earlier">Переместить раньше</string>
+    <string name="settings_move_later">Переместить дальше</string>
     <string name="settings_quick_controls_title">Быстрые кнопки</string>
-    <string name="settings_recent_apps_title">Недавние приложения</string>
     <string name="settings_reset_button">Сбросить настройки по умолчанию</string>
     <string name="settings_reset_confirm_button">Сбросить</string>
     <string name="settings_reset_dialog_cancel_button">Отмена</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">Показывать панель музыки</string>
     <string name="settings_show_recent_apps_desc">Показывать 5 последних открытых приложений при нажатии на строку поиска</string>
     <string name="settings_show_recent_apps_panel_desc">Добавляет строку недавних приложений под строкой поиска</string>
-    <string name="settings_show_recent_apps_panel_title">Показывать недавние приложения в панели «Все приложения»</string>
     <string name="settings_show_recent_apps_title">Показывать недавние приложения</string>
     <string name="settings_start_button">Запустить</string>
     <string name="settings_stop_button">Остановить</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">Не удалось экспортировать резервную копию</string>
     <string name="settings_backup_restore_failed">Не удалось восстановить резервную копию: недопустимый файл</string>
     <string name="music_no_media_playing">Ничего не воспроизводится</string>
-    <string name="settings_hide_quick_controls_icon_title">Скрыть значок быстрых настроек</string>
+    <string name="settings_hide_quick_controls_icon_title">Скрыть значок над Dock</string>
     <string name="settings_hide_quick_controls_icon_desc">Убирает значок из панели над Dock. Панель по-прежнему открывается вместе с Dock</string>
     <string name="settings_hide_music_icon_title">Скрыть значок музыки</string>
     <string name="settings_hide_music_icon_desc">Убирает значок из панели над Dock. Панель открывается сама, когда начинается воспроизведение</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">Закреплённые приложения и группы. Долгое нажатие — полноэкранный режим</string>
     <string name="settings_floating_on_tap_drawer_title">Открывать приложения из меню в плавающем окне</string>
     <string name="settings_floating_on_tap_drawer_desc">Меню приложений, недавние и поиск. Долгое нажатие — полноэкранный режим</string>
-    <string name="panel_hide_icon_title">Скрыть значок в панели</string>
+    <string name="panel_hide_icon_title">Скрыть значок в открытой панели</string>
     <string name="panel_hide_icon_desc">Убирает значок из открытой панели. Смахните панель вниз или нажмите вне её, чтобы закрыть</string>
 </resources>

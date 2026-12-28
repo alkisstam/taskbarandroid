@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">إلغاء التثبيت</string>
     <string name="settings_active_controls_title">عناصر التحكم النشطة</string>
     <string name="settings_active_controls_desc">المس واسحب أيقونة لإعادة ترتيبها</string>
-    <string name="settings_add_app_content_description">إضافة تطبيق</string>
     <string name="settings_add_label">إضافة تطبيق</string>
     <string name="settings_all_apps_pin_content_description">تثبيت</string>
     <string name="settings_all_apps_unpin_content_description">إلغاء التثبيت</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">إظهار اللوحة دائمًا</string>
     <string name="settings_app_grid_columns_label">الأعمدة</string>
     <string name="settings_app_grid_icon_size_label">حجم الأيقونة</string>
-    <string name="settings_app_grid_title">شبكة التطبيقات</string>
     <string name="settings_app_order_sort_by">ترتيب حسب</string>
     <string name="settings_app_order_name">الاسم</string>
     <string name="settings_app_order_install">التثبيت</string>
     <string name="settings_app_order_usage">الاستخدام</string>
-    <string name="settings_app_order_title">ترتيب التطبيقات</string>
     <string name="settings_autohide_fullscreen_desc">إخفاء الرصيف عندما ينتقل تطبيق إلى وضع ملء الشاشة</string>
     <string name="settings_autohide_fullscreen_title">الإخفاء التلقائي في وضع ملء الشاشة</string>
     <string name="settings_autohide_landscape_desc">إخفاء الرصيف عندما يكون الجهاز في الوضع الأفقي</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">تفعيل خدمة إمكانية الوصول</string>
     <string name="settings_enable_quick_controls_desc">يعرض أيقونة عناصر التحكم السريعة في الكبسولة فوق الشريط. اضغط عليها لفتح اللوحة؛ اسحب اللوحة لأسفل أو اضغط خارجها لإغلاقها.</string>
     <string name="settings_enable_quick_controls_title">تفعيل عناصر التحكم السريع</string>
-    <string name="settings_enable_quick_settings_panel_desc">إظهار أيقونة الإعدادات في عناصر التحكم السريع في الرصيف والوصول إلى لوحة الإعدادات السريعة</string>
-    <string name="settings_enable_quick_settings_panel_title">تفعيل الإعدادات السريعة</string>
+    <string name="settings_enable_quick_settings_panel_desc">يضيف أيقونة إلى عناصر التحكم السريع تفتح إعدادات Dock في لوحة</string>
+    <string name="settings_enable_quick_settings_panel_title">إظهار أيقونة الإعدادات</string>
     <string name="settings_enable_pin_dock_desc">يعرض أيقونة تثبيت في الكبسولة فوق الشريط لإبقائه على الشاشة دائمًا</string>
     <string name="settings_enable_pin_dock_title">تفعيل تثبيت الشريط</string>
     <string name="settings_fuzzy_search_desc">مطابقة التطبيقات حتى مع وجود أخطاء إملائية أو أسماء جزئية</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">التطبيقات المثبتة – الشريط الرئيسي (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">إلغاء التثبيت</string>
     <string name="settings_undo_app">تراجع: %1$s</string>
+    <string name="settings_move_earlier">نقل إلى موضع سابق</string>
+    <string name="settings_move_later">نقل إلى موضع لاحق</string>
     <string name="settings_quick_controls_title">عناصر التحكم السريع</string>
-    <string name="settings_recent_apps_title">التطبيقات الأخيرة</string>
     <string name="settings_reset_button">إعادة تعيين الإعدادات إلى الافتراضي</string>
     <string name="settings_reset_confirm_button">إعادة التعيين</string>
     <string name="settings_reset_dialog_cancel_button">إلغاء</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">إظهار لوحة الموسيقى</string>
     <string name="settings_show_recent_apps_desc">إظهار آخر 5 تطبيقات فتحتها عند الضغط على شريط البحث</string>
     <string name="settings_show_recent_apps_panel_desc">يضيف صفًا من التطبيقات المفتوحة مؤخرًا أسفل شريط البحث</string>
-    <string name="settings_show_recent_apps_panel_title">إظهار التطبيقات الأخيرة في لوحة جميع التطبيقات</string>
     <string name="settings_show_recent_apps_title">إظهار التطبيقات الأخيرة</string>
     <string name="settings_start_button">بدء</string>
     <string name="settings_stop_button">إيقاف</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">تعذّر تصدير النسخة الاحتياطية</string>
     <string name="settings_backup_restore_failed">تعذّرت استعادة النسخة الاحتياطية: ملف غير صالح</string>
     <string name="music_no_media_playing">لا توجد وسائط قيد التشغيل</string>
-    <string name="settings_hide_quick_controls_icon_title">إخفاء أيقونة عناصر التحكم السريعة</string>
+    <string name="settings_hide_quick_controls_icon_title">إخفاء الأيقونة فوق Dock</string>
     <string name="settings_hide_quick_controls_icon_desc">إزالة الأيقونة من الشريط فوق Dock. تظل اللوحة تُفتح مع Dock</string>
     <string name="settings_hide_music_icon_title">إخفاء أيقونة الموسيقى</string>
     <string name="settings_hide_music_icon_desc">إزالة الأيقونة من الشريط فوق Dock. تُفتح اللوحة تلقائيًا عند بدء تشغيل الوسائط</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">التطبيقات المثبتة ومجموعات التطبيقات. يتيح الضغط المطوّل وضع ملء الشاشة</string>
     <string name="settings_floating_on_tap_drawer_title">فتح تطبيقات الدرج في نافذة عائمة عند النقر</string>
     <string name="settings_floating_on_tap_drawer_desc">درج التطبيقات والتطبيقات الأخيرة والبحث. يتيح الضغط المطوّل وضع ملء الشاشة</string>
-    <string name="panel_hide_icon_title">إخفاء الأيقونة داخل اللوحة</string>
+    <string name="panel_hide_icon_title">إخفاء الأيقونة في اللوحة المفتوحة</string>
     <string name="panel_hide_icon_desc">إزالة الأيقونة من اللوحة المفتوحة. اسحب اللوحة لأسفل أو اضغط خارجها لإغلاقها</string>
 </resources>

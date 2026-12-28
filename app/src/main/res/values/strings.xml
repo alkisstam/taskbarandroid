@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">Unpin</string>
     <string name="settings_active_controls_title">Active Controls</string>
     <string name="settings_active_controls_desc">Touch and drag an icon to re-order it</string>
-    <string name="settings_add_app_content_description">Add App</string>
     <string name="settings_add_label">Add App</string>
     <string name="settings_all_apps_pin_content_description">Pin</string>
     <string name="settings_all_apps_unpin_content_description">Unpin</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">Always Show Panel</string>
     <string name="settings_app_grid_columns_label">Columns</string>
     <string name="settings_app_grid_icon_size_label">Icon Size</string>
-    <string name="settings_app_grid_title">App Grid</string>
     <string name="settings_app_order_sort_by">Sort by</string>
     <string name="settings_app_order_name">Name</string>
     <string name="settings_app_order_install">Install</string>
     <string name="settings_app_order_usage">Usage</string>
-    <string name="settings_app_order_title">App order</string>
     <string name="settings_autohide_fullscreen_desc">Hide the dock when an app goes fullscreen</string>
     <string name="settings_autohide_fullscreen_title">Auto-hide in Fullscreen</string>
     <string name="settings_autohide_landscape_desc">Hide the dock when the device is in landscape</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">Enable Accessibility Service</string>
     <string name="settings_enable_quick_controls_desc">Show a quick controls icon in the pill above the Dock. Tap it to open the quick controls panel; swipe down on the panel or tap outside to close it.</string>
     <string name="settings_enable_quick_controls_title">Enable Quick Controls</string>
-    <string name="settings_enable_quick_settings_panel_desc">Show a settings icon in Quick Controls in Dock and access the Quick Settings panel</string>
-    <string name="settings_enable_quick_settings_panel_title">Enable Quick Settings</string>
+    <string name="settings_enable_quick_settings_panel_desc">Adds an icon to Quick Controls that opens the dock settings in a panel</string>
+    <string name="settings_enable_quick_settings_panel_title">Show Settings Icon</string>
     <string name="settings_enable_pin_dock_desc">Show a pin control icon in the panel above the dock to keep it always on screen</string>
     <string name="settings_enable_pin_dock_title">Enable Pin Dock</string>
     <string name="settings_fuzzy_search_desc">Match apps even with typos or partial names</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">Pinned Apps - Main Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Unpin</string>
     <string name="settings_undo_app">Undo: %1$s</string>
+    <string name="settings_move_earlier">Move earlier</string>
+    <string name="settings_move_later">Move later</string>
     <string name="settings_quick_controls_title">Quick Controls</string>
-    <string name="settings_recent_apps_title">Recent Apps</string>
     <string name="settings_reset_button">Reset Settings to Default</string>
     <string name="settings_reset_confirm_button">Reset</string>
     <string name="settings_reset_dialog_cancel_button">Cancel</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">Show Music Panel</string>
     <string name="settings_show_recent_apps_desc">Show your 5 most recently opened apps when you tap the search bar</string>
     <string name="settings_show_recent_apps_panel_desc">Adds a row of recently opened apps under the search bar</string>
-    <string name="settings_show_recent_apps_panel_title">Show Recent Apps in All Apps Panel</string>
     <string name="settings_show_recent_apps_title">Show Recent Apps</string>
     <string name="settings_start_button">Start</string>
     <string name="settings_stop_button">Stop</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">Failed to export backup</string>
     <string name="settings_backup_restore_failed">Failed to restore backup: invalid file</string>
     <string name="music_no_media_playing">No media playing</string>
-    <string name="settings_hide_quick_controls_icon_title">Hide Quick Controls Icon</string>
+    <string name="settings_hide_quick_controls_icon_title">Hide Icon Above the Dock</string>
     <string name="settings_hide_quick_controls_icon_desc">Remove the icon from the pill above the Dock. The panel still opens with the Dock</string>
     <string name="settings_hide_music_icon_title">Hide Music Icon</string>
     <string name="settings_hide_music_icon_desc">Remove the icon from the pill above the Dock. The panel opens on its own when media starts playing</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">Pinned apps and app groups. Long-press offers fullscreen</string>
     <string name="settings_floating_on_tap_drawer_title">Open drawer apps floating on tap</string>
     <string name="settings_floating_on_tap_drawer_desc">App drawer, recent apps and search. Long-press offers fullscreen</string>
-    <string name="panel_hide_icon_title">Hide icon in panel</string>
+    <string name="panel_hide_icon_title">Hide Icon in Open Panel</string>
     <string name="panel_hide_icon_desc">Remove the icon from the open panel. Swipe down on the panel or tap outside to close it</string>
 </resources>

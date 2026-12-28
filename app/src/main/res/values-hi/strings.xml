@@ -130,7 +130,6 @@
     <string name="pinned_apps_unpin_content_description">अनपिन करें</string>
     <string name="settings_active_controls_title">सक्रिय नियंत्रण</string>
     <string name="settings_active_controls_desc">फिर से क्रम में लगाने के लिए किसी आइकन को छूकर खींचें</string>
-    <string name="settings_add_app_content_description">ऐप जोड़ें</string>
     <string name="settings_add_label">ऐप जोड़ें</string>
     <string name="settings_all_apps_pin_content_description">पिन करें</string>
     <string name="settings_all_apps_unpin_content_description">अनपिन करें</string>
@@ -139,12 +138,10 @@
     <string name="settings_always_show_panel_title">हमेशा पैनल दिखाएं</string>
     <string name="settings_app_grid_columns_label">कॉलम</string>
     <string name="settings_app_grid_icon_size_label">आइकन का आकार</string>
-    <string name="settings_app_grid_title">ऐप ग्रिड</string>
     <string name="settings_app_order_sort_by">इसके अनुसार क्रमित करें</string>
     <string name="settings_app_order_name">नाम</string>
     <string name="settings_app_order_install">इंस्टॉल</string>
     <string name="settings_app_order_usage">उपयोग</string>
-    <string name="settings_app_order_title">ऐप क्रम</string>
     <string name="settings_autohide_fullscreen_desc">जब कोई ऐप फुलस्क्रीन हो जाए तो डॉक को छिपाएं</string>
     <string name="settings_autohide_fullscreen_title">फुलस्क्रीन में ऑटो-हाइड</string>
     <string name="settings_autohide_landscape_desc">डिवाइस लैंडस्केप मोड में होने पर डॉक को छिपाएं</string>
@@ -200,8 +197,8 @@
     <string name="settings_enable_accessibility_button">एक्सेसिबिलिटी सेवा सक्षम करें</string>
     <string name="settings_enable_quick_controls_desc">डॉक के ऊपर वाली पिल में क्विक कंट्रोल्स आइकन दिखाता है। पैनल खोलने के लिए उस पर टैप करें; बंद करने के लिए पैनल पर नीचे स्वाइप करें या बाहर टैप करें।</string>
     <string name="settings_enable_quick_controls_title">क्विक कंट्रोल्स सक्षम करें</string>
-    <string name="settings_enable_quick_settings_panel_desc">डॉक में क्विक कंट्रोल्स में सेटिंग्स आइकन दिखाएं और क्विक सेटिंग्स पैनल एक्सेस करें</string>
-    <string name="settings_enable_quick_settings_panel_title">क्विक सेटिंग्स सक्षम करें</string>
+    <string name="settings_enable_quick_settings_panel_desc">क्विक कंट्रोल्स में एक आइकन जोड़ता है, जो डॉक की सेटिंग्स को पैनल में खोलता है</string>
+    <string name="settings_enable_quick_settings_panel_title">सेटिंग्स आइकन दिखाएं</string>
     <string name="settings_enable_pin_dock_desc">डॉक को हमेशा स्क्रीन पर रखने के लिए उसके ऊपर वाली पिल में पिन आइकन दिखाता है</string>
     <string name="settings_enable_pin_dock_title">डॉक पिन करना सक्षम करें</string>
     <string name="settings_fuzzy_search_desc">टाइपो या आंशिक नामों के साथ भी ऐप्स को मैच करें</string>
@@ -250,8 +247,9 @@
     <string name="settings_pinned_apps_title">पिन किए गए ऐप्स – मुख्य डॉक (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">अनपिन करें</string>
     <string name="settings_undo_app">पूर्ववत करें: %1$s</string>
+    <string name="settings_move_earlier">पहले ले जाएं</string>
+    <string name="settings_move_later">बाद में ले जाएं</string>
     <string name="settings_quick_controls_title">क्विक कंट्रोल्स</string>
-    <string name="settings_recent_apps_title">हाल के ऐप्स</string>
     <string name="settings_reset_button">सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="settings_reset_confirm_button">रीसेट करें</string>
     <string name="settings_reset_dialog_cancel_button">रद्द करें</string>
@@ -265,7 +263,6 @@
     <string name="settings_show_music_panel_title">म्यूजिक पैनल दिखाएं</string>
     <string name="settings_show_recent_apps_desc">सर्च बार पर टैप करने पर आपके 5 हाल ही में खोले गए ऐप्स दिखाएं</string>
     <string name="settings_show_recent_apps_panel_desc">सर्च बार के नीचे हाल ही में खोले गए ऐप्स की एक पंक्ति जोड़ता है</string>
-    <string name="settings_show_recent_apps_panel_title">सभी ऐप्स पैनल में हाल के ऐप्स दिखाएं</string>
     <string name="settings_show_recent_apps_title">हाल के ऐप्स दिखाएं</string>
     <string name="settings_start_button">शुरू करें</string>
     <string name="settings_stop_button">बंद करें</string>
@@ -481,7 +478,7 @@
     <string name="settings_backup_export_failed">बैकअप निर्यात नहीं हो सका</string>
     <string name="settings_backup_restore_failed">बैकअप पुनर्स्थापित नहीं हो सका: अमान्य फ़ाइल</string>
     <string name="music_no_media_playing">कोई मीडिया नहीं चल रहा</string>
-    <string name="settings_hide_quick_controls_icon_title">क्विक कंट्रोल आइकन छिपाएं</string>
+    <string name="settings_hide_quick_controls_icon_title">डॉक के ऊपर का आइकन छिपाएं</string>
     <string name="settings_hide_quick_controls_icon_desc">Dock के ऊपर वाली पिल से आइकन हटाएं। पैनल अब भी Dock के साथ खुलेगा</string>
     <string name="settings_hide_music_icon_title">संगीत आइकन छिपाएं</string>
     <string name="settings_hide_music_icon_desc">Dock के ऊपर वाली पिल से आइकन हटाएं। मीडिया चलने पर पैनल अपने आप खुलेगा</string>
@@ -489,6 +486,6 @@
     <string name="settings_floating_on_tap_dock_desc">पिन किए गए ऐप्स और ऐप समूह। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
     <string name="settings_floating_on_tap_drawer_title">टैप पर ड्रॉअर ऐप्स फ़्लोटिंग विंडो में खोलें</string>
     <string name="settings_floating_on_tap_drawer_desc">ऐप ड्रॉअर, हाल के ऐप्स और खोज। देर तक दबाने पर फ़ुलस्क्रीन विकल्प मिलता है</string>
-    <string name="panel_hide_icon_title">पैनल में आइकन छिपाएं</string>
+    <string name="panel_hide_icon_title">खुले पैनल में आइकन छिपाएं</string>
     <string name="panel_hide_icon_desc">खुले पैनल से आइकन हटाएं। बंद करने के लिए पैनल पर नीचे स्वाइप करें या बाहर टैप करें</string>
 </resources>
