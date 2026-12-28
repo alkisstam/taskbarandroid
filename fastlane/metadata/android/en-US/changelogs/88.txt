@@ -1,0 +1,9 @@
+Changed
+• The General, Apps and Controls tabs are regrouped; Enable Pin Dock is now in General
+• Removing an app or control offers Undo; deleting a panel or restoring a backup asks first
+• Transparency is now called Opacity; your values stay the same
+Fixed
+• Dragging Active Controls to reorder them works right away
+• The list of all controls is no longer cut off
+• The check shows on the tint color you picked
+• Settings work better with screen readers

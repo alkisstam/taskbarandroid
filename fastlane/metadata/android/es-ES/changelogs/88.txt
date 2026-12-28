@@ -1,0 +1,9 @@
+Cambios
+• Pestañas General, Apps y Controles reorganizadas; Activar Fijar dock está ahora en General
+• Al quitar una app o un control puedes deshacerlo; borrar un panel o restaurar una copia pide confirmación
+• Transparencia ahora se llama Opacidad; tus valores no cambian
+Correcciones
+• Los controles activos se reordenan arrastrando desde el principio
+• La lista de controles ya no se corta
+• La marca aparece en el color de tinte elegido
+• Mejor compatibilidad con lectores de pantalla

@@ -1,0 +1,9 @@
+Gewijzigd
+• Tabbladen Algemeen, Apps en Bediening opnieuw ingedeeld; Dock vastzetten inschakelen staat nu bij Algemeen
+• Een app of knop verwijderen kun je ongedaan maken; een paneel wissen of back-up herstellen vraagt om bevestiging
+• Transparantie heet nu Dekking; je waarden blijven gelijk
+Opgelost
+• Actieve bedieningselementen zijn direct te verslepen
+• De lijst met bediening is weer compleet
+• Het vinkje staat op de gekozen tint
+• Betere ondersteuning voor schermlezers

@@ -1,0 +1,9 @@
+Değişenler
+• Genel, Uygulamalar ve Kontroller sekmeleri yeniden düzenlendi; Dock sabitlemeyi etkinleştir artık Genel sekmesinde
+• Kaldırılan uygulama veya kontrol geri alınabilir; panel silme ve yedek geri yükleme onay ister
+• Saydamlık artık Opaklık adını taşıyor; değerleriniz aynı kalır
+Düzeltilenler
+• Etkin Kontroller hemen sürüklenip sıralanabiliyor
+• Kontrol listesi artık kesilmiyor
+• Onay işareti seçtiğiniz renkte görünüyor
+• Ekran okuyucu desteği iyileştirildi

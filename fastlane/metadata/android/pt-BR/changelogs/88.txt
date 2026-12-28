@@ -1,0 +1,9 @@
+Alterado
+• Abas Geral, Apps e Controles reorganizadas; Ativar Fixar dock agora fica em Geral
+• Ao remover um app ou controle, você pode desfazer; excluir um painel ou restaurar um backup pede confirmação
+• Transparência agora se chama Opacidade; seus valores não mudam
+Corrigido
+• Os Controles Ativos podem ser reordenados logo no primeiro arraste
+• A lista de controles não aparece mais cortada
+• A marca aparece na cor de tom escolhida
+• Melhor suporte a leitores de tela

@@ -243,6 +243,18 @@ val whatsNewReleases = listOf(
             "Text in your wallpaper's accent color is easier to read in light and dark mode",
             "Switches no longer slip off screen with large text or longer languages"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.33",
+        versionCode = 88,
+        highlights = listOf(
+            "The General, Apps and Controls tabs are regrouped, and Enable Pin Dock is now in Settings → General",
+            "Removing a pinned app, hidden app or control offers Undo, and deleting a panel or restoring a backup asks first",
+            "The Transparency sliders are now called Opacity. Your values stay the same",
+            "Dragging Active Controls to reorder them works right away, and the list of all controls is no longer cut off",
+            "The check now shows on the tint color you picked",
+            "Settings work better with screen readers"
+        )
     )
 )
 

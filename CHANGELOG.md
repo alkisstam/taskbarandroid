@@ -4,6 +4,30 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.33] - 2026-12-28
+
+Settings are easier to find your way around, harder to change by accident, and work better with screen readers.
+
+### Changed
+- **Clearer General, Apps and Controls tabs** — related settings now sit together. The app menu's settings share one App Menu card, Enable Pin Dock moved to the General tab, and Reset moved into Backup & Restore.
+- **Undo and confirmations** — removing a pinned app, a hidden app or an active control now offers Undo. Deleting a panel, restoring a backup or leaving a panel with unsaved changes asks first.
+- **Opacity instead of Transparency** — the sliders showed 100% when the dock or pill was fully solid, so they are now called Opacity. Your values stay the same.
+- **Hide Apps** — apps stay in place with a tick when you select them, so a second tap no longer hides the next app.
+- **Panels** — a panel needs a name and at least one app before you can save it.
+- **Opened cards** — a card you open, and the custom color picker, now scroll clear of the tab bar.
+- **Battery steps** — the General tab shows only the steps for your phone's brand when it is known.
+- **Translated color names** — color names and System Default now appear in your language.
+
+### Fixed
+- **Reordering Active Controls** — dragging did nothing until the order had been changed once. It now works right away.
+- **Missing controls** — the list of all controls was cut off after 12. All of them now show.
+- **Tint color check** — with the theme set to System, the check could appear on a light color when you had picked a dark one. It now shows on the color you picked and on its light or dark partner.
+- **Pill preview** — the preview now matches the pill's real color and side, including in right-to-left languages.
+- **Slider values** — sliders stop on whole steps, and percentages no longer read 1 too low.
+- **Screen readers** — switches, sliders, menus, colors and remove buttons in settings now say what they are, and you can tap a switch's text to change it.
+
+---
+
 ## [1.5.32] - 2026-12-25
 
 The glass look reaches every control in settings, text is easier to read, and the Design tab is easier to find your way around.

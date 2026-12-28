@@ -1,0 +1,9 @@
+Geändert
+• Tabs „Allgemein“, „Apps“ und „Steuerung“ neu gegliedert; „Dock anheften aktivieren“ ist jetzt unter „Allgemein“
+• Entfernte Apps und Steuerelemente lassen sich zurückholen; Panel löschen und Backup wiederherstellen fragt nach
+• „Transparenz“ heißt jetzt „Deckkraft“, deine Werte bleiben
+Behoben
+• Aktive Steuerelemente lassen sich sofort umsortieren
+• Liste aller Steuerelemente ist vollständig
+• Häkchen sitzt auf der gewählten Tönungsfarbe
+• Bessere Unterstützung für Screenreader

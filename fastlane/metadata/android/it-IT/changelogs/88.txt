@@ -1,0 +1,9 @@
+Modificato
+• Schede Generale, App e Controlli riorganizzate; Attiva Fissa dock ora è in Generale
+• Se rimuovi un'app o un controllo puoi annullare; eliminare un pannello o ripristinare un backup chiede conferma
+• Trasparenza ora si chiama Opacità; i tuoi valori restano uguali
+Corretto
+• I controlli attivi si riordinano subito trascinandoli
+• L'elenco dei controlli non è più tagliato
+• La spunta appare sulla tinta scelta
+• Migliore supporto per gli screen reader

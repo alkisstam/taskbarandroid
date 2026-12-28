@@ -1,0 +1,9 @@
+Modifié
+• Onglets Général, Applications et Contrôles réorganisés ; Activer Épingler le dock est dans Général
+• Retirer une appli ou un contrôle peut être annulé ; supprimer un panneau ou restaurer une sauvegarde demande confirmation
+• Transparence devient Opacité ; vos valeurs ne changent pas
+Corrigé
+• Les contrôles actifs se réorganisent dès le premier glissement
+• La liste des contrôles n'est plus coupée
+• La coche apparaît sur la teinte choisie
+• Meilleur support des lecteurs d'écran

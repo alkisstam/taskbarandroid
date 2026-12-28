@@ -1,0 +1,9 @@
+Diubah
+• Tab Umum, Aplikasi, dan Kontrol ditata ulang; Aktifkan Sematkan Dock kini ada di Umum
+• Menghapus aplikasi atau kontrol bisa diurungkan; menghapus panel atau memulihkan cadangan meminta konfirmasi
+• Transparansi kini bernama Opasitas; nilai Anda tetap sama
+Diperbaiki
+• Kontrol Aktif langsung bisa diurutkan dengan menyeret
+• Daftar kontrol tidak lagi terpotong
+• Tanda centang muncul di warna yang Anda pilih
+• Dukungan pembaca layar lebih baik
