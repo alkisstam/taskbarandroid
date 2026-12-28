@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">ऐप्स जोड़ने के लिए + पर टैप करें। क्रम बदलने के लिए किसी आइकन को दबाकर खींचें। डॉक के ऊपर वाली पिल से खुलने वाली ऐप्स की अतिरिक्त पंक्तियों के लिए पैनल जोड़ें।</string>
     <string name="settings_pinned_apps_title">पिन किए गए ऐप्स – मुख्य डॉक (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">अनपिन करें</string>
+    <string name="settings_undo_app">पूर्ववत करें: %1$s</string>
     <string name="settings_quick_controls_title">क्विक कंट्रोल्स</string>
     <string name="settings_recent_apps_title">हाल के ऐप्स</string>
     <string name="settings_reset_button">सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">पैनल %1$d</string>
     <string name="app_group_choose_icon">आइकन चुनें</string>
     <string name="app_group_delete">पैनल हटाएं</string>
+    <string name="app_group_delete_message">“%1$s” और इसकी ऐप सूची हटा दी जाएगी। ऐप्स इंस्टॉल रहेंगे।</string>
     <string name="app_group_empty_hint">अभी कोई ऐप नहीं। सेटिंग्स › ऐप्स में जोड़ें।</string>
     <string name="app_group_remove_app">पैनल से हटाएं</string>
     <string name="app_group_dialog_new_title">नया पैनल</string>

@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Ketuk + untuk menambahkan aplikasi. Sentuh lama dan seret ikon untuk mengurutkan ulang. Tambahkan panel untuk baris aplikasi tambahan yang terbuka dari pil di atas Dock.</string>
     <string name="settings_pinned_apps_title">Aplikasi Disematkan – Dock Utama (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Lepas sematan</string>
+    <string name="settings_undo_app">Urungkan: %1$s</string>
     <string name="settings_quick_controls_title">Kontrol Cepat</string>
     <string name="settings_recent_apps_title">Aplikasi Terbaru</string>
     <string name="settings_reset_button">Kembalikan Pengaturan ke Bawaan</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Pilih ikon</string>
     <string name="app_group_delete">Hapus panel</string>
+    <string name="app_group_delete_message">“%1$s” dan daftar aplikasinya akan dihapus. Aplikasinya tetap terinstal.</string>
     <string name="app_group_empty_hint">Belum ada aplikasi. Tambahkan di Setelan › Aplikasi.</string>
     <string name="app_group_remove_app">Hapus dari panel</string>
     <string name="app_group_dialog_new_title">Panel baru</string>

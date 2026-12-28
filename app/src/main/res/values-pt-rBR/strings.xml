@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Toque em + para adicionar apps. Toque e arraste um ícone para reordená-lo. Adicione painéis para mais fileiras de apps que abrem pela pílula acima do Dock.</string>
     <string name="settings_pinned_apps_title">Apps fixados – Dock principal (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Desafixar</string>
+    <string name="settings_undo_app">Desfazer: %1$s</string>
     <string name="settings_quick_controls_title">Controles Rápidos</string>
     <string name="settings_recent_apps_title">Apps Recentes</string>
     <string name="settings_reset_button">Restaurar Configurações Padrão</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Painel %1$d</string>
     <string name="app_group_choose_icon">Escolher ícone</string>
     <string name="app_group_delete">Excluir painel</string>
+    <string name="app_group_delete_message">“%1$s” e sua lista de apps serão excluídos. Os apps continuam instalados.</string>
     <string name="app_group_empty_hint">Nenhum app ainda. Adicione em Configurações › Apps.</string>
     <string name="app_group_remove_app">Remover do painel</string>
     <string name="app_group_dialog_new_title">Novo painel</string>

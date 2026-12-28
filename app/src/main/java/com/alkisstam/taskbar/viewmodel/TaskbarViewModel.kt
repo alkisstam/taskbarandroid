@@ -56,6 +56,8 @@ class TaskbarViewModel @Inject constructor(
         apps.filter { it.packageName !in hidden }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    val installedApps: StateFlow<List<AppInfo>> = appRepository.apps
+
     val hiddenAppsInfo: StateFlow<List<AppInfo>> = combine(
         prefsRepository.hiddenApps,
         appRepository.apps

@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Tippe auf +, um Apps hinzuzufügen. Halte und ziehe ein Symbol, um es neu anzuordnen. Füge Panels für weitere App-Reihen hinzu, die sich über die Leiste über dem Dock öffnen.</string>
     <string name="settings_pinned_apps_title">Angeheftete Apps – Haupt-Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Lösen</string>
+    <string name="settings_undo_app">Rückgängig: %1$s</string>
     <string name="settings_quick_controls_title">Schnellzugriffe</string>
     <string name="settings_recent_apps_title">Zuletzt verwendete Apps</string>
     <string name="settings_reset_button">Einstellungen auf Standard zurücksetzen</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Symbol auswählen</string>
     <string name="app_group_delete">Panel löschen</string>
+    <string name="app_group_delete_message">„%1$s“ und die zugehörige App-Liste werden gelöscht. Die Apps selbst bleiben installiert.</string>
     <string name="app_group_empty_hint">Noch keine Apps. Füge welche unter Einstellungen › Apps hinzu.</string>
     <string name="app_group_remove_app">Aus Panel entfernen</string>
     <string name="app_group_dialog_new_title">Neues Panel</string>

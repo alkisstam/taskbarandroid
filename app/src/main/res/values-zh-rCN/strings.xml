@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">点按 + 添加应用。长按并拖动图标可调整顺序。添加面板可获得更多应用行，从 Dock 上方的胶囊打开。</string>
     <string name="settings_pinned_apps_title">固定的应用 – 主 Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">取消固定</string>
+    <string name="settings_undo_app">撤消：%1$s</string>
     <string name="settings_quick_controls_title">快捷控制</string>
     <string name="settings_recent_apps_title">最近使用的应用</string>
     <string name="settings_reset_button">恢复默认设置</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">面板 %1$d</string>
     <string name="app_group_choose_icon">选择图标</string>
     <string name="app_group_delete">删除面板</string>
+    <string name="app_group_delete_message">将删除“%1$s”及其应用列表。应用本身不会被卸载。</string>
     <string name="app_group_empty_hint">还没有应用。请在 设置 › 应用 中添加。</string>
     <string name="app_group_remove_app">从面板移除</string>
     <string name="app_group_dialog_new_title">新建面板</string>

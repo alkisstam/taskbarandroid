@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">+ をタップしてアプリを追加します。アイコンを長押ししてドラッグすると並べ替えられます。ドック上のピルから開く追加のアプリ列としてパネルを追加できます。</string>
     <string name="settings_pinned_apps_title">固定したアプリ – メインドック (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">ピン留めを解除</string>
+    <string name="settings_undo_app">元に戻す: %1$s</string>
     <string name="settings_quick_controls_title">クイックコントロール</string>
     <string name="settings_recent_apps_title">最近使ったアプリ</string>
     <string name="settings_reset_button">設定をデフォルトにリセット</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">パネル %1$d</string>
     <string name="app_group_choose_icon">アイコンを選択</string>
     <string name="app_group_delete">パネルを削除</string>
+    <string name="app_group_delete_message">「%1$s」とそのアプリ一覧を削除します。アプリ自体はインストールされたままです。</string>
     <string name="app_group_empty_hint">アプリがまだありません。設定 › アプリ で追加してください。</string>
     <string name="app_group_remove_app">パネルから削除</string>
     <string name="app_group_dialog_new_title">新しいパネル</string>

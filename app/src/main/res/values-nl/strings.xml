@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Tik op + om apps toe te voegen. Houd een pictogram vast en sleep om de volgorde te wijzigen. Voeg panelen toe voor extra rijen apps die openen vanuit de pil boven het Dock.</string>
     <string name="settings_pinned_apps_title">Vastgezette apps – Hoofddock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Losmaken</string>
+    <string name="settings_undo_app">Ongedaan maken: %1$s</string>
     <string name="settings_quick_controls_title">Snelle bediening</string>
     <string name="settings_recent_apps_title">Recente apps</string>
     <string name="settings_reset_button">Instellingen herstellen naar standaard</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Paneel %1$d</string>
     <string name="app_group_choose_icon">Pictogram kiezen</string>
     <string name="app_group_delete">Paneel verwijderen</string>
+    <string name="app_group_delete_message">‘%1$s’ en de bijbehorende app-lijst worden verwijderd. De apps zelf blijven geïnstalleerd.</string>
     <string name="app_group_empty_hint">Nog geen apps. Voeg ze toe via Instellingen › Apps.</string>
     <string name="app_group_remove_app">Uit paneel verwijderen</string>
     <string name="app_group_dialog_new_title">Nieuw paneel</string>

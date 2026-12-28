@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">اضغط + لإضافة تطبيقات. المس مطولاً واسحب أيقونة لإعادة ترتيبها. أضف لوحات لصفوف إضافية من التطبيقات تُفتح من الكبسولة فوق الشريط.</string>
     <string name="settings_pinned_apps_title">التطبيقات المثبتة – الشريط الرئيسي (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">إلغاء التثبيت</string>
+    <string name="settings_undo_app">تراجع: %1$s</string>
     <string name="settings_quick_controls_title">عناصر التحكم السريع</string>
     <string name="settings_recent_apps_title">التطبيقات الأخيرة</string>
     <string name="settings_reset_button">إعادة تعيين الإعدادات إلى الافتراضي</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">لوحة %1$d</string>
     <string name="app_group_choose_icon">اختيار أيقونة</string>
     <string name="app_group_delete">حذف اللوحة</string>
+    <string name="app_group_delete_message">سيتم حذف «%1$s» وقائمة تطبيقاتها. ستبقى التطبيقات نفسها مثبّتة.</string>
     <string name="app_group_empty_hint">لا توجد تطبيقات بعد. أضفها من الإعدادات › التطبيقات.</string>
     <string name="app_group_remove_app">إزالة من اللوحة</string>
     <string name="app_group_dialog_new_title">لوحة جديدة</string>

@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Uygulama eklemek için + simgesine dokunun. Yeniden sıralamak için bir simgeyi basılı tutup sürükleyin. Dock üzerindeki hapdan açılan ek uygulama satırları için paneller ekleyin.</string>
     <string name="settings_pinned_apps_title">Sabitlenmiş Uygulamalar – Ana Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Sabitlemeyi kaldır</string>
+    <string name="settings_undo_app">Geri al: %1$s</string>
     <string name="settings_quick_controls_title">Hızlı Kontroller</string>
     <string name="settings_recent_apps_title">Son Kullanılan Uygulamalar</string>
     <string name="settings_reset_button">Ayarları Varsayılana Sıfırla</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Simge seç</string>
     <string name="app_group_delete">Paneli sil</string>
+    <string name="app_group_delete_message">“%1$s” ve uygulama listesi silinecek. Uygulamalar yüklü kalacak.</string>
     <string name="app_group_empty_hint">Henüz uygulama yok. Ayarlar › Uygulamalar bölümünden ekleyin.</string>
     <string name="app_group_remove_app">Panelden kaldır</string>
     <string name="app_group_dialog_new_title">Yeni panel</string>

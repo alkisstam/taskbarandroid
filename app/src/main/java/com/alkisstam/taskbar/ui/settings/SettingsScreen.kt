@@ -62,6 +62,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
@@ -952,7 +957,9 @@ internal fun SearchSettingsCard(viewModel: TaskbarViewModel) {
 private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp) {
     val pinnedApps by viewModel.pinnedApps.collectAsState()
     val allApps by viewModel.allApps.collectAsState()
+    val installedApps by viewModel.installedApps.collectAsState()
     val hiddenApps by viewModel.hiddenAppsInfo.collectAsState()
+    val hiddenPackages = remember(hiddenApps) { hiddenApps.map { it.packageName }.toSet() }
     val appGroups by viewModel.appGroupsResolved.collectAsState()
     val taskbarSettings by viewModel.taskbarSettings.collectAsState()
     val iconShape = taskbarSettings.iconShape.toComposeShape()
@@ -987,10 +994,10 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
     if (showHideAppPicker) {
         AppPickerDialog(
             title = stringResource(R.string.settings_hide_apps_dialog_title),
-            apps = allApps,
-            selected = emptySet(),
+            apps = installedApps,
+            selected = hiddenPackages,
             iconShape = iconShape,
-            onToggle = { viewModel.hideApp(it) },
+            onToggle = { if (it in hiddenPackages) viewModel.unhideApp(it) else viewModel.hideApp(it) },
             onDismiss = { showHideAppPicker = false }
         )
     }
@@ -1040,47 +1047,30 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         }
         item {
             SettingsCard(title = stringResource(R.string.settings_hidden_apps_title, hiddenApps.size)) {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-                    contentPadding = PaddingValues(vertical = Spacing.xs)
-                ) {
+                var unhidden by remember { mutableStateOf<AppInfo?>(null) }
+                LazyRow(contentPadding = PaddingValues(vertical = Spacing.xs)) {
                     item {
                         AddAppTile(onClick = { showHideAppPicker = true })
                     }
                     items(hiddenApps, key = { it.packageName }) { app ->
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                        ) {
-                            Box {
-                                AppIconImage(
-                                    icon = app.icon,
-                                    contentDescription = app.label,
-                                    shape = iconShape,
-                                    modifier = Modifier.size(48.dp)
-                                )
-                                CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
-                                    onClick = { viewModel.unhideApp(app.packageName) },
-                                    modifier = Modifier.align(Alignment.TopEnd).size(16.dp).glassGloss(CircleShape),
-                                    shape = CircleShape,
-                                    color = MaterialTheme.colorScheme.secondary
-                                ) { Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Close,
-                                        contentDescription = stringResource(R.string.settings_unhide_content_description),
-                                        tint = MaterialTheme.colorScheme.onSecondary,
-                                        modifier = Modifier.size(10.dp)
-                                    )
-                                } } }
+                        RemovableAppTile(
+                            app = app,
+                            iconShape = iconShape,
+                            removeDescription = stringResource(R.string.settings_unhide_content_description),
+                            badgeColor = MaterialTheme.colorScheme.secondary,
+                            badgeContentColor = MaterialTheme.colorScheme.onSecondary,
+                            onRemove = {
+                                unhidden = app
+                                viewModel.unhideApp(app.packageName)
                             }
-                            Text(
-                                text = app.label,
-                                style = MaterialTheme.typography.labelSmall,
-                                maxLines = 1,
-                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                modifier = Modifier.width(48.dp),
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                            )
+                        )
+                    }
+                }
+                unhidden?.let { app ->
+                    if (app !in hiddenApps) {
+                        UndoRemoveButton(app) {
+                            viewModel.hideApp(app.packageName)
+                            unhidden = null
                         }
                     }
                 }
@@ -1088,24 +1078,12 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         }
         item {
             SettingsCard(title = stringResource(R.string.settings_recent_apps_title)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                        Text(stringResource(R.string.settings_show_recent_apps_panel_title), style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            stringResource(R.string.settings_show_recent_apps_panel_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    GlassSwitch(
-                        checked = showRecentAppsRow,
-                        onCheckedChange = { viewModel.setShowRecentAppsRow(it) }
-                    )
-                }
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_show_recent_apps_panel_title),
+                    description = stringResource(R.string.settings_show_recent_apps_panel_desc),
+                    checked = showRecentAppsRow,
+                    onCheckedChange = { viewModel.setShowRecentAppsRow(it) }
+                )
             }
         }
         item {
@@ -1116,24 +1094,12 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         }
         item {
             SettingsCard(title = stringResource(R.string.app_menu)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                        Text(stringResource(R.string.settings_hide_app_menu_title), style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            stringResource(R.string.settings_hide_app_menu_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    GlassSwitch(
-                        checked = taskbarSettings.hideAppMenuButton,
-                        onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideAppMenuButton = it)) }
-                    )
-                }
+                SettingSwitchRow(
+                    title = stringResource(R.string.settings_hide_app_menu_title),
+                    description = stringResource(R.string.settings_hide_app_menu_desc),
+                    checked = taskbarSettings.hideAppMenuButton,
+                    onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(hideAppMenuButton = it)) }
+                )
             }
         }
     }
@@ -1143,7 +1109,9 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
 private fun AddAppTile(onClick: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+        // Lines up with RemovableAppTile, whose remove button overhangs the icon.
+        modifier = Modifier.padding(top = Spacing.sm, end = Spacing.md)
     ) {
         FilledTonalIconButton(
             onClick = onClick,
@@ -1306,6 +1274,7 @@ private fun AppGroupDialog(
     var draft by rememberSaveable(initial.id, stateSaver = AppGroupSaver) { mutableStateOf(initial) }
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showIcons by rememberSaveable { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val appsByPackage = remember(allApps) { allApps.associateBy { it.packageName } }
     val draftApps = remember(draft.packages, appsByPackage) { draft.packages.mapNotNull { appsByPackage[it] } }
 
@@ -1413,35 +1382,18 @@ private fun AppGroupDialog(
                         }
                     }
                 }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(stringResource(R.string.app_group_enabled_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    GlassSwitch(
-                        checked = draft.enabled,
-                        onCheckedChange = { draft = draft.copy(enabled = it) }
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                        Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
-                        Text(
-                            stringResource(R.string.panel_hide_icon_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    GlassSwitch(
-                        checked = draft.hideIcon,
-                        onCheckedChange = { draft = draft.copy(hideIcon = it) }
-                    )
-                }
+                SettingSwitchRow(
+                    title = stringResource(R.string.app_group_enabled_label),
+                    description = null,
+                    checked = draft.enabled,
+                    onCheckedChange = { draft = draft.copy(enabled = it) }
+                )
+                SettingSwitchRow(
+                    title = stringResource(R.string.panel_hide_icon_title),
+                    description = stringResource(R.string.panel_hide_icon_desc),
+                    checked = draft.hideIcon,
+                    onCheckedChange = { draft = draft.copy(hideIcon = it) }
+                )
                 ReorderableAppRow(
                     apps = draftApps,
                     iconShape = iconShape,
@@ -1450,7 +1402,7 @@ private fun AppGroupDialog(
                     onReorder = { draft = draft.copy(packages = it.distinct()) }
                 )
                 if (!isNew) {
-                    GlassTextButton(onClick = onDelete) {
+                    GlassTextButton(onClick = { confirmDelete = true }) {
                         Icon(
                             Icons.Filled.Delete,
                             contentDescription = null,
@@ -1470,6 +1422,98 @@ private fun AppGroupDialog(
             GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.app_group_dialog_cancel)) }
         }
     )
+
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            modifier = Modifier.dialogEdge(),
+            title = { Text(stringResource(R.string.app_group_delete)) },
+            text = { Text(stringResource(R.string.app_group_delete_message, initial.name)) },
+            confirmButton = {
+                GlassTextButton(onClick = onDelete) {
+                    Text(stringResource(R.string.app_group_delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                GlassTextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.app_group_dialog_cancel)) }
+            }
+        )
+    }
+}
+
+@Composable
+private fun RemovableAppTile(
+    app: AppInfo,
+    iconShape: Shape,
+    removeDescription: String,
+    badgeColor: Color,
+    badgeContentColor: Color,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+    isDragging: Boolean = false
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs), modifier = modifier) {
+        Box(modifier = Modifier.size(width = 60.dp, height = 56.dp)) {
+            AppIconImage(
+                icon = app.icon,
+                contentDescription = app.label,
+                shape = iconShape,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .size(48.dp)
+                    .then(if (isDragging) Modifier.background(MaterialTheme.colorScheme.primaryContainer, iconShape) else Modifier)
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    // A long press picks the app up; letting go must not remove it.
+                    .clickable(
+                        interactionSource = null,
+                        indication = ripple(focusRingShape = CircleShape),
+                        onClickLabel = removeDescription,
+                        role = Role.Button
+                    ) { if (!isDragging) onRemove() }
+            ) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 2.dp, end = 6.dp)
+                        .size(20.dp)
+                        .background(badgeColor, CircleShape)
+                        .glassGloss(CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Close,
+                        contentDescription = removeDescription,
+                        tint = badgeContentColor,
+                        modifier = Modifier.size(12.dp)
+                    )
+                }
+            }
+        }
+        Text(
+            text = app.label,
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.width(48.dp),
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun UndoRemoveButton(app: AppInfo, onUndo: () -> Unit) {
+    Box(modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+        GlassTextButton(onClick = onUndo) {
+            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.settings_undo_app, app.label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
 }
 
 @Composable
@@ -1494,9 +1538,9 @@ private fun ReorderableAppRow(
             if (fromIndex >= 0 && toIndex >= 0) add(toIndex, removeAt(fromIndex))
         }
     }
+    var removed by remember { mutableStateOf<IndexedValue<AppInfo>?>(null) }
     LazyRow(
         state = lazyListState,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         contentPadding = PaddingValues(vertical = Spacing.xs)
     ) {
         item(key = "add") {
@@ -1504,56 +1548,34 @@ private fun ReorderableAppRow(
         }
         items(localApps, key = { it.packageName }) { app ->
             ReorderableItem(reorderableState, key = app.packageName) { isDragging ->
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-                    modifier = Modifier
-                        .longPressDraggableHandle(
-                            onDragStarted = {
-                                if (hapticEnabled) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                            },
-                            onDragStopped = {
-                                onReorder(localApps.map { it.packageName })
-                            }
-                        )
-                ) {
-                    Box {
-                        AppIconImage(
-                            icon = app.icon,
-                            contentDescription = app.label,
-                            shape = iconShape,
-                            modifier = Modifier
-                                .size(48.dp)
-                                .then(
-                                    if (isDragging) Modifier.background(
-                                        MaterialTheme.colorScheme.primaryContainer,
-                                        iconShape
-                                    ) else Modifier
-                                )
-                        )
-                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) { Surface(
-                            onClick = { onRemove(app.packageName) },
-                            modifier = Modifier.align(Alignment.TopEnd).size(16.dp).glassGloss(CircleShape),
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.error
-                        ) { Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Filled.Close,
-                                contentDescription = stringResource(R.string.settings_pinned_app_unpin_content_description),
-                                tint = MaterialTheme.colorScheme.onError,
-                                modifier = Modifier.size(10.dp)
-                            )
-                        } } }
-                    }
-                    Text(
-                        text = app.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                        modifier = Modifier.width(48.dp),
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                RemovableAppTile(
+                    app = app,
+                    iconShape = iconShape,
+                    removeDescription = stringResource(R.string.settings_pinned_app_unpin_content_description),
+                    badgeColor = MaterialTheme.colorScheme.error,
+                    badgeContentColor = MaterialTheme.colorScheme.onError,
+                    onRemove = {
+                        removed = IndexedValue(localApps.indexOf(app), app)
+                        onRemove(app.packageName)
+                    },
+                    isDragging = isDragging,
+                    modifier = Modifier.longPressDraggableHandle(
+                        onDragStarted = {
+                            if (hapticEnabled) haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                        },
+                        onDragStopped = {
+                            onReorder(localApps.map { it.packageName })
+                        }
                     )
-                }
+                )
+            }
+        }
+    }
+    removed?.let { (index, app) ->
+        if (apps.none { it.packageName == app.packageName }) {
+            UndoRemoveButton(app) {
+                onReorder(apps.map { it.packageName }.toMutableList().apply { add(index.coerceIn(0, size), app.packageName) })
+                removed = null
             }
         }
     }
@@ -1719,7 +1741,12 @@ private fun AppPickerGrid(
                 Column(
                     modifier = Modifier
                         .clip(MaterialTheme.shapes.small)
-                        .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onToggle(app.packageName) }
+                        .toggleable(
+                            value = app.packageName in selected,
+                            interactionSource = null,
+                            indication = ripple(focusRingShape = MaterialTheme.shapes.small),
+                            role = Role.Checkbox
+                        ) { onToggle(app.packageName) }
                         .padding(vertical = Spacing.xs),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(Spacing.xs)
@@ -1772,148 +1799,55 @@ internal fun QuickControlsToggleCard(viewModel: TaskbarViewModel) {
     val quickControlsPanelIconHidden by viewModel.quickControlsPanelIconHidden.collectAsState()
 
     SettingsCard(title = stringResource(R.string.settings_quick_controls_title)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_enable_quick_controls_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_enable_quick_controls_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = quickControlsEnabled,
-                onCheckedChange = { viewModel.setQuickControlsEnabled(it) }
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .alpha(if (quickControlsEnabled) 1f else 0.38f),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(stringResource(R.string.settings_show_control_labels_title), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            GlassSwitch(
-                checked = taskbarSettings.showControlLabels,
-                onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(showControlLabels = it)) },
-                enabled = quickControlsEnabled
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .alpha(if (quickControlsEnabled) 1f else 0.38f),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_keep_controls_expanded_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_keep_controls_expanded_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = taskbarSettings.keepDockExpanded,
-                onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(keepDockExpanded = it)) },
-                enabled = quickControlsEnabled
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_enable_quick_controls_title),
+            description = stringResource(R.string.settings_enable_quick_controls_desc),
+            checked = quickControlsEnabled,
+            onCheckedChange = { viewModel.setQuickControlsEnabled(it) }
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_show_control_labels_title),
+            description = null,
+            checked = taskbarSettings.showControlLabels,
+            onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(showControlLabels = it)) },
+            enabled = quickControlsEnabled
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_keep_controls_expanded_title),
+            description = stringResource(R.string.settings_keep_controls_expanded_desc),
+            checked = taskbarSettings.keepDockExpanded,
+            onCheckedChange = { viewModel.saveTaskbarSettings(taskbarSettings.copy(keepDockExpanded = it)) },
+            enabled = quickControlsEnabled
+        )
         if (taskbarSettings.keepDockExpanded) {
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .alpha(if (quickControlsEnabled) 1f else 0.38f),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                    Text(stringResource(R.string.settings_hide_quick_controls_icon_title), style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        stringResource(R.string.settings_hide_quick_controls_icon_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                GlassSwitch(
-                    checked = quickControlsIconHidden,
-                    onCheckedChange = { viewModel.setQuickControlsIconHidden(it) },
-                    enabled = quickControlsEnabled
-                )
-            }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .alpha(if (quickControlsEnabled) 1f else 0.38f),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.panel_hide_icon_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.panel_hide_icon_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = quickControlsPanelIconHidden,
-                onCheckedChange = { viewModel.setQuickControlsPanelIconHidden(it) },
+            SettingSwitchRow(
+                title = stringResource(R.string.settings_hide_quick_controls_icon_title),
+                description = stringResource(R.string.settings_hide_quick_controls_icon_desc),
+                checked = quickControlsIconHidden,
+                onCheckedChange = { viewModel.setQuickControlsIconHidden(it) },
                 enabled = quickControlsEnabled
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .alpha(if (quickControlsEnabled) 1f else 0.38f),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_enable_quick_settings_panel_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_enable_quick_settings_panel_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = quickSettingsPanelEnabled,
-                onCheckedChange = { viewModel.setQuickSettingsPanelEnabled(it) },
-                enabled = quickControlsEnabled
-            )
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
-                Text(stringResource(R.string.settings_enable_pin_dock_title), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    stringResource(R.string.settings_enable_pin_dock_desc),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            GlassSwitch(
-                checked = pinDockControlEnabled,
-                onCheckedChange = { viewModel.setPinDockControlEnabled(it) }
-            )
-        }
+        SettingSwitchRow(
+            title = stringResource(R.string.panel_hide_icon_title),
+            description = stringResource(R.string.panel_hide_icon_desc),
+            checked = quickControlsPanelIconHidden,
+            onCheckedChange = { viewModel.setQuickControlsPanelIconHidden(it) },
+            enabled = quickControlsEnabled
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_enable_quick_settings_panel_title),
+            description = stringResource(R.string.settings_enable_quick_settings_panel_desc),
+            checked = quickSettingsPanelEnabled,
+            onCheckedChange = { viewModel.setQuickSettingsPanelEnabled(it) },
+            enabled = quickControlsEnabled
+        )
+        SettingSwitchRow(
+            title = stringResource(R.string.settings_enable_pin_dock_title),
+            description = stringResource(R.string.settings_enable_pin_dock_desc),
+            checked = pinDockControlEnabled,
+            onCheckedChange = { viewModel.setPinDockControlEnabled(it) }
+        )
     }
 }
 
@@ -2046,33 +1980,32 @@ private fun ControlsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp) {
                 title = stringResource(R.string.settings_all_controls_title),
                 modifier = Modifier.alpha(if (quickControlsEnabled) 1f else 0.38f)
             ) {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
-                    modifier = Modifier.height(260.dp),
-                    contentPadding = PaddingValues(Spacing.xs),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-                ) {
-                    items(controlMeta, key = { it.first }) { meta ->
-                        val (id, label, icon) = meta
-                        ControlGridItem(
-                            label = label,
-                            icon = icon,
-                            isEnabled = id !in controlsDisabledIds,
-                            isInteractive = quickControlsEnabled,
-                            onToggle = {
-                                val newDisabled = controlsDisabledIds.toMutableSet()
-                                if (id !in controlsDisabledIds) {
-                                    newDisabled.add(id)
-                                } else {
-                                    newDisabled.remove(id)
-                                    if (id !in controlsOrder) {
-                                        viewModel.saveControlsOrder(controlsOrder + id)
-                                    }
-                                }
-                                viewModel.saveControlsDisabledIds(newDisabled)
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    controlMeta.chunked(4).forEach { rowItems ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                            rowItems.forEach { (id, label, icon) ->
+                                ControlGridItem(
+                                    label = label,
+                                    icon = icon,
+                                    isEnabled = id !in controlsDisabledIds,
+                                    isInteractive = quickControlsEnabled,
+                                    onToggle = {
+                                        val newDisabled = controlsDisabledIds.toMutableSet()
+                                        if (id !in controlsDisabledIds) {
+                                            newDisabled.add(id)
+                                        } else {
+                                            newDisabled.remove(id)
+                                            if (id !in controlsOrder) {
+                                                viewModel.saveControlsOrder(controlsOrder + id)
+                                            }
+                                        }
+                                        viewModel.saveControlsDisabledIds(newDisabled)
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
                             }
-                        )
+                            repeat(4 - rowItems.size) { Spacer(modifier = Modifier.weight(1f)) }
+                        }
                     }
                 }
             }
@@ -2155,7 +2088,7 @@ private fun ControlGridItem(
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = null,
+                    contentDescription = label,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -2186,7 +2119,8 @@ private fun ControlGridItem(
             maxLines = 1,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            modifier = Modifier.fillMaxWidth()
+            // The toggle already carries the name.
+            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {}
         )
     }
 }
@@ -2194,7 +2128,7 @@ private fun ControlGridItem(
 @Composable
 private fun SettingSwitchRow(
     title: String,
-    description: String,
+    description: String?,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true
@@ -2219,11 +2153,13 @@ private fun SettingSwitchRow(
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = Spacing.sm)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(
-                description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (description != null) {
+                Text(
+                    description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
         // Always enabled: the row already dims it, and Material's own disabled look on top makes it vanish.
         GlassSwitch(checked = checked, onCheckedChange = null, interactionSource = interactionSource)

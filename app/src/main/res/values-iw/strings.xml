@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">הקש על + כדי להוסיף אפליקציות. לחץ לחיצה ארוכה וגרור סמל כדי לשנות את הסדר. הוסף לוחות לשורות נוספות של אפליקציות שנפתחות מהגלולה מעל ה-Dock.</string>
     <string name="settings_pinned_apps_title">אפליקציות מוצמדות – Dock ראשי (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">ביטול נעיצה</string>
+    <string name="settings_undo_app">ביטול הפעולה: %1$s</string>
     <string name="settings_quick_controls_title">פקדים מהירים</string>
     <string name="settings_recent_apps_title">אפליקציות אחרונות</string>
     <string name="settings_reset_button">איפוס ההגדרות לברירת המחדל</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">לוח %1$d</string>
     <string name="app_group_choose_icon">בחירת סמל</string>
     <string name="app_group_delete">מחיקת לוח</string>
+    <string name="app_group_delete_message">הלוח ”%1$s“ ורשימת האפליקציות שלו יימחקו. האפליקציות עצמן יישארו מותקנות.</string>
     <string name="app_group_empty_hint">אין עדיין אפליקציות. הוסף בהגדרות › אפליקציות.</string>
     <string name="app_group_remove_app">הסרה מהלוח</string>
     <string name="app_group_dialog_new_title">לוח חדש</string>

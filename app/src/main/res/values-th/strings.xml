@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">แตะ + เพื่อเพิ่มแอป แตะค้างแล้วลากไอคอนเพื่อจัดเรียงใหม่ เพิ่มแผงสำหรับแถวแอปเพิ่มเติมที่เปิดจากแคปซูลเหนือ Dock</string>
     <string name="settings_pinned_apps_title">แอปที่ปักหมุด – Dock หลัก (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">เลิกปักหมุด</string>
+    <string name="settings_undo_app">เลิกทำ: %1$s</string>
     <string name="settings_quick_controls_title">ควบคุมด่วน</string>
     <string name="settings_recent_apps_title">แอปล่าสุด</string>
     <string name="settings_reset_button">รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้น</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">แผง %1$d</string>
     <string name="app_group_choose_icon">เลือกไอคอน</string>
     <string name="app_group_delete">ลบแผง</string>
+    <string name="app_group_delete_message">“%1$s” และรายการแอปในแผงนี้จะถูกลบ แอปจะยังติดตั้งอยู่</string>
     <string name="app_group_empty_hint">ยังไม่มีแอป เพิ่มได้ที่ การตั้งค่า › แอป</string>
     <string name="app_group_remove_app">นำออกจากแผง</string>
     <string name="app_group_dialog_new_title">แผงใหม่</string>

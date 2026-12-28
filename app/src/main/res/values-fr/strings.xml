@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Appuyez sur + pour ajouter des applis. Maintenez et faites glisser une icône pour la réorganiser. Ajoutez des panneaux pour d\'autres rangées d\'applis qui s\'ouvrent depuis la pilule au-dessus du Dock.</string>
     <string name="settings_pinned_apps_title">Applis épinglées – Dock principal (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Détacher</string>
+    <string name="settings_undo_app">Annuler : %1$s</string>
     <string name="settings_quick_controls_title">Contrôles rapides</string>
     <string name="settings_recent_apps_title">Applications récentes</string>
     <string name="settings_reset_button">Réinitialiser les paramètres par défaut</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Panneau %1$d</string>
     <string name="app_group_choose_icon">Choisir une icône</string>
     <string name="app_group_delete">Supprimer le panneau</string>
+    <string name="app_group_delete_message">« %1$s » et sa liste d\'apps seront supprimés. Les apps restent installées.</string>
     <string name="app_group_empty_hint">Aucune appli. Ajoutez-en dans Paramètres › Applis.</string>
     <string name="app_group_remove_app">Retirer du panneau</string>
     <string name="app_group_dialog_new_title">Nouveau panneau</string>

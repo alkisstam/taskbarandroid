@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Нажмите +, чтобы добавить приложения. Удерживайте и перетащите значок, чтобы изменить порядок. Добавьте панели для дополнительных рядов приложений, которые открываются с пилюли над доком.</string>
     <string name="settings_pinned_apps_title">Закреплённые приложения – основной док (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Открепить</string>
+    <string name="settings_undo_app">Отменить: %1$s</string>
     <string name="settings_quick_controls_title">Быстрые кнопки</string>
     <string name="settings_recent_apps_title">Недавние приложения</string>
     <string name="settings_reset_button">Сбросить настройки по умолчанию</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Панель %1$d</string>
     <string name="app_group_choose_icon">Выбрать значок</string>
     <string name="app_group_delete">Удалить панель</string>
+    <string name="app_group_delete_message">Панель «%1$s» и её список приложений будут удалены. Сами приложения останутся установленными.</string>
     <string name="app_group_empty_hint">Приложений пока нет. Добавьте их в Настройки › Приложения.</string>
     <string name="app_group_remove_app">Убрать с панели</string>
     <string name="app_group_dialog_new_title">Новая панель</string>

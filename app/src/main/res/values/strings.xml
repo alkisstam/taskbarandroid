@@ -249,6 +249,7 @@
     <string name="settings_pinned_apps_hint">Tap + to add apps. Touch and drag an icon to re-order it. Add panels for extra rows of apps that open from the pill above the Dock.</string>
     <string name="settings_pinned_apps_title">Pinned Apps - Main Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Unpin</string>
+    <string name="settings_undo_app">Undo: %1$s</string>
     <string name="settings_quick_controls_title">Quick Controls</string>
     <string name="settings_recent_apps_title">Recent Apps</string>
     <string name="settings_reset_button">Reset Settings to Default</string>
@@ -456,6 +457,7 @@
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Choose icon</string>
     <string name="app_group_delete">Delete panel</string>
+    <string name="app_group_delete_message">“%1$s” and its app list will be deleted. The apps themselves stay installed.</string>
     <string name="app_group_empty_hint">No apps yet. Add some in Settings › Apps.</string>
     <string name="app_group_remove_app">Remove from panel</string>
     <string name="app_group_dialog_new_title">New panel</string>
