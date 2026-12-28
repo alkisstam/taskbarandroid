@@ -189,6 +189,7 @@ import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.math.roundToInt
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.glassLensSupported
 import com.alkisstam.taskbar.ui.theme.rememberGlassSource
 import com.alkisstam.taskbar.ui.theme.glassSource
@@ -1020,14 +1021,6 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
         verticalArrangement = Arrangement.spacedBy(Spacing.lg)
     ) {
         item {
-            Text(
-                text = stringResource(R.string.settings_pinned_apps_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-        item {
             PinnedAppsReorderCard(
                 viewModel = viewModel,
                 pinnedApps = pinnedApps,
@@ -1043,18 +1036,27 @@ private fun PinnedAppsTab(viewModel: TaskbarViewModel, bottomPadding: Dp = 0.dp)
                 onClick = { editingGroupId = group.id }
             )
         }
-        if (appGroups.size < MAX_APP_GROUPS) {
-            item(key = "add_panel") {
+        item(key = "add_panel") {
+            val canAdd = appGroups.size < MAX_APP_GROUPS
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 GlassOutlinedButton(
                     onClick = {
                         editingGroupId = java.util.UUID.randomUUID().toString()
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = canAdd
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(stringResource(R.string.app_group_add_button))
                 }
+                Text(
+                    text = if (canAdd) stringResource(R.string.app_group_add_hint)
+                           else stringResource(R.string.app_group_limit, MAX_APP_GROUPS),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = Spacing.lg)
+                )
             }
         }
         item {
@@ -1139,6 +1141,13 @@ internal fun PinnedAppsReorderCard(
         if (pkg in pinnedPackages) viewModel.unpinApp(pkg) else viewModel.pinApp(pkg)
     }
     SettingsCard(title = stringResource(R.string.settings_pinned_apps_title, pinnedApps.size)) {
+        if (pinnedApps.size > 1) {
+            Text(
+                text = stringResource(R.string.settings_active_controls_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         ReorderableAppRow(
             apps = pinnedApps,
             iconShape = iconShape,
@@ -1272,6 +1281,8 @@ private fun AppGroupDialog(
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showIcons by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    val canSave = draft.name.isNotBlank() && draft.packages.isNotEmpty()
     val appsByPackage = remember(allApps) { allApps.associateBy { it.packageName } }
     val draftApps = remember(draft.packages, appsByPackage) { draft.packages.mapNotNull { appsByPackage[it] } }
 
@@ -1289,7 +1300,7 @@ private fun AppGroupDialog(
     }
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = { if (draft == initial) onDismiss() else confirmDiscard = true },
         modifier = Modifier.dialogEdge(),
         title = {
             Text(stringResource(if (isNew) R.string.app_group_dialog_new_title else R.string.app_group_dialog_edit_title))
@@ -1337,7 +1348,7 @@ private fun AppGroupDialog(
                             container = {
                                 OutlinedTextFieldDefaults.Container(
                                     enabled = true,
-                                    isError = false,
+                                    isError = draft.name.isBlank(),
                                     interactionSource = interactionSource,
                                     colors = OutlinedTextFieldDefaults.colors(),
                                     shape = CircleShape
@@ -1405,6 +1416,13 @@ private fun AppGroupDialog(
                     onReorder = { draft = draft.copy(packages = it.distinct()) },
                     removeDescription = stringResource(R.string.app_group_remove_app)
                 )
+                if (!canSave) {
+                    Text(
+                        text = stringResource(R.string.app_group_save_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 if (!isNew) {
                     GlassTextButton(onClick = { confirmDelete = true }) {
                         Icon(
@@ -1420,12 +1438,28 @@ private fun AppGroupDialog(
             }
         },
         confirmButton = {
-            GlassTextButton(onClick = { onSave(draft) }) { Text(stringResource(R.string.app_group_dialog_save)) }
+            GlassTextButton(onClick = { onSave(draft.copy(name = draft.name.trim())) }, enabled = canSave) { Text(stringResource(R.string.app_group_dialog_save)) }
         },
         dismissButton = {
             GlassTextButton(onClick = onDismiss) { Text(stringResource(R.string.app_group_dialog_cancel)) }
         }
     )
+
+    if (confirmDiscard) {
+        AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            modifier = Modifier.dialogEdge(),
+            title = { Text(stringResource(R.string.app_group_discard_title)) },
+            confirmButton = {
+                GlassTextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.app_group_discard), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                GlassTextButton(onClick = { confirmDiscard = false }) { Text(stringResource(R.string.app_group_dialog_cancel)) }
+            }
+        )
+    }
 
     if (confirmDelete) {
         AlertDialog(
@@ -2115,7 +2149,12 @@ private fun ControlGridItem(
                 checked = isEnabled,
                 onCheckedChange = { onToggle() },
                 enabled = isInteractive,
-                modifier = Modifier.size(52.dp).glassGloss(CircleShape),
+                modifier = Modifier
+                    .size(52.dp)
+                    .then(
+                        if (isEnabled || LocalGlassSurface.current) Modifier.glassGloss(CircleShape)
+                        else Modifier.border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                    ),
                 shape = CircleShape,
                 // Non-interactive tiles are a read-only preview, not a disabled control.
                 colors = toggleColors.copy(

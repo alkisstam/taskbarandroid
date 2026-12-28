@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Autorisations</string>
     <string name="settings_permission_write_settings_desc">Facultatif — rotation automatique et contrôles de luminosité</string>
     <string name="settings_permission_write_settings_name">Modifier les paramètres système</string>
-    <string name="settings_pinned_apps_hint">Appuyez sur + pour ajouter des applis. Maintenez et faites glisser une icône pour la réorganiser. Ajoutez des panneaux pour d\'autres rangées d\'applis qui s\'ouvrent depuis la pilule au-dessus du Dock.</string>
     <string name="settings_pinned_apps_title">Applis épinglées – Dock principal (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Détacher</string>
     <string name="settings_undo_app">Annuler : %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Compris</string>
     <string name="settings_choose_apps_dialog_title">Choisir des applis</string>
     <string name="app_group_add_button">Ajouter un panneau</string>
+    <string name="app_group_add_hint">Ajoutez des panneaux pour d\'autres rangées d\'applis qui s\'ouvrent depuis la pilule au-dessus du Dock.</string>
+    <string name="app_group_limit">Vous pouvez avoir jusqu\'à %1$d panneaux. Supprimez-en un pour en ajouter un autre.</string>
+    <string name="app_group_save_hint">Ajoutez un nom et au moins une appli pour enregistrer ce panneau.</string>
+    <string name="app_group_discard_title">Ignorer les modifications ?</string>
+    <string name="app_group_discard">Ignorer</string>
     <string name="app_group_default_name">Panneau %1$d</string>
     <string name="app_group_choose_icon">Choisir une icône</string>
     <string name="app_group_delete">Supprimer le panneau</string>

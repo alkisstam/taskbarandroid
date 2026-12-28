@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Berechtigungen</string>
     <string name="settings_permission_write_settings_desc">Optional — Auto-Drehung und Helligkeitssteuerung</string>
     <string name="settings_permission_write_settings_name">Systemeinstellungen ändern</string>
-    <string name="settings_pinned_apps_hint">Tippe auf +, um Apps hinzuzufügen. Halte und ziehe ein Symbol, um es neu anzuordnen. Füge Panels für weitere App-Reihen hinzu, die sich über die Leiste über dem Dock öffnen.</string>
     <string name="settings_pinned_apps_title">Angeheftete Apps – Haupt-Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Lösen</string>
     <string name="settings_undo_app">Rückgängig: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Verstanden</string>
     <string name="settings_choose_apps_dialog_title">Apps auswählen</string>
     <string name="app_group_add_button">Panel hinzufügen</string>
+    <string name="app_group_add_hint">Füge Panels für weitere App-Reihen hinzu, die sich über die Leiste über dem Dock öffnen.</string>
+    <string name="app_group_limit">Du kannst bis zu %1$d Panels haben. Lösche eines, um ein weiteres hinzuzufügen.</string>
+    <string name="app_group_save_hint">Füge einen Namen und mindestens eine App hinzu, um dieses Panel zu speichern.</string>
+    <string name="app_group_discard_title">Änderungen verwerfen?</string>
+    <string name="app_group_discard">Verwerfen</string>
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Symbol auswählen</string>
     <string name="app_group_delete">Panel löschen</string>

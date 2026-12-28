@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Izin</string>
     <string name="settings_permission_write_settings_desc">Opsional — kontrol rotasi otomatis dan kecerahan</string>
     <string name="settings_permission_write_settings_name">Ubah pengaturan sistem</string>
-    <string name="settings_pinned_apps_hint">Ketuk + untuk menambahkan aplikasi. Sentuh lama dan seret ikon untuk mengurutkan ulang. Tambahkan panel untuk baris aplikasi tambahan yang terbuka dari pil di atas Dock.</string>
     <string name="settings_pinned_apps_title">Aplikasi Disematkan – Dock Utama (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Lepas sematan</string>
     <string name="settings_undo_app">Urungkan: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Mengerti</string>
     <string name="settings_choose_apps_dialog_title">Pilih Aplikasi</string>
     <string name="app_group_add_button">Tambah Panel</string>
+    <string name="app_group_add_hint">Tambahkan panel untuk baris aplikasi tambahan yang terbuka dari pil di atas Dock.</string>
+    <string name="app_group_limit">Anda dapat memiliki hingga %1$d panel. Hapus satu untuk menambahkan yang lain.</string>
+    <string name="app_group_save_hint">Tambahkan nama dan minimal satu aplikasi untuk menyimpan panel ini.</string>
+    <string name="app_group_discard_title">Buang perubahan?</string>
+    <string name="app_group_discard">Buang</string>
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Pilih ikon</string>
     <string name="app_group_delete">Hapus panel</string>

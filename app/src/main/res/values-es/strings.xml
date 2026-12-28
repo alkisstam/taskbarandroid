@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Permisos</string>
     <string name="settings_permission_write_settings_desc">Opcional: controles de rotación automática y brillo</string>
     <string name="settings_permission_write_settings_name">Modificar ajustes del sistema</string>
-    <string name="settings_pinned_apps_hint">Toca + para añadir apps. Mantén pulsado y arrastra un icono para reordenarlo. Añade paneles para más filas de apps que se abren desde la píldora sobre el Dock.</string>
     <string name="settings_pinned_apps_title">Apps fijadas: dock principal (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Desanclar</string>
     <string name="settings_undo_app">Deshacer: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Entendido</string>
     <string name="settings_choose_apps_dialog_title">Elegir apps</string>
     <string name="app_group_add_button">Añadir panel</string>
+    <string name="app_group_add_hint">Añade paneles para más filas de apps que se abren desde la píldora sobre el Dock.</string>
+    <string name="app_group_limit">Puedes tener hasta %1$d paneles. Elimina uno para añadir otro.</string>
+    <string name="app_group_save_hint">Añade un nombre y al menos una app para guardar este panel.</string>
+    <string name="app_group_discard_title">¿Descartar los cambios?</string>
+    <string name="app_group_discard">Descartar</string>
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Elegir icono</string>
     <string name="app_group_delete">Eliminar panel</string>

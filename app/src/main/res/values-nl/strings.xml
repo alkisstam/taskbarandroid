@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Toestemmingen</string>
     <string name="settings_permission_write_settings_desc">Optioneel — automatisch draaien en helderheidsbediening</string>
     <string name="settings_permission_write_settings_name">Systeeminstellingen wijzigen</string>
-    <string name="settings_pinned_apps_hint">Tik op + om apps toe te voegen. Houd een pictogram vast en sleep om de volgorde te wijzigen. Voeg panelen toe voor extra rijen apps die openen vanuit de pil boven het Dock.</string>
     <string name="settings_pinned_apps_title">Vastgezette apps – Hoofddock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Losmaken</string>
     <string name="settings_undo_app">Ongedaan maken: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Begrepen</string>
     <string name="settings_choose_apps_dialog_title">Apps kiezen</string>
     <string name="app_group_add_button">Paneel toevoegen</string>
+    <string name="app_group_add_hint">Voeg panelen toe voor extra rijen apps die openen vanuit de pil boven het Dock.</string>
+    <string name="app_group_limit">Je kunt maximaal %1$d panelen hebben. Verwijder er een om een ander toe te voegen.</string>
+    <string name="app_group_save_hint">Voeg een naam en minstens één app toe om dit paneel op te slaan.</string>
+    <string name="app_group_discard_title">Wijzigingen verwerpen?</string>
+    <string name="app_group_discard">Verwerpen</string>
     <string name="app_group_default_name">Paneel %1$d</string>
     <string name="app_group_choose_icon">Pictogram kiezen</string>
     <string name="app_group_delete">Paneel verwijderen</string>

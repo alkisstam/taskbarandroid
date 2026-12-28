@@ -43,7 +43,7 @@ import com.alkisstam.taskbar.ui.theme.glassGloss
 @Composable
 fun GlassButton(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     if (LocalGlassSurface.current) {
-        GlassCapsule(onClick, modifier, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary, ButtonDefaults.ContentPadding, content)
+        GlassCapsule(onClick, modifier, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary, ButtonDefaults.ContentPadding, true, content)
     } else {
         Button(onClick = onClick, modifier = modifier, content = content)
     }
@@ -54,12 +54,13 @@ fun GlassOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentColor: Color = Color.Unspecified,
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
     if (LocalGlassSurface.current) {
-        GlassCapsule(onClick, modifier, LocalGlassColors.current.control, contentColor, ButtonDefaults.ContentPadding, content)
+        GlassCapsule(onClick, modifier, LocalGlassColors.current.control, contentColor, ButtonDefaults.ContentPadding, enabled, content)
     } else {
-        OutlinedButton(onClick = onClick, modifier = modifier, colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor), content = content)
+        OutlinedButton(onClick = onClick, modifier = modifier, enabled = enabled, colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor), content = content)
     }
 }
 
@@ -68,12 +69,13 @@ fun GlassTextButton(
     onClick: () -> Unit,
     contentColor: Color = Color.Unspecified,
     fill: Color = LocalGlassColors.current.control,
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
     if (LocalGlassSurface.current) {
-        GlassCapsule(onClick, Modifier, fill, contentColor, PaddingValues(horizontal = Spacing.lg), content)
+        GlassCapsule(onClick, Modifier, fill, contentColor, PaddingValues(horizontal = Spacing.lg), enabled, content)
     } else {
-        TextButton(onClick = onClick, colors = ButtonDefaults.textButtonColors(contentColor = contentColor), content = content)
+        TextButton(onClick = onClick, enabled = enabled, colors = ButtonDefaults.textButtonColors(contentColor = contentColor), content = content)
     }
 }
 
@@ -84,11 +86,13 @@ private fun GlassCapsule(
     fill: Color,
     contentColor: Color,
     contentPadding: PaddingValues,
+    enabled: Boolean,
     content: @Composable RowScope.() -> Unit
 ) = Button(
     onClick = onClick,
     // At the 48dp touch target height the capsule fills its bounds, which glassGloss needs.
     modifier = modifier.heightIn(min = 48.dp).glassGloss(CircleShape),
+    enabled = enabled,
     shape = CircleShape,
     colors = ButtonDefaults.buttonColors(
         containerColor = fill,

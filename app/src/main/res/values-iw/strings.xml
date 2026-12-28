@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">הרשאות</string>
     <string name="settings_permission_write_settings_desc">אופציונלי — פקדי סיבוב אוטומטי ובהירות</string>
     <string name="settings_permission_write_settings_name">שינוי הגדרות המערכת</string>
-    <string name="settings_pinned_apps_hint">הקש על + כדי להוסיף אפליקציות. לחץ לחיצה ארוכה וגרור סמל כדי לשנות את הסדר. הוסף לוחות לשורות נוספות של אפליקציות שנפתחות מהגלולה מעל ה-Dock.</string>
     <string name="settings_pinned_apps_title">אפליקציות מוצמדות – Dock ראשי (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">ביטול נעיצה</string>
     <string name="settings_undo_app">ביטול הפעולה: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">הבנתי</string>
     <string name="settings_choose_apps_dialog_title">בחירת אפליקציות</string>
     <string name="app_group_add_button">הוספת לוח</string>
+    <string name="app_group_add_hint">הוסף לוחות לשורות נוספות של אפליקציות שנפתחות מהגלולה מעל ה-Dock.</string>
+    <string name="app_group_limit">אפשר להוסיף עד %1$d לוחות. מחק לוח אחד כדי להוסיף אחר.</string>
+    <string name="app_group_save_hint">הוסף שם ולפחות אפליקציה אחת כדי לשמור את הלוח.</string>
+    <string name="app_group_discard_title">למחוק את השינויים?</string>
+    <string name="app_group_discard">מחיקה</string>
     <string name="app_group_default_name">לוח %1$d</string>
     <string name="app_group_choose_icon">בחירת סמל</string>
     <string name="app_group_delete">מחיקת לוח</string>

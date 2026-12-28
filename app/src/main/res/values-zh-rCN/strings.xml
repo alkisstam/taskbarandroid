@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">权限</string>
     <string name="settings_permission_write_settings_desc">可选 — 用于自动旋转和亮度控制</string>
     <string name="settings_permission_write_settings_name">修改系统设置</string>
-    <string name="settings_pinned_apps_hint">点按 + 添加应用。长按并拖动图标可调整顺序。添加面板可获得更多应用行，从 Dock 上方的胶囊打开。</string>
     <string name="settings_pinned_apps_title">固定的应用 – 主 Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">取消固定</string>
     <string name="settings_undo_app">撤消：%1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">知道了</string>
     <string name="settings_choose_apps_dialog_title">选择应用</string>
     <string name="app_group_add_button">添加面板</string>
+    <string name="app_group_add_hint">添加面板可获得更多应用行，从 Dock 上方的胶囊打开。</string>
+    <string name="app_group_limit">最多可添加 %1$d 个面板。删除一个后才能再添加。</string>
+    <string name="app_group_save_hint">添加名称和至少一个应用才能保存此面板。</string>
+    <string name="app_group_discard_title">要舍弃更改吗？</string>
+    <string name="app_group_discard">舍弃</string>
     <string name="app_group_default_name">面板 %1$d</string>
     <string name="app_group_choose_icon">选择图标</string>
     <string name="app_group_delete">删除面板</string>

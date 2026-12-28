@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Разрешения</string>
     <string name="settings_permission_write_settings_desc">Необязательно — автоповорот и управление яркостью</string>
     <string name="settings_permission_write_settings_name">Изменение системных настроек</string>
-    <string name="settings_pinned_apps_hint">Нажмите +, чтобы добавить приложения. Удерживайте и перетащите значок, чтобы изменить порядок. Добавьте панели для дополнительных рядов приложений, которые открываются с пилюли над доком.</string>
     <string name="settings_pinned_apps_title">Закреплённые приложения – основной док (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Открепить</string>
     <string name="settings_undo_app">Отменить: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Понятно</string>
     <string name="settings_choose_apps_dialog_title">Выбрать приложения</string>
     <string name="app_group_add_button">Добавить панель</string>
+    <string name="app_group_add_hint">Добавьте панели для дополнительных рядов приложений, которые открываются с пилюли над доком.</string>
+    <string name="app_group_limit">Можно создать не более %1$d панелей. Удалите одну, чтобы добавить другую.</string>
+    <string name="app_group_save_hint">Укажите название и добавьте хотя бы одно приложение, чтобы сохранить панель.</string>
+    <string name="app_group_discard_title">Отменить изменения?</string>
+    <string name="app_group_discard">Не сохранять</string>
     <string name="app_group_default_name">Панель %1$d</string>
     <string name="app_group_choose_icon">Выбрать значок</string>
     <string name="app_group_delete">Удалить панель</string>

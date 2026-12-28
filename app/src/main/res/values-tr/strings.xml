@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">İzinler</string>
     <string name="settings_permission_write_settings_desc">İsteğe bağlı — otomatik döndürme ve parlaklık kontrolleri</string>
     <string name="settings_permission_write_settings_name">Sistem ayarlarını değiştir</string>
-    <string name="settings_pinned_apps_hint">Uygulama eklemek için + simgesine dokunun. Yeniden sıralamak için bir simgeyi basılı tutup sürükleyin. Dock üzerindeki hapdan açılan ek uygulama satırları için paneller ekleyin.</string>
     <string name="settings_pinned_apps_title">Sabitlenmiş Uygulamalar – Ana Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Sabitlemeyi kaldır</string>
     <string name="settings_undo_app">Geri al: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Anladım</string>
     <string name="settings_choose_apps_dialog_title">Uygulama Seç</string>
     <string name="app_group_add_button">Panel Ekle</string>
+    <string name="app_group_add_hint">Dock üzerindeki hapdan açılan ek uygulama satırları için paneller ekleyin.</string>
+    <string name="app_group_limit">En fazla %1$d paneliniz olabilir. Yenisini eklemek için birini silin.</string>
+    <string name="app_group_save_hint">Bu paneli kaydetmek için bir ad ve en az bir uygulama ekleyin.</string>
+    <string name="app_group_discard_title">Değişiklikler silinsin mi?</string>
+    <string name="app_group_discard">Sil</string>
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Simge seç</string>
     <string name="app_group_delete">Paneli sil</string>

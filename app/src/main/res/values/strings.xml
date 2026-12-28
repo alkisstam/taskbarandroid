@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">Permissions</string>
     <string name="settings_permission_write_settings_desc">Optional — auto-rotate and brightness controls</string>
     <string name="settings_permission_write_settings_name">Modify system settings</string>
-    <string name="settings_pinned_apps_hint">Tap + to add apps. Touch and drag an icon to re-order it. Add panels for extra rows of apps that open from the pill above the Dock.</string>
     <string name="settings_pinned_apps_title">Pinned Apps - Main Dock (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">Unpin</string>
     <string name="settings_undo_app">Undo: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">Got it</string>
     <string name="settings_choose_apps_dialog_title">Choose Apps</string>
     <string name="app_group_add_button">Add Panel</string>
+    <string name="app_group_add_hint">Add panels for extra rows of apps that open from the pill above the Dock.</string>
+    <string name="app_group_limit">You can have up to %1$d panels. Delete one to add another.</string>
+    <string name="app_group_save_hint">Add a name and at least one app to save this panel.</string>
+    <string name="app_group_discard_title">Discard changes?</string>
+    <string name="app_group_discard">Discard</string>
     <string name="app_group_default_name">Panel %1$d</string>
     <string name="app_group_choose_icon">Choose icon</string>
     <string name="app_group_delete">Delete panel</string>

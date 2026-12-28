@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">権限</string>
     <string name="settings_permission_write_settings_desc">任意 — 自動回転と明るさの調整</string>
     <string name="settings_permission_write_settings_name">システム設定の変更</string>
-    <string name="settings_pinned_apps_hint">+ をタップしてアプリを追加します。アイコンを長押ししてドラッグすると並べ替えられます。ドック上のピルから開く追加のアプリ列としてパネルを追加できます。</string>
     <string name="settings_pinned_apps_title">固定したアプリ – メインドック (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">ピン留めを解除</string>
     <string name="settings_undo_app">元に戻す: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">OK</string>
     <string name="settings_choose_apps_dialog_title">アプリを選択</string>
     <string name="app_group_add_button">パネルを追加</string>
+    <string name="app_group_add_hint">ドック上のピルから開く追加のアプリ列としてパネルを追加できます。</string>
+    <string name="app_group_limit">パネルは最大 %1$d 個です。追加するには 1 つ削除してください。</string>
+    <string name="app_group_save_hint">このパネルを保存するには、名前と 1 つ以上のアプリを追加してください。</string>
+    <string name="app_group_discard_title">変更を破棄しますか？</string>
+    <string name="app_group_discard">破棄</string>
     <string name="app_group_default_name">パネル %1$d</string>
     <string name="app_group_choose_icon">アイコンを選択</string>
     <string name="app_group_delete">パネルを削除</string>

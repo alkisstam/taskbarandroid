@@ -243,7 +243,6 @@
     <string name="settings_permissions_card_title">अनुमतियां</string>
     <string name="settings_permission_write_settings_desc">वैकल्पिक — ऑटो-रोटेट और ब्राइटनेस नियंत्रण</string>
     <string name="settings_permission_write_settings_name">सिस्टम सेटिंग्स बदलें</string>
-    <string name="settings_pinned_apps_hint">ऐप्स जोड़ने के लिए + पर टैप करें। क्रम बदलने के लिए किसी आइकन को दबाकर खींचें। डॉक के ऊपर वाली पिल से खुलने वाली ऐप्स की अतिरिक्त पंक्तियों के लिए पैनल जोड़ें।</string>
     <string name="settings_pinned_apps_title">पिन किए गए ऐप्स – मुख्य डॉक (%1$d)</string>
     <string name="settings_pinned_app_unpin_content_description">अनपिन करें</string>
     <string name="settings_undo_app">पूर्ववत करें: %1$s</string>
@@ -451,6 +450,11 @@
     <string name="whats_new_dialog_dismiss">समझ गया</string>
     <string name="settings_choose_apps_dialog_title">ऐप्स चुनें</string>
     <string name="app_group_add_button">पैनल जोड़ें</string>
+    <string name="app_group_add_hint">डॉक के ऊपर वाली पिल से खुलने वाली ऐप्स की अतिरिक्त पंक्तियों के लिए पैनल जोड़ें।</string>
+    <string name="app_group_limit">आप अधिकतम %1$d पैनल रख सकते हैं। नया जोड़ने के लिए कोई एक हटाएँ।</string>
+    <string name="app_group_save_hint">इस पैनल को सहेजने के लिए नाम और कम से कम एक ऐप जोड़ें।</string>
+    <string name="app_group_discard_title">बदलाव छोड़ दें?</string>
+    <string name="app_group_discard">छोड़ें</string>
     <string name="app_group_default_name">पैनल %1$d</string>
     <string name="app_group_choose_icon">आइकन चुनें</string>
     <string name="app_group_delete">पैनल हटाएं</string>
