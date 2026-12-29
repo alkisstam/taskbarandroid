@@ -44,9 +44,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -57,11 +59,15 @@ import com.alkisstam.taskbar.ui.theme.glassSheen
 import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import com.alkisstam.taskbar.ui.theme.grain
-import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
+import com.alkisstam.taskbar.ui.theme.glassFill
+import com.alkisstam.taskbar.ui.theme.glassGloss
+import com.alkisstam.taskbar.ui.theme.glassRim
 import com.alkisstam.taskbar.ui.theme.Radius
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.Elevation
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 data class VolumeStreamInfo(
     val streamType: Int,
@@ -111,11 +117,27 @@ fun VolumePanel(
     }
 }
 
+// Same look as the settings slider track.
+@Composable
+private fun Modifier.sliderTrack(): Modifier {
+    val rim = glassRim()
+    return clip(CircleShape)
+        .background(glassFill(MaterialTheme.colorScheme.surfaceVariant))
+        .then(if (rim != null) Modifier.border(rim, CircleShape) else Modifier)
+}
+
+@Composable
+private fun Modifier.sliderFill(glassShape: Shape): Modifier =
+    if (LocalGlassSurface.current) glassGloss(glassShape).background(MaterialTheme.colorScheme.primary, glassShape)
+    else background(MaterialTheme.colorScheme.primary)
+
 @Composable
 private fun VolumeSliderColumn(
     stream: VolumeStreamInfo,
     onVolumeChange: (Int) -> Unit
 ) {
+    // In phone landscape the full column is taller than the space above the dock. The icon keeps the label for screen readers.
+    val shortScreen = LocalConfiguration.current.screenHeightDp < 480
     var trackHeightPx by remember { mutableFloatStateOf(1f) }
     var isDragging by remember { mutableStateOf(false) }
     var localCurrent by remember(stream.streamType) { mutableIntStateOf(stream.current) }
@@ -149,10 +171,8 @@ private fun VolumeSliderColumn(
         Box(
             modifier = Modifier
                 .size(32.dp)
-                .background(
-                    MaterialTheme.colorScheme.surfaceVariant.glass(),
-                    MaterialTheme.shapes.small
-                ),
+                .glassGloss(MaterialTheme.shapes.small)
+                .background(glassFill(MaterialTheme.colorScheme.surfaceVariant), MaterialTheme.shapes.small),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -165,9 +185,8 @@ private fun VolumeSliderColumn(
         Box(
             modifier = Modifier
                 .width(40.dp)
-                .height(140.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant.glass())
+                .height(if (shortScreen) 80.dp else 140.dp)
+                .sliderTrack()
                 .onSizeChanged { trackHeightPx = it.height.toFloat() }
                 .draggable(
                     state = draggableState,
@@ -181,10 +200,18 @@ private fun VolumeSliderColumn(
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(fraction)
-                    .background(MaterialTheme.colorScheme.primary)
-            )
+                    .sliderFill(RoundedCornerShape(topStart = Radius.medium, topEnd = Radius.medium)),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                if (LocalGlassSurface.current) Box(
+                    Modifier
+                        .padding(top = Spacing.sm)
+                        .size(20.dp, 4.dp)
+                        .background(MaterialTheme.colorScheme.onPrimary, CircleShape)
+                )
+            }
         }
-        Text(
+        if (!shortScreen) Text(
             text = stream.label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurface
@@ -258,25 +285,27 @@ fun BrightnessPanel(
                     modifier = Modifier.size(32.dp),
                     shape = MaterialTheme.shapes.small,
                     colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.glass(),
+                        containerColor = glassFill(MaterialTheme.colorScheme.surfaceVariant),
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 ) {
-                    Icon(
-                        imageVector = if (autoBrightnessEnabled) Icons.Filled.BrightnessAuto else Icons.Filled.BrightnessHigh,
-                        contentDescription = if (autoBrightnessEnabled) stringResource(R.string.brightness_panel_disable_auto_description) else stringResource(R.string.brightness_panel_enable_auto_description),
-                        modifier = Modifier.size(18.dp)
-                    )
+                    // The button's own modifier spans its 48dp touch target, so the gloss goes on the 32dp tile.
+                    Box(Modifier.size(32.dp).glassGloss(MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = if (autoBrightnessEnabled) Icons.Filled.BrightnessAuto else Icons.Filled.BrightnessHigh,
+                            contentDescription = if (autoBrightnessEnabled) stringResource(R.string.brightness_panel_disable_auto_description) else stringResource(R.string.brightness_panel_enable_auto_description),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
                 }
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .height(40.dp)
                         .alpha(if (autoBrightnessEnabled) 0.4f else 1f)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.glass())
+                        .sliderTrack()
                         .onSizeChanged { trackWidthPx = it.width.toFloat() }
                         .draggable(
                             state = draggableState,
@@ -290,8 +319,16 @@ fun BrightnessPanel(
                         modifier = Modifier
                             .fillMaxHeight()
                             .fillMaxWidth(fraction)
-                            .background(MaterialTheme.colorScheme.primary)
-                    )
+                            .sliderFill(RoundedCornerShape(topEnd = Radius.medium, bottomEnd = Radius.medium)),
+                        contentAlignment = Alignment.CenterEnd
+                    ) {
+                        if (LocalGlassSurface.current) Box(
+                            Modifier
+                                .padding(end = Spacing.sm)
+                                .size(4.dp, 20.dp)
+                                .background(MaterialTheme.colorScheme.onPrimary, CircleShape)
+                        )
+                    }
                 }
             }
         }

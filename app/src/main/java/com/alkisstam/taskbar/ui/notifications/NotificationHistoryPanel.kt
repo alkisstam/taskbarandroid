@@ -105,7 +105,8 @@ import com.alkisstam.taskbar.viewmodel.NotificationHistoryViewModel
 import com.alkisstam.taskbar.ui.theme.Radius
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.Elevation
-import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.common.GlassCard
+import com.alkisstam.taskbar.ui.common.GlassTextButton
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import androidx.compose.material3.ripple
 
@@ -380,15 +381,7 @@ private fun SwipeableNotificationCard(
             )
         }
     ) {
-        Surface(
-            onClick = onClick,
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            content()
-        }
+        GlassCard(onClick = onClick, contentColor = MaterialTheme.colorScheme.onSurface, content = content)
     }
 }
 
@@ -401,13 +394,7 @@ private fun NotificationGroupHeader(
     iconShape: IconShape = IconShape.DEFAULT,
     onToggle: () -> Unit
 ) {
-    Surface(
-        onClick = onToggle,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    GlassCard(onClick = onToggle, contentColor = MaterialTheme.colorScheme.onSurface) {
         Row(
             modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -512,11 +499,12 @@ private fun NotificationEntryContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .padding(top = if (LocalGlassSurface.current) Spacing.sm else 0.dp)
                         .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.xs)
+                    horizontalArrangement = Arrangement.spacedBy(if (LocalGlassSurface.current) Spacing.sm else Spacing.xs)
                 ) {
                     if (canReply) {
-                        TextButton(onClick = { replying = !replying }) {
+                        GlassTextButton(onClick = { replying = !replying }) {
                             Text(
                                 text = stringResource(R.string.notification_history_reply),
                                 style = MaterialTheme.typography.labelMedium,
@@ -525,7 +513,7 @@ private fun NotificationEntryContent(
                         }
                     }
                     actions.forEach { action ->
-                        TextButton(onClick = { onAction(action) }) {
+                        GlassTextButton(onClick = { onAction(action) }) {
                             Text(
                                 text = action.title.toString(),
                                 style = MaterialTheme.typography.labelMedium,

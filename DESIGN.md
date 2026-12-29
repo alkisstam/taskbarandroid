@@ -238,8 +238,9 @@ On Android 12 and up, colors come from Material dynamic color. The hex values in
 
 ### Neutral
 - **Pane** (`surface`): the tint of the dock and every floating panel. In Transparent it is laid over the blur at 80% opacity.
-- **Card** (`surface-variant`): settings cards and the resting fill of tiles. On a glass panel it drops to 50% opacity.
+- **Card** (`surface-variant`): settings cards and the resting fill of tiles. On a glass panel, tiles and chips drop to 50% opacity; list cards use Glass Card instead.
 - **Raised Neutral** (`surface-container-high`): dialogs, dropdown menus and the Solid tab bar.
+- **Glass Card** (`surface-container-high` at 70%): the list cards inside clipboard, notes and notification history in Transparent. Denser than other fills because it carries accent and error text.
 - **Ink** (`on-surface`) and **Quiet Ink** (`on-surface-variant`): main text, and secondary text, icons and unselected states.
 - **Outline** and **Outline Variant**: Solid edges, the ring of an off switch, and dividers.
 - **Clear Control** (`glass-control`, white at 70% in light, black at 25% in dark): the fill of untinted buttons, tracks and dropdowns on glass.
@@ -296,7 +297,7 @@ Spacing uses five steps: 4, 8, 12, 16 and 24dp. Sixteen is the padding of cards 
 - **Settings:** a single column of cards 16dp apart, with 88dp plus the navigation bar left clear at the bottom for the floating tab bar.
 - **General tab:** cards come in groups, 8dp apart inside a group and 24dp between groups: dock status, dock behavior, phone setup, then backup and app info.
 - **Narrow windows:** below 360dp wide, the tab bar drops its text label and tightens its padding.
-- **Short landscape:** below 600dp tall, the app menu hides its recent apps row.
+- **Short landscape:** below 600dp tall, the app menu hides its recent apps row. Below 480dp, the volume sliders shorten from 140 to 80dp and drop their text labels.
 
 ## Elevation & Depth
 
@@ -322,9 +323,9 @@ The Transparent tab bar is the one glass bar with a shadow (8dp). It floats over
 ### Named Rules
 **The Light Draws the Edge Rule.** A glass dock or panel is separated by rim and blur, never by shadow. Only menus and bars that float over the app's own content cast one.
 
-**The 80 Percent Rule.** The default tint stays at 80%. It keeps secondary text at 4.5:1 over pure black or pure white. `GlassContrastTest` checks it.
+**The 80 Percent Rule.** The default tint stays at 80%. It keeps secondary text at 4.5:1 over pure black or pure white. `GlassContrastTest` checks it, along with panel cards and sliders over every tint preset.
 
-**The One Blur Rule.** Never blur a surface that already sits on a blurred screen. Items inside a panel use 50% fills, not their own blur.
+**The One Blur Rule.** Never blur a surface that already sits on a blurred screen. Items inside a panel use translucent fills, not their own blur.
 
 ## Shapes
 
@@ -366,7 +367,7 @@ Smooth glass capsules with a lit top edge.
 ### Sliders
 - **Settings slider:** a 40dp capsule track filled with accent from the start. On glass, a 4 by 20dp bar marks the end of the fill. There is no thumb, so the track carries the focus ring.
 - **Stepper:** minus and plus buttons (32dp circles) either side of a value the user can tap and type. Icons fade to 38% at the end of the range.
-- **Panel sliders:** volume (vertical) and brightness (horizontal, 40dp) use the same filled capsule. Brightness dims to 40% while automatic.
+- **Panel sliders:** volume (vertical) and brightness (horizontal, 40dp) use the same filled capsule and, on glass, the same rim, gloss and end bar. Brightness dims to 40% while automatic.
 
 ### Segments and Dropdowns
 - **Two or three options:** a row of connected buttons.
@@ -381,7 +382,8 @@ Smooth glass capsules with a lit top edge.
 - **Settings card:** Card fill, 22dp corners, 16dp padding, 12dp between items, and an accent title at the top. It gets a rim in Transparent and no border in Solid.
 - **Setting row:** the text column takes the free width and keeps 8dp from the switch, so long labels wrap instead of pushing it off screen.
 - **Expandable card:** the same card with a chevron, opening vertically. On the Design tab a line under the title names the main settings inside, so people can find one without opening every card. Inside, settings sit 12dp apart and groups 24dp apart, and a setting that changes others comes before them.
-- **Clip card:** 16dp corners and 12dp padding. The Card fill drops to 50% on glass.
+- **Panel card** (`GlassCard`): clips, notes, to-dos, the composer and notifications. 16dp corners and the plain Card fill in Solid. On glass it is a lit pane: Glass Card fill, light falling from the top (white 4% to 0% in dark, 50% to 15% in light) under the content, and the rim. Labels and file previews inside get their own rim.
+- **Completed to-do:** struck through at full contrast, never faded.
 
 ### Dialogs
 - **Style:** Raised Neutral fill with 28dp corners.

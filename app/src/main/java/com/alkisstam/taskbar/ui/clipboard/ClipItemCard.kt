@@ -70,7 +70,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import com.alkisstam.taskbar.ui.common.GlassCard
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.glassGloss
 import com.alkisstam.taskbar.ui.theme.Spacing
 import androidx.compose.material3.ripple
 
@@ -87,12 +89,7 @@ fun ClipItemCard(
     val context = LocalContext.current
     val copyScope = rememberCoroutineScope()
 
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier.fillMaxWidth()
-    ) {
+    GlassCard(modifier) {
         Column(
             modifier = Modifier.padding(Spacing.md),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm)
@@ -121,6 +118,7 @@ fun ClipItemCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Surface(
+                    modifier = Modifier.glassGloss(MaterialTheme.shapes.extraSmall),
                     shape = MaterialTheme.shapes.extraSmall,
                     color = MaterialTheme.colorScheme.surface.glass(),
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -241,6 +239,7 @@ fun ClipItemCard(
                                 .fillMaxWidth()
                                 .height(100.dp)
                                 .clip(MaterialTheme.shapes.small)
+                                .glassGloss(MaterialTheme.shapes.small)
                                 .background(MaterialTheme.colorScheme.surface.glass()),
                             contentAlignment = Alignment.Center
                         ) {
@@ -261,6 +260,7 @@ fun ClipItemCard(
                             .fillMaxWidth()
                             .height(120.dp)
                             .clip(MaterialTheme.shapes.small)
+                            .glassGloss(MaterialTheme.shapes.small)
                             .background(MaterialTheme.colorScheme.surface.glass())
                             .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onOpenExternal(); openFile(context, item.content, "application/pdf") },
                         contentAlignment = Alignment.Center
@@ -289,6 +289,7 @@ fun ClipItemCard(
                             .fillMaxWidth()
                             .height(120.dp)
                             .clip(MaterialTheme.shapes.small)
+                            .glassGloss(MaterialTheme.shapes.small)
                             .background(MaterialTheme.colorScheme.surface.glass())
                             .clickable(interactionSource = null, indication = ripple(focusRingShape = MaterialTheme.shapes.small)) { onOpenExternal(); openFile(context, item.content, mimeType) },
                         contentAlignment = Alignment.Center

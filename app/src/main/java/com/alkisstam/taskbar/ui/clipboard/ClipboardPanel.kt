@@ -55,6 +55,7 @@ import com.alkisstam.taskbar.R
 import com.alkisstam.taskbar.data.ClipItem
 import com.alkisstam.taskbar.data.ClipType
 import com.alkisstam.taskbar.ui.theme.TaskbarOutlineGreen
+import com.alkisstam.taskbar.ui.theme.glassRim
 import com.alkisstam.taskbar.ui.theme.glassSheen
 import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.GlassBlur
@@ -312,6 +313,7 @@ private fun ShareHintCard(onDismiss: () -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.primaryContainer,
+        border = glassRim(),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(

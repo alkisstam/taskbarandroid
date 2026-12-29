@@ -10,6 +10,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
@@ -20,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -29,14 +31,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import com.alkisstam.taskbar.ui.theme.GlassCardAlpha
 import com.alkisstam.taskbar.ui.theme.LocalGlassColors
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.glassGloss
+import com.alkisstam.taskbar.ui.theme.glassRim
 
 // Material controls that turn to glass inside a glass surface and stay plain Material in solid mode.
 
@@ -101,6 +106,31 @@ private fun GlassCapsule(
     contentPadding = contentPadding,
     content = content
 )
+
+// A list card inside a panel: a lit pane with a rim on glass, a plain Material card in solid mode.
+@Composable
+fun GlassCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    content: @Composable () -> Unit
+) {
+    val glass = LocalGlassSurface.current
+    val colors = LocalGlassColors.current
+    val shape = MaterialTheme.shapes.medium
+    val fill = if (glass) MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = GlassCardAlpha) else MaterialTheme.colorScheme.surfaceVariant
+    val body = @Composable {
+        Box(
+            modifier = if (glass) Modifier.background(Brush.verticalGradient(listOf(colors.cardLit, colors.cardDim))) else Modifier,
+            propagateMinConstraints = true
+        ) { content() }
+    }
+    if (onClick == null) {
+        Surface(modifier = modifier.fillMaxWidth(), shape = shape, color = fill, contentColor = contentColor, border = glassRim(), content = body)
+    } else {
+        Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = shape, color = fill, contentColor = contentColor, border = glassRim(), content = body)
+    }
+}
 
 private val SwitchTrack = DpSize(56.dp, 32.dp)
 private val SwitchThumb = DpSize(30.dp, 24.dp)

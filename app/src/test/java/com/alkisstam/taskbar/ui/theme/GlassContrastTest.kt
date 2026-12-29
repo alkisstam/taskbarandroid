@@ -6,6 +6,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
+import com.alkisstam.taskbar.data.DARK_TINT_PRESETS
+import com.alkisstam.taskbar.data.LIGHT_TINT_PRESETS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -90,6 +92,42 @@ class GlassContrastTest {
             assertContrast("$name switch thumb on", scheme.onPrimary, scheme.primary, 3f)
             assertContrast("$name switch track on", scheme.primary, card, 3f)
             assertContrast("$name slider fill", scheme.primary, track, 3f)
+        }
+    }
+
+    @Test
+    fun `panel cards are readable over any backdrop and tint preset`() = modes.forEach { (name, scheme, glass) ->
+        for (panel in scheme.tintedPanels(glass)) for (light in listOf(glass.cardLit, glass.cardDim)) {
+            val card = light.compositeOver(scheme.surfaceContainerHigh.copy(alpha = GlassCardAlpha).compositeOver(panel))
+            assertContrast("$name card title", scheme.onSurface, card, 4.5f)
+            assertContrast("$name card text", scheme.onSurfaceVariant, card, 4.5f)
+            assertContrast("$name card accent", scheme.primary, card, 4.5f)
+            assertContrast("$name card error", scheme.error, card, 4.5f)
+            assertContrast("$name card button", scheme.primary, glass.control.compositeOver(card), 4.5f)
+            val badge = scheme.secondaryContainer.copy(alpha = GlassContainerAlpha).compositeOver(card)
+            assertContrast("$name card badge icon", scheme.onSecondaryContainer, badge, 3f)
+            val label = scheme.surface.copy(alpha = GlassContainerAlpha).compositeOver(card)
+            assertContrast("$name card source label", scheme.onSurface, label, 4.5f)
+        }
+    }
+
+    @Test
+    fun `panel sliders are visible over any backdrop and tint preset`() = modes.forEach { (name, scheme, glass) ->
+        for (panel in scheme.tintedPanels(glass)) {
+            val track = glass.control.compositeOver(panel)
+            assertContrast("$name panel slider fill", scheme.primary, track, 3f)
+            assertContrast("$name panel slider icon", scheme.onSurfaceVariant, glass.controlSheen.compositeOver(track), 3f)
+        }
+        assertContrast("$name panel slider handle", scheme.onPrimary, scheme.primary, 3f)
+    }
+
+    private fun ColorScheme.tintedPanels(glass: GlassColors): List<Color> {
+        val presets = if (glass === DarkGlassColors) DARK_TINT_PRESETS else LIGHT_TINT_PRESETS
+        return presets.flatMap { (_, tint) ->
+            val pane = if (tint != 0L) Color(tint) else surface
+            listOf(Color.Black, Color.White).flatMap { backdrop ->
+                washes(glass).map { it.compositeOver(pane.copy(alpha = GlassTintAlpha).compositeOver(backdrop)) }
+            }
         }
     }
 

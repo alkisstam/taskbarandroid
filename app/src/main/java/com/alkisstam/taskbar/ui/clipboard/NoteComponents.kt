@@ -26,7 +26,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -36,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,7 +55,12 @@ import androidx.compose.ui.unit.dp
 import com.alkisstam.taskbar.R
 import com.alkisstam.taskbar.data.NoteItem
 import com.alkisstam.taskbar.data.TodoItem
+import androidx.compose.ui.text.style.TextDecoration
+import com.alkisstam.taskbar.ui.common.GlassButton
+import com.alkisstam.taskbar.ui.common.GlassCard
+import com.alkisstam.taskbar.ui.common.GlassTextButton
 import com.alkisstam.taskbar.ui.theme.glass
+import com.alkisstam.taskbar.ui.theme.glassGloss
 import com.alkisstam.taskbar.ui.theme.GlassBackdrop
 import com.alkisstam.taskbar.ui.theme.LocalGlassSurface
 import com.alkisstam.taskbar.ui.theme.GlassBlur
@@ -89,11 +92,9 @@ internal fun NoteComposer(
         }
     }
 
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
+    GlassCard(
+        if (LocalGlassSurface.current) Modifier
+        else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
     ) {
         Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             OutlinedTextField(
@@ -109,9 +110,9 @@ internal fun NoteComposer(
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(onClick = onCancel) { Text(stringResource(R.string.notes_composer_cancel_action)) }
+                GlassTextButton(onClick = onCancel) { Text(stringResource(R.string.notes_composer_cancel_action)) }
                 Spacer(Modifier.width(8.dp))
-                Button(onClick = { if (text.isNotBlank()) onSave(text) }) { Text(stringResource(R.string.notes_composer_save_action)) }
+                GlassButton(onClick = { if (text.isNotBlank()) onSave(text) }) { Text(stringResource(R.string.notes_composer_save_action)) }
             }
         }
     }
@@ -126,12 +127,7 @@ internal fun NoteItemCard(
     onDelete: () -> Unit,
     onEdit: (() -> Unit)? = null
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    GlassCard {
         Column(
             modifier = Modifier.padding(Spacing.md),
             verticalArrangement = Arrangement.spacedBy(Spacing.sm)
@@ -153,6 +149,7 @@ internal fun NoteItemCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Surface(
+                    modifier = Modifier.glassGloss(MaterialTheme.shapes.extraSmall),
                     shape = MaterialTheme.shapes.extraSmall,
                     color = MaterialTheme.colorScheme.surface.glass(),
                     contentColor = MaterialTheme.colorScheme.onSurface
@@ -234,12 +231,7 @@ internal fun TodoItemCard(
     onTogglePin: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant.glass(),
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    GlassCard {
         Row(
             modifier = Modifier.padding(Spacing.md),
             verticalAlignment = Alignment.CenterVertically
@@ -271,7 +263,8 @@ internal fun TodoItemCard(
             Text(
                 text = todo.content,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (todo.isDone) 0.6f else 1f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textDecoration = if (todo.isDone) TextDecoration.LineThrough else null,
                 modifier = Modifier.weight(1f)
             )
             if (todo.isPinned) {
