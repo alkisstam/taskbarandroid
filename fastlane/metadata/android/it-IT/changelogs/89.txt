@@ -1,0 +1,9 @@
+Novità
+• Tutorial pratico: dopo la configurazione, impara le basi sul tuo vero dock. Rivedilo in Generale → Info
+Modificato
+• Effetto vetro per le schede nei pannelli e i cursori di volume e luminosità
+• Le attività completate restano leggibili
+Corretto
+• Il dock si avvia al termine della configurazione
+• Il bordo destro preselezionato ora apre il dock quando scorri verso l'alto sulla pillola
+• Il pannello del volume non è più tagliato sugli schermi bassi

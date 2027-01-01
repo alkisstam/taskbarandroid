@@ -1,0 +1,9 @@
+Nieuw
+• Praktische tutorial: leer na de installatie de basis op je echte dock. Bekijk hem opnieuw via Algemeen → Over
+Gewijzigd
+• Glaseffect voor kaarten in panelen en de schuifregelaars voor volume en helderheid
+• Voltooide taken blijven leesbaar
+Opgelost
+• Het dock start zodra je klaar bent met instellen
+• De vooraf gekozen rechterrand opent het dock nu als je omhoog veegt op de pil
+• Het volumepaneel wordt niet meer afgekapt op lage schermen

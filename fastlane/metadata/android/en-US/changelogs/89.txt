@@ -1,0 +1,9 @@
+Added
+• Hands-on tutorial: after setup, learn the basics on your real dock. Replay it in General → About
+Changed
+• Glass look for the cards in panels and the volume and brightness sliders
+• Completed to-dos stay readable
+Fixed
+• The dock starts when you finish setup
+• The preselected Right edge now opens the dock when you swipe up on the pill
+• The volume panel is no longer cut off on short screens

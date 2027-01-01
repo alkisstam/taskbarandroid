@@ -4,6 +4,25 @@ All notable changes to Floating Dock are documented here.
 
 ---
 
+## [1.5.34] - 2027-01-01
+
+A short hands-on tutorial shows new users how the dock works, and the glass look reaches the cards and sliders in the panels.
+
+### Added
+- **Hands-on tutorial** — after setup, you learn the basics on your real dock: open it with the pill, open and close Quick Controls, and close the dock. Each step moves on when you do it, and you can skip at any time. Replay it from Settings → General → About.
+
+### Changed
+- **Glass panels** — with Theme Style set to Transparent, clips, notes, to-dos, notifications and the volume and brightness sliders now match the glass look of the dock.
+- **Completed to-dos** — they are crossed out without fading, so they stay readable.
+- **Pill wording** — the welcome screens now say "pill" instead of "handle", like the rest of the app.
+
+### Fixed
+- **Dock after setup** — the dock now starts when you finish setup, if Draw over other apps is granted.
+- **Right edge in setup** — if you kept the preselected Right edge without tapping it, swiping up on the pill did not open the dock. It now does.
+- **Volume panel on short screens** — the top of the panel was cut off. The sliders are now shorter there, so everything fits.
+
+---
+
 ## [1.5.33] - 2026-12-28
 
 Settings are easier to find your way around, harder to change by accident, and work better with screen readers.

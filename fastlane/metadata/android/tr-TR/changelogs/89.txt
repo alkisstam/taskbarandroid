@@ -1,0 +1,9 @@
+Yenilikler
+• Uygulamalı eğitim: kurulumdan sonra temelleri gerçek dock'unuzda öğrenin. Genel → Hakkında bölümünden tekrar izleyin
+Değişenler
+• Panellerdeki kartlar ile ses ve parlaklık kaydırıcılarında cam görünümü
+• Tamamlanan yapılacaklar okunaklı kalıyor
+Düzeltilenler
+• Kurulum bitince dock başlıyor
+• Önceden seçili sağ kenar, hapı yukarı kaydırınca artık dock'u açıyor
+• Ses paneli kısa ekranlarda artık kesilmiyor

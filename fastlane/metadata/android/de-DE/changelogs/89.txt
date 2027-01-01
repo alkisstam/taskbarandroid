@@ -1,0 +1,9 @@
+Neu
+• Tutorial zum Mitmachen: Lerne nach der Einrichtung die Grundlagen an deinem echten Dock. Wiederholen unter Allgemein → Über
+Geändert
+• Glas-Look für Karten in Panels und die Regler für Lautstärke und Helligkeit
+• Erledigte Aufgaben bleiben lesbar
+Behoben
+• Das Dock startet nach der Einrichtung
+• Der vorausgewählte rechte Rand öffnet das Dock beim Wischen nach oben auf der Pille
+• Das Lautstärke-Panel ist auf niedrigen Bildschirmen nicht mehr abgeschnitten

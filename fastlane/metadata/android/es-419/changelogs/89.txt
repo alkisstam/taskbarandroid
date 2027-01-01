@@ -1,0 +1,9 @@
+Novedades
+• Tutorial práctico: después de la configuración, aprende lo básico en tu dock real. Repítelo en General → Acerca de
+Cambios
+• Aspecto de vidrio en las tarjetas de los paneles y los controles de volumen y brillo
+• Los pendientes completados siguen siendo legibles
+Correcciones
+• El dock se inicia al terminar la configuración
+• El borde derecho preseleccionado abre el dock al deslizar hacia arriba en la píldora
+• El panel de volumen ya no se corta en pantallas bajas

@@ -1,0 +1,9 @@
+Nouveautés
+• Tutoriel pratique : après la configuration, apprenez les bases sur votre vrai dock. À revoir dans Général → À propos
+Modifié
+• Effet verre pour les cartes des panneaux et les curseurs de volume et de luminosité
+• Les tâches terminées restent lisibles
+Corrigé
+• Le dock démarre à la fin de la configuration
+• Le bord droit présélectionné ouvre le dock quand vous balayez la pastille vers le haut
+• Le panneau de volume n'est plus coupé sur les écrans peu hauts

@@ -1,0 +1,9 @@
+Baru
+• Tutorial praktik: setelah penyiapan, pelajari dasar-dasarnya di dock Anda sendiri. Ulangi di Umum → Tentang
+Diubah
+• Tampilan kaca untuk kartu di panel serta penggeser volume dan kecerahan
+• To-do yang selesai tetap mudah dibaca
+Diperbaiki
+• Dock dimulai saat penyiapan selesai
+• Tepi Kanan yang sudah terpilih kini membuka dock saat Anda menggeser ke atas pada pil
+• Panel volume tidak lagi terpotong di layar pendek

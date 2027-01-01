@@ -1,0 +1,9 @@
+Novidades
+• Tutorial prático: depois da configuração, aprenda o básico no seu dock real. Reveja em Geral → Sobre
+Alterado
+• Visual de vidro nos cartões dos painéis e nos controles de volume e brilho
+• As tarefas concluídas continuam legíveis
+Corrigido
+• O dock inicia quando você termina a configuração
+• A borda direita pré-selecionada agora abre o dock ao deslizar para cima na pílula
+• O painel de volume não aparece mais cortado em telas baixas

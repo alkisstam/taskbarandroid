@@ -255,6 +255,16 @@ val whatsNewReleases = listOf(
             "The check now shows on the tint color you picked",
             "Settings work better with screen readers"
         )
+    ),
+    WhatsNewRelease(
+        versionName = "1.5.34",
+        versionCode = 89,
+        highlights = listOf(
+            "A hands-on tutorial teaches the basics on your real dock. Try it from Settings → General → About → Replay tutorial",
+            "Cards in panels and the volume and brightness sliders now match the glass look",
+            "Completed to-dos stay readable",
+            "The volume panel is no longer cut off on short screens"
+        )
     )
 )
 
