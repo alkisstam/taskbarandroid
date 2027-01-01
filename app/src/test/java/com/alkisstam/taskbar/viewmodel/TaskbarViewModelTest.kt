@@ -12,6 +12,8 @@ import com.alkisstam.taskbar.data.PreferencesRepository
 import com.alkisstam.taskbar.data.TaskbarSettings
 import com.alkisstam.taskbar.data.ThemeMode
 import com.alkisstam.taskbar.util.MainDispatcherRule
+import io.mockk.coVerify
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -58,6 +60,7 @@ class TaskbarViewModelTest {
             every { controlsDisabledIds } returns flowOf(emptySet())
             every { surfaceTintColor } returns flowOf(0L)
             every { onboardingComplete } returns flowOf(true)
+            every { tutorialPending } returns flowOf(false)
             every { musicPanelEnabled } returns flowOf(false)
             every { taskbarVisible } returns flowOf(true)
             every { hiddenApps } returns flowOf(emptySet())
@@ -98,6 +101,51 @@ class TaskbarViewModelTest {
         vm.setSettingsOpen(true)
         vm.hideTaskbar()
         assertFalse(vm.isTaskbarVisible.value)
+    }
+
+    @Test
+    fun `finishing onboarding starts the dock when the overlay permission is granted`() = runTest(mainDispatcherRule.dispatcher) {
+        createViewModel().completeOnboarding(startDock = true)
+        advanceUntilIdle()
+        coVerifyOrder {
+            prefsRepo.setOverlayEnabled(true)
+            prefsRepo.setOnboardingComplete()
+            context.startForegroundService(any())
+        }
+    }
+
+    @Test
+    fun `finishing onboarding without the permission leaves the dock off`() = runTest(mainDispatcherRule.dispatcher) {
+        createViewModel().completeOnboarding(startDock = false)
+        advanceUntilIdle()
+        coVerify { prefsRepo.setOnboardingComplete() }
+        coVerify(exactly = 0) { prefsRepo.setOverlayEnabled(any()) }
+        coVerify(exactly = 0) { context.startForegroundService(any()) }
+    }
+
+    @Test
+    fun `tutorial is due only while pending and with the dock on`() = runTest(mainDispatcherRule.dispatcher) {
+        val pending = MutableStateFlow(false)
+        val enabled = MutableStateFlow(true)
+        every { prefsRepo.tutorialPending } returns pending
+        every { prefsRepo.overlayEnabled } returns enabled
+        val vm = createViewModel()
+        backgroundScope.launch { vm.tutorialDue.collect {} }
+        advanceUntilIdle()
+        assertEquals(false, vm.tutorialDue.value)
+
+        enabled.value = false
+        pending.value = true
+        advanceUntilIdle()
+        assertEquals(false, vm.tutorialDue.value)
+
+        enabled.value = true
+        advanceUntilIdle()
+        assertEquals(true, vm.tutorialDue.value)
+
+        pending.value = false
+        advanceUntilIdle()
+        assertEquals(false, vm.tutorialDue.value)
     }
 
     @Test

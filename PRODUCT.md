@@ -40,7 +40,7 @@ Everything in one overlay: apps, search, controls, clipboard, notes, calculator,
 - Clipboard, notes and settings stay on the device. Crash and diagnostic reports go to Firebase Crashlytics.
 - Settings can be backed up and restored.
 
-Terminology: dock, pill (trigger pill; "handle" in onboarding), icons pill, app panels, App Menu, Quick Controls, Pin Dock, Hold and Drag.
+Terminology: dock, pill (trigger pill), icons pill, app panels, App Menu, Quick Controls, Pin Dock, Hold and Drag.
 
 ## Brand Commitments
 

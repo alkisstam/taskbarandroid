@@ -379,7 +379,7 @@ fun TaskbarView(
     }
 }
 
-private fun LayoutCoordinates.boundsOnScreen(hostView: View): IntRect? {
+internal fun LayoutCoordinates.boundsOnScreen(hostView: View): IntRect? {
     val b = boundsInWindow()
     if (b.isEmpty) return null
     val origin = IntArray(2).also { hostView.getLocationOnScreen(it) }

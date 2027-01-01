@@ -181,6 +181,19 @@ data class PillSettings(
         get() = edgePosition != PillEdgePosition.BOTTOM && swipeInAction == GestureAction.DISABLED && !restrictTriggerToPill
 }
 
+// What onboarding saves for an edge: a size that suits it, and the one gesture its hint names.
+internal fun PillSettings.forOnboardingEdge(edge: PillEdgePosition): PillSettings {
+    val bottom = edge == PillEdgePosition.BOTTOM
+    return copy(
+        edgePosition = edge,
+        widthDp = if (bottom) 140f else 4f,
+        heightDp = if (bottom) 12f else 90f,
+        swipeUpAction = if (bottom) GestureAction.DISABLED else GestureAction.SHOW_DOCK,
+        swipeDownAction = GestureAction.DISABLED,
+        doubleTapAction = if (bottom) GestureAction.SHOW_DOCK else GestureAction.DISABLED
+    )
+}
+
 data class AppGroup(
     val id: String,
     val name: String,
@@ -256,6 +269,8 @@ class PreferencesRepository @Inject constructor(
         private val CONTROLS_DISABLED_KEY = stringPreferencesKey("controls_disabled_ids")
         private val TASKBAR_VISIBLE_KEY = booleanPreferencesKey("taskbar_visible")
         private val ONBOARDING_COMPLETE_KEY = booleanPreferencesKey("onboarding_complete")
+        // Set by finishing onboarding, so users from before the tutorial never get it on their own.
+        private val TUTORIAL_PENDING_KEY = booleanPreferencesKey("tutorial_pending")
         private val LAST_SEEN_VERSION_CODE_KEY = intPreferencesKey("last_seen_version_code")
         private val MUSIC_PANEL_ENABLED_KEY = booleanPreferencesKey("music_panel_enabled")
         private val MUSIC_PANEL_OPEN_KEY = booleanPreferencesKey("music_panel_open")
@@ -473,6 +488,7 @@ class PreferencesRepository @Inject constructor(
 
         internal fun resetPrefs(prefs: MutablePreferences) {
             val onboarding = prefs[ONBOARDING_COMPLETE_KEY]
+            val tutorialPending = prefs[TUTORIAL_PENDING_KEY]
             // Clearing this while the service keeps running would leave the settings
             // screen showing "stopped" under a live dock.
             val overlayEnabled = prefs[OVERLAY_ENABLED_KEY]
@@ -480,8 +496,16 @@ class PreferencesRepository @Inject constructor(
             val caffeineOriginal = prefs[CAFFEINE_ORIGINAL_TIMEOUT_KEY]
             prefs.clear()
             if (onboarding == true) prefs[ONBOARDING_COMPLETE_KEY] = true
+            if (tutorialPending == true) prefs[TUTORIAL_PENDING_KEY] = true
             if (overlayEnabled == true) prefs[OVERLAY_ENABLED_KEY] = true
             if (caffeineOriginal != null) prefs[CAFFEINE_ORIGINAL_TIMEOUT_KEY] = caffeineOriginal
+        }
+
+        internal fun finishOnboarding(prefs: MutablePreferences) {
+            prefs[ONBOARDING_COMPLETE_KEY] = true
+            prefs[TUTORIAL_PENDING_KEY] = true
+            // The dock would otherwise start open, and opening it is the first thing the tutorial teaches.
+            prefs[TASKBAR_VISIBLE_KEY] = false
         }
 
         internal fun importPrefs(prefs: MutablePreferences, obj: JSONObject) {
@@ -804,10 +828,11 @@ class PreferencesRepository @Inject constructor(
     val onboardingComplete: Flow<Boolean> = pref(ONBOARDING_COMPLETE_KEY, false)
 
     suspend fun setOnboardingComplete() {
-        context.dataStore.edit { prefs ->
-            prefs[ONBOARDING_COMPLETE_KEY] = true
-        }
+        context.dataStore.edit { finishOnboarding(it) }
     }
+
+    val tutorialPending: Flow<Boolean> = pref(TUTORIAL_PENDING_KEY, false)
+    suspend fun setTutorialSeen() = set(TUTORIAL_PENDING_KEY, false)
 
     val lastSeenVersionCode: Flow<Int> = pref(LAST_SEEN_VERSION_CODE_KEY, 0)
     suspend fun setLastSeenVersionCode(code: Int) = set(LAST_SEEN_VERSION_CODE_KEY, code)

@@ -67,6 +67,7 @@ import com.alkisstam.taskbar.viewmodel.NotificationHistoryViewModel
 import com.alkisstam.taskbar.viewmodel.TaskbarViewModel
 import com.alkisstam.taskbar.ui.theme.GlassBlur
 import dagger.hilt.android.AndroidEntryPoint
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -94,6 +95,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     @Inject lateinit var clipboardRepository: ClipboardRepository
     @Inject lateinit var notificationHistoryRepository: NotificationHistoryRepository
     @Inject lateinit var iconPackRepository: IconPackRepository
+    @Inject lateinit var dockStatus: DockStatus
 
     private val lifecycleRegistry = LifecycleRegistry(this)
     override val lifecycle: Lifecycle get() = lifecycleRegistry
@@ -280,6 +282,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 ACTION_DISMISS_ALL -> {
                     if (this@OverlayService::appMenuViewModel.isInitialized) dismissAll()
                 }
+                ACTION_SHOW_DOCK -> taskbarViewModel.showTaskbar()
                 ACTION_ACCESSIBILITY_CHANGED -> {
                     handler.post {
                         refreshAllViews()
@@ -434,6 +437,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         const val ACTION_SETTINGS_OPEN = "com.alkisstam.taskbar.ACTION_SETTINGS_OPEN"
         const val ACTION_SETTINGS_CLOSE = "com.alkisstam.taskbar.ACTION_SETTINGS_CLOSE"
         const val ACTION_DISMISS_ALL = "com.alkisstam.taskbar.DISMISS_ALL"
+        const val ACTION_SHOW_DOCK = "com.alkisstam.taskbar.SHOW_DOCK"
         const val ACTION_ACCESSIBILITY_CHANGED = "com.alkisstam.taskbar.ACCESSIBILITY_CHANGED"
         const val ACTION_CLIPBOARD_PANEL_SHOW = "com.alkisstam.taskbar.CLIPBOARD_PANEL_SHOW"
         const val ACTION_SHADE_CHANGED = "com.alkisstam.taskbar.SHADE_CHANGED"
@@ -492,6 +496,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             addAction(ACTION_SETTINGS_OPEN)
             addAction(ACTION_SETTINGS_CLOSE)
             addAction(ACTION_DISMISS_ALL)
+            addAction(ACTION_SHOW_DOCK)
             addAction(ACTION_ACCESSIBILITY_CHANGED)
             addAction(ACTION_CLIPBOARD_PANEL_SHOW)
             addAction(ACTION_SHADE_CHANGED)
@@ -564,6 +569,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             observeNotificationPanel()
             observeDockBlur()
             observeBlurRadius()
+            observeDockState()
         }
         return START_STICKY
     }
@@ -636,6 +642,26 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
     // endregion
 
     // region Observers
+
+    private fun observeDockState() {
+        serviceScope.launch {
+            combine(
+                taskbarViewModel.isTaskbarVisible,
+                taskbarViewModel.isDockExpanded,
+                appMenuViewModel.menuVisible,
+                taskbarViewModel.pillVisible
+            ) { _, _, _, _ ->
+                // Read live: the dock and its panel open in one call but arrive here one at a time.
+                DockState(
+                    running = true,
+                    visible = taskbarViewModel.isTaskbarVisible.value,
+                    panelOpen = taskbarViewModel.isDockExpanded.value,
+                    menuOpen = appMenuViewModel.menuVisible.value,
+                    iconsPillVisible = taskbarViewModel.pillVisible.value
+                )
+            }.collect { dockStatus.state.value = it }
+        }
+    }
 
     private fun observeOverlayInteractivity() {
         serviceScope.launch {
@@ -1235,6 +1261,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
                 }
                 override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
                     if (taskbarViewModel.isDockPinned.value) trackDockTouch(ev)
+                    if (ev.actionMasked == MotionEvent.ACTION_DOWN) dockStatus.touches.tryEmit(IntOffset(ev.rawX.toInt(), ev.rawY.toInt()))
                     val result = super.dispatchTouchEvent(ev)
                     if (!result && ev.action == MotionEvent.ACTION_DOWN
                         && taskbarViewModel.isTaskbarVisible.value
@@ -1858,6 +1885,7 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             crossWindowBlurListener?.let { getSystemService(WindowManager::class.java)?.removeCrossWindowBlurEnabledListener(it) }
         }
         serviceScope.cancel()
+        dockStatus.state.value = DockState()
         _viewModelStore.clear()
         // AppRepository / QuickControlsRepository are @Singleton (process-scoped) and register
         // their receivers/observers once in init{}. Tearing them down here left them dead after

@@ -1,5 +1,6 @@
 package com.alkisstam.taskbar.data
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -190,6 +191,35 @@ class PreferencesRepositoryTest {
         PreferencesRepository.resetPrefs(prefs)
         assertEquals(30_000, prefs[caffeine])
         assertEquals(null, prefs[theme])
+    }
+
+    private val tutorialPending = booleanPreferencesKey("tutorial_pending")
+
+    @Test
+    fun `finishing onboarding queues the tutorial and starts the dock closed`() {
+        val prefs = mutablePreferencesOf()
+        PreferencesRepository.finishOnboarding(prefs)
+        assertEquals(true, prefs[booleanPreferencesKey("onboarding_complete")])
+        assertEquals(true, prefs[tutorialPending])
+        assertEquals(false, prefs[booleanPreferencesKey("taskbar_visible")])
+    }
+
+    @Test
+    fun `tutorial state stays out of backup and restore`() {
+        val prefs = mutablePreferencesOf(tutorialPending to true)
+        assertEquals(0, PreferencesRepository.exportPrefs(prefs).length())
+        PreferencesRepository.importPrefs(prefs, JSONObject().put("tutorial_pending", false))
+        assertEquals(true, prefs[tutorialPending])
+    }
+
+    @Test
+    fun `reset never brings the tutorial back but keeps one not seen yet`() {
+        listOf(null to null, false to null, true to true).forEach { (before, after) ->
+            val prefs = mutablePreferencesOf()
+            before?.let { prefs[tutorialPending] = it }
+            PreferencesRepository.resetPrefs(prefs)
+            assertEquals(after, prefs[tutorialPending])
+        }
     }
 
     @Test

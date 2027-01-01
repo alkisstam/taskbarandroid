@@ -184,6 +184,16 @@ class TaskbarViewModel @Inject constructor(
         .map { it as Boolean? }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
+    // Waiting to be shown, once there is a dock to practise on.
+    val tutorialDue: StateFlow<Boolean?> = combine(
+        prefsRepository.tutorialPending, prefsRepository.overlayEnabled
+    ) { pending, enabled -> (pending && enabled) as Boolean? }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
+    fun markTutorialSeen() {
+        viewModelScope.launch { prefsRepository.setTutorialSeen() }
+    }
+
     val lastSeenVersionCode: StateFlow<Int?> = prefsRepository.lastSeenVersionCode
         .map { it as Int? }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
@@ -359,8 +369,13 @@ class TaskbarViewModel @Inject constructor(
         viewModelScope.launch { prefsRepository.setAppGridIconSize(value) }
     }
 
-    fun completeOnboarding() {
-        viewModelScope.launch { prefsRepository.setOnboardingComplete() }
+    fun completeOnboarding(startDock: Boolean) {
+        viewModelScope.launch {
+            // Before onboarding is marked complete, so Settings doesn't flash up ahead of the tutorial.
+            if (startDock) prefsRepository.setOverlayEnabled(true)
+            prefsRepository.setOnboardingComplete()
+            if (startDock) startOverlay()
+        }
     }
 
     fun markVersionSeen(code: Int) {

@@ -78,6 +78,8 @@ import com.alkisstam.taskbar.ui.theme.Spacing
 import com.alkisstam.taskbar.ui.theme.glassRim
 import com.alkisstam.taskbar.ui.theme.dialogEdge
 
+private const val EDGE_PAGE = 2
+
 @Composable
 fun OnboardingScreen(
     hasOverlayPermission: Boolean,
@@ -123,7 +125,7 @@ fun OnboardingScreen(
                         onLanguageSelected = onLanguageSelected
                     )
                     1 -> WelcomePage()
-                    2 -> HandlePositionPage(
+                    EDGE_PAGE -> HandlePositionPage(
                         selectedPosition = selectedPosition,
                         onPositionSelected = onPositionSelected
                     )
@@ -160,6 +162,8 @@ fun OnboardingScreen(
                 Spacer(modifier = Modifier.weight(1f))
                 if (pagerState.currentPage < 5) {
                     GlassButton(onClick = {
+                        // The preselected edge has no saved gestures until it is tapped.
+                        if (pagerState.currentPage == EDGE_PAGE) onPositionSelected(selectedPosition)
                         scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                     }) {
                         Text(stringResource(R.string.onboarding_next))
@@ -179,8 +183,8 @@ fun OnboardingScreen(
 }
 
 @Composable
-private fun PageDots(currentPage: Int, totalPages: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+internal fun PageDots(currentPage: Int, totalPages: Int, modifier: Modifier = Modifier) {
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         repeat(totalPages) { index ->
             val width by animateDpAsState(
                 targetValue = if (index == currentPage) 20.dp else 6.dp,

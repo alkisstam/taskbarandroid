@@ -115,6 +115,7 @@ import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -226,6 +227,8 @@ fun SettingsScreen(
     onRequestNotificationsPermission: () -> Unit,
     onRequestNotificationListenerPermission: () -> Unit,
     onRequestBatteryOptimizationExclusion: () -> Unit,
+    onReplayTutorial: () -> Unit,
+    initialTab: Int = 0,
     modifier: Modifier = Modifier
 ) {
     val tabs = listOf(
@@ -240,7 +243,7 @@ fun SettingsScreen(
         Icons.Filled.Dashboard,
         Icons.Filled.Palette
     )
-    val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val pagerState = rememberPagerState(initialPage = initialTab, pageCount = { tabs.size })
     val coroutineScope = rememberCoroutineScope()
     // A focused text field (panel name) would otherwise keep focus off-screen and reopen
     // the keyboard when the app comes back.
@@ -295,6 +298,7 @@ fun SettingsScreen(
                         onRequestNotificationsPermission = onRequestNotificationsPermission,
                         onRequestNotificationListenerPermission = onRequestNotificationListenerPermission,
                         onRequestBatteryOptimizationExclusion = onRequestBatteryOptimizationExclusion,
+                        onReplayTutorial = onReplayTutorial,
                         bottomPadding = navBottomPadding
                     )
                     1 -> PinnedAppsTab(viewModel = viewModel, bottomPadding = navBottomPadding)
@@ -391,6 +395,7 @@ private fun GeneralTab(
     onRequestNotificationsPermission: () -> Unit,
     onRequestNotificationListenerPermission: () -> Unit,
     onRequestBatteryOptimizationExclusion: () -> Unit,
+    onReplayTutorial: () -> Unit,
     bottomPadding: Dp = 0.dp
 ) {
     val overlayEnabled by viewModel.overlayEnabled.collectAsState()
@@ -686,7 +691,7 @@ private fun GeneralTab(
             }
 
             ContactCard()
-            AboutCard()
+            AboutCard(canReplayTutorial = hasOverlayPermission, onReplayTutorial = onReplayTutorial)
         }
     }
 }
@@ -756,7 +761,7 @@ private fun openUrl(context: Context, url: String) {
 }
 
 @Composable
-private fun AboutCard() {
+private fun AboutCard(canReplayTutorial: Boolean, onReplayTutorial: () -> Unit) {
     val context = LocalContext.current
     val versionName = remember {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
@@ -772,6 +777,11 @@ private fun AboutCard() {
             Icon(Icons.Filled.NewReleases, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.whats_new_dialog_title))
+        }
+        GlassOutlinedButton(onClick = onReplayTutorial, modifier = Modifier.fillMaxWidth(), enabled = canReplayTutorial) {
+            Icon(Icons.Filled.TouchApp, contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(stringResource(R.string.tutorial_replay))
         }
         GlassOutlinedButton(
             onClick = { openLink("https://alkisstam.github.io/taskbarandroid/privacy-policy.html") },

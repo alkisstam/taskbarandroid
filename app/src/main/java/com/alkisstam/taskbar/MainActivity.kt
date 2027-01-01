@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -35,13 +37,14 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import com.alkisstam.taskbar.data.GestureAction
-import com.alkisstam.taskbar.data.PillEdgePosition
+import com.alkisstam.taskbar.data.forOnboardingEdge
+import com.alkisstam.taskbar.service.DockStatus
 import com.alkisstam.taskbar.service.OverlayService
 import com.alkisstam.taskbar.ui.onboarding.OnboardingScreen
 import com.alkisstam.taskbar.ui.settings.SettingsScreen
 import com.alkisstam.taskbar.ui.common.LocalHapticEnabled
 import com.alkisstam.taskbar.ui.theme.TaskBarTheme
+import com.alkisstam.taskbar.ui.tutorial.TutorialScreen
 import com.alkisstam.taskbar.ui.theme.dialogEdge
 import com.alkisstam.taskbar.ui.whatsnew.WhatsNewDialog
 import com.alkisstam.taskbar.ui.whatsnew.whatsNewReleases
@@ -57,6 +60,7 @@ import com.google.android.play.core.review.ReviewManagerFactory
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.lifecycle.lifecycleScope
 import com.alkisstam.taskbar.data.PreferencesRepository
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -66,6 +70,7 @@ class MainActivity : AppCompatActivity() {
     private val taskbarViewModel: TaskbarViewModel by viewModels()
 
     @Inject lateinit var preferencesRepository: PreferencesRepository
+    @Inject lateinit var dockStatus: DockStatus
 
     private lateinit var appUpdateManager: AppUpdateManager
     private val installStateListener = InstallStateUpdatedListener { state ->
@@ -79,6 +84,7 @@ class MainActivity : AppCompatActivity() {
     private var hasNotificationListenerPermission by mutableStateOf(false)
     private var hasBatteryOptimizationExcluded by mutableStateOf(false)
     private var showUpdatePrompt by mutableStateOf(false)
+    private var tutorialReplay by mutableStateOf(false)
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -97,6 +103,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        tutorialReplay = savedInstanceState?.getBoolean(KEY_TUTORIAL_REPLAY) == true
         appUpdateManager = AppUpdateManagerFactory.create(this)
         checkForUpdate()
         maybeRequestReview()
@@ -118,11 +125,14 @@ class MainActivity : AppCompatActivity() {
             val hapticEnabled by taskbarViewModel.hapticFeedbackEnabled.collectAsState()
             val lastSeenVersionCode by taskbarViewModel.lastSeenVersionCode.collectAsState()
             val translucentMode by taskbarViewModel.translucentMode.collectAsState()
+            val tutorialDue by taskbarViewModel.tutorialDue.collectAsState()
+            val showTutorial = onboardingComplete == true && hasOverlayPermission && (tutorialReplay || tutorialDue == true)
+            var settingsTab by rememberSaveable { mutableIntStateOf(0) }
             TaskBarTheme(themeMode = themeMode) {
               CompositionLocalProvider(LocalHapticEnabled provides hapticEnabled, LocalGlassSurface provides translucentMode) {
-                when (onboardingComplete) {
-                    null -> Box(modifier = Modifier.fillMaxSize())
-                    false -> OnboardingScreen(
+                when {
+                    onboardingComplete == null || tutorialDue == null -> Box(modifier = Modifier.fillMaxSize())
+                    onboardingComplete == false -> OnboardingScreen(
                         hasOverlayPermission = hasOverlayPermission,
                         hasAccessibilityPermission = hasAccessibilityPermission,
                         hasWriteSettingsPermission = hasWriteSettingsPermission,
@@ -131,17 +141,7 @@ class MainActivity : AppCompatActivity() {
                         hasNotificationListenerPermission = hasNotificationListenerPermission,
                         hasBatteryOptimizationExcluded = hasBatteryOptimizationExcluded,
                         selectedPosition = pillSettings.edgePosition,
-                        onPositionSelected = { pos ->
-                            val (w, h) = if (pos == PillEdgePosition.BOTTOM) 140f to 12f else 4f to 90f
-                            val (swipeUp, swipeDown, doubleTap) = if (pos == PillEdgePosition.BOTTOM)
-                                Triple(GestureAction.DISABLED, GestureAction.DISABLED, GestureAction.SHOW_DOCK)
-                            else
-                                Triple(GestureAction.SHOW_DOCK, GestureAction.DISABLED, GestureAction.DISABLED)
-                            taskbarViewModel.savePillSettings(pillSettings.copy(
-                                edgePosition = pos, widthDp = w, heightDp = h,
-                                swipeUpAction = swipeUp, swipeDownAction = swipeDown, doubleTapAction = doubleTap
-                            ))
-                        },
+                        onPositionSelected = { taskbarViewModel.savePillSettings(pillSettings.forOnboardingEdge(it)) },
                         selectedLanguageTag = appLanguageTag,
                         onLanguageSelected = taskbarViewModel::setAppLanguage,
                         onRequestOverlayPermission = ::requestOverlayPermission,
@@ -152,9 +152,19 @@ class MainActivity : AppCompatActivity() {
                         onRequestNotificationListenerPermission = ::requestNotificationListenerPermission,
                         onRequestBatteryOptimizationExclusion = ::requestBatteryOptimizationExclusion,
                         viewModel = taskbarViewModel,
-                        onComplete = taskbarViewModel::completeOnboarding
+                        onComplete = { taskbarViewModel.completeOnboarding(startDock = hasOverlayPermission) }
                     )
-                    true -> {
+                    showTutorial -> TutorialScreen(
+                        viewModel = taskbarViewModel,
+                        dockStatus = dockStatus,
+                        hasAccessibilityPermission = hasAccessibilityPermission,
+                        onEnd = { tab ->
+                            settingsTab = tab
+                            tutorialReplay = false
+                            taskbarViewModel.markTutorialSeen()
+                        }
+                    )
+                    else -> {
                         val currentVersionCode = remember { getAppVersionCode() }
                         var showWhatsNew by remember { mutableStateOf(false) }
                         var seenAtDialogOpen by remember { mutableStateOf(0) }
@@ -183,7 +193,9 @@ class MainActivity : AppCompatActivity() {
                             onRequestNotificationPolicyPermission = ::requestNotificationPolicyPermission,
                             onRequestNotificationsPermission = ::requestNotificationsPermission,
                             onRequestNotificationListenerPermission = ::requestNotificationListenerPermission,
-                            onRequestBatteryOptimizationExclusion = ::requestBatteryOptimizationExclusion
+                            onRequestBatteryOptimizationExclusion = ::requestBatteryOptimizationExclusion,
+                            onReplayTutorial = { tutorialReplay = true },
+                            initialTab = settingsTab
                         )
                         // Compose defers Dialog.show() a frame; if the activity is
                         // finishing or being recreated by then, addView hits a dead
@@ -209,7 +221,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
-                if (showUpdatePrompt) {
+                if (showUpdatePrompt && !showTutorial) {
                     AlertDialog(
                         onDismissRequest = { showUpdatePrompt = false },
                         modifier = Modifier.dialogEdge(),
@@ -228,6 +240,11 @@ class MainActivity : AppCompatActivity() {
               }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(KEY_TUTORIAL_REPLAY, tutorialReplay)
     }
 
     override fun onStart() {
@@ -261,19 +278,27 @@ class MainActivity : AppCompatActivity() {
             if (info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
                 info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
             ) {
-                appUpdateManager.startUpdateFlowForResult(
-                    info, updateFlowLauncher, AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
-                )
+                lifecycleScope.launch {
+                    if (isInTutorial()) return@launch
+                    appUpdateManager.startUpdateFlowForResult(
+                        info, updateFlowLauncher, AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
+                    )
+                }
             }
         }
     }
 
+    // onCreate runs again on rotation and language changes, so the Play prompts check this each time.
+    private suspend fun isInTutorial() = tutorialReplay ||
+        !preferencesRepository.onboardingComplete.first() || preferencesRepository.tutorialPending.first()
+
     private fun maybeRequestReview() {
         lifecycleScope.launch {
+            if (isInTutorial()) return@launch
             if (!preferencesRepository.registerAppOpenAndShouldPromptReview()) return@launch
             val reviewManager = ReviewManagerFactory.create(this@MainActivity)
             reviewManager.requestReviewFlow().addOnSuccessListener { reviewInfo ->
-                if (!isFinishing) reviewManager.launchReviewFlow(this@MainActivity, reviewInfo)
+                if (!isFinishing && !tutorialReplay) reviewManager.launchReviewFlow(this@MainActivity, reviewInfo)
             }
         }
     }
@@ -342,6 +367,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun requestNotificationListenerPermission() {
         launchPermissionIntent(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+    }
+
+    private companion object {
+        const val KEY_TUTORIAL_REPLAY = "tutorial_replay"
     }
 
     private fun getAppVersionCode(): Int {
